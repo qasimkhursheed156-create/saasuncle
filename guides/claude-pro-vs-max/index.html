@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Pro vs Max (Dec 2026): which plan you actually need</title>
+<meta name="description" content="Pro, Max or Ultra? Uncle compares price, usage limits, credits and Fable 5.2 access, plus a one-week test to pick the right Claude plan.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://saasuncle.com/guides/claude-pro-vs-max/">
+<meta property="og:title" content="Claude Pro vs Max (Dec 2026): which plan you actually need">
+<meta property="og:description" content="Pro, Max or Ultra? Uncle compares price, usage limits, credits and Fable 5.2 access, plus a one-week test to pick the right Claude plan.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saasuncle.com/guides/claude-pro-vs-max/">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Claude Pro vs Max: which plan you actually need", "description": "Pro, Max or Ultra? Uncle compares price, usage limits, credits and Fable 5.2 access, plus a one-week test to pick the right Claude plan.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "publisher": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "mainEntityOfPage": "https://saasuncle.com/guides/claude-pro-vs-max/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saasuncle.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Claude Pro vs Max: which plan you actually need", "item": "https://saasuncle.com/guides/claude-pro-vs-max/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Claude Pro worth it over Max?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, yes. Pro has the same models and tools. Max is worth the extra $80 a month only if limits stop your work several times a week."}}, {"@type": "Question", "name": "Is Claude Pro worth it in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you use Claude daily or want Opus 5.5 or Claude Code. Since September, Opus 5.5 is on Pro at no extra cost, which makes the $20 plan better value than it was."}}, {"@type": "Question", "name": "Does Claude Max run faster than Claude Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Both use the same models. Max gives you more usage and lists priority access when traffic is high, which helps at busy times. Anthropic does not promise faster answers on Max."}}, {"@type": "Question", "name": "Why is Claude Pro so limited?", "acceptedAnswer": {"@type": "Answer", "text": "Limits are measured in compute, not messages. Long chats, big files, Opus and Fable all use more of it. Fresh chats, Projects and Sonnet for routine work make Pro last much longer."}}, {"@type": "Question", "name": "Is ChatGPT Pro better than Claude Max?", "acceptedAnswer": {"@type": "Answer", "text": "They cost the same at $100 and $200. ChatGPT Pro also has a $500 tier and makes images. Claude is the pick if your work is long documents, writing or Claude Code. Choose the one you already use."}}, {"@type": "Question", "name": "Is Claude Pro better than ChatGPT Plus?", "acceptedAnswer": {"@type": "Answer", "text": "Both cost $20 a month. Claude Pro can be paid yearly for $17 a month, ChatGPT Plus cannot. Claude is stronger for long documents and coding with Claude Code. ChatGPT does images and voice better."}}, {"@type": "Question", "name": "Is Claude Pro really better than Free?", "acceptedAnswer": {"@type": "Answer", "text": "Pro gives you Opus 5.5, Claude Code, Research, unlimited Projects and more usage per session. The models on Free, Sonnet and Haiku, are the same quality on both plans."}}, {"@type": "Question", "name": "Does Claude Pro include Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Claude Code is on Pro, Max and Ultra, and it shares the same limits as chat. It is not on Free."}}, {"@type": "Question", "name": "Does Claude Pro include Opus 5.5?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at no extra cost since 22 September 2026."}}, {"@type": "Question", "name": "Is there a free trial of Claude Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic’s pricing page lists no free trial for Pro. Use the Free plan for a week as your trial."}}, {"@type": "Question", "name": "Can I pay for Max yearly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Max and Ultra are monthly only. Pro is the only individual plan with a yearly price."}}, {"@type": "Question", "name": "Is the $200 Claude plan still called Max?", "acceptedAnswer": {"@type": "Answer", "text": "No. Since 30 October 2026 the $200 plan is Ultra. Max is the $100 plan."}}, {"@type": "Question", "name": "Does Ultra remove every usage limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verified Ultra accounts have no 5-hour limit, but the weekly limit and the weekly Fable limit stay."}}, {"@type": "Question", "name": "Can I switch from Pro to Max and back?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upgrades are charged pro rata. Because Max bills monthly, you can drop back to Pro at the end of any month."}}, {"@type": "Question", "name": "Can Claude make images?", "acceptedAnswer": {"@type": "Answer", "text": "No. Claude can read and describe images, and it can build charts and pages in code. It does not generate pictures."}}]}]}</script>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.72}
+.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
+.sec{padding-top:clamp(56px,8cqw,120px);padding-bottom:clamp(56px,8cqw,120px)}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
+.d1{margin:0;font-size:clamp(46px,10.2cqw,132px);font-weight:600;letter-spacing:-0.055em;line-height:0.94}
+.d2{margin:0;font-size:clamp(36px,5.6cqw,76px);font-weight:600;letter-spacing:-0.05em;line-height:1}
+.d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
+.lead{margin:0;font-size:clamp(19px,1.9cqw,26px);line-height:1.4;letter-spacing:-0.01em}
+.body{margin:0;font-size:clamp(17px,1.45cqw,20px);line-height:1.5}
+.cap{margin:0;font-size:16px;line-height:1.45}
+.row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
+.t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
+.t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
+.t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.nv{order:3;flex-basis:100%}}
+
+.prose{max-width:760px}
+.prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
+.prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
+.prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 22px;padding-left:24px}
+.prose li{margin:0 0 10px}
+.prose a{color:#4B3BFF;text-decoration:underline;text-underline-offset:3px}
+.prose strong{font-weight:600}
+.prose code{font-family:'Geist Mono',ui-monospace,monospace;font-size:0.9em;background:#F3F4F6;border-radius:6px;padding:2px 6px}
+.tw{overflow-x:auto;margin:8px 0 28px;-webkit-overflow-scrolling:touch}
+.tw .t{font-size:16px;min-width:560px}
+.tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
+.prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
+.gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
+.gcard:hover{opacity:1;border-color:#0A0B0F}
+
+html{scroll-behavior:smooth}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69CFF;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 32px;font-size:18px;font-weight:500"><a href="/#changed" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Short answers</a><a href="/#skip" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Skip lists</a><a href="/guides/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Guides</a><a href="/about/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">About</a></nav><a href="/#ask" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Ask Uncle</a></header><main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
+<nav aria-label="Breadcrumb" class="cap" style="color:#454A5A;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
+<article>
+<h1 class="d2" style="max-width:900px">Claude Pro vs Max: which plan you actually need</h1>
+<p class="cap mono" style="color:#454A5A;margin:20px 0 40px">Checked <time datetime="2026-12-17">17 December 2026</time> · By SaaS Uncle</p>
+<div class="prose">
+<h2>The short answer</h2>
+<p>Uncle says: stay on Pro. Most people who use Claude every day never need more than $20 a month.</p>
+<p>Move to Max at $100 a month only if the 5-hour limit stops you more than twice a week, or you want Fable 5.2 without paying per use. Move to Ultra at $200 a month only if Max still runs out before the week does.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Usage</th>
+<th>Uncle’s verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pro</td>
+<td>$20 a month, or $200 a year paid up front</td>
+<td>The baseline. A 5-hour limit and a weekly limit</td>
+<td>Good pick. Right for nearly everyone who uses Claude daily</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>$100 a month, monthly only</td>
+<td>5 times Pro, every 5 hours and every week</td>
+<td>Not sure. Worth it if the 5-hour wall stops your work several times a week</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>$200 a month, monthly only</td>
+<td>10 times Pro every week. No 5-hour limit once your account is verified</td>
+<td>Skip it, unless Max’s weekly limit runs out on you</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why Pro.</strong> Pro and Max run the same models and the same tools: Opus 5.5, Sonnet 5.5, Haiku 5.5, Claude Code, Research and Projects. Max buys more room. The Claude you talk to is the same.</p>
+<p><strong>The catch.</strong> Pro’s 5-hour window fills fast in long Claude Code sessions. Fable 5.2, Anthropic’s top model, costs extra on Pro.</p>
+<p><strong>The way out.</strong> Easy. Max and Ultra bill monthly, so you can step back down at the end of any month. Pro can bill monthly too. If you cancel, the plan runs to the end of the period you paid for.</p>
+<p>Checked against <a href="https://claude.com/pricing" rel="noopener" target="_blank">claude.com/pricing</a> and Anthropic’s help center on 17 December 2026. Prices are US web prices before tax. App store prices can differ.</p>
+<h2>What changed this autumn</h2>
+<p>Three changes since September decide this question. Many guides were written before them, so check the date on anything you read.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Date</th>
+<th>What changed</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 Nov 2026</td>
+<td>Fable 5.2 became available on Pro through usage credits</td>
+<td>Pro users can try Anthropic’s top model, but pay per use</td>
+</tr>
+<tr>
+<td>30 Oct 2026</td>
+<td>Max 5x was renamed Max. Max 20x was renamed Ultra. Verified Ultra accounts lost the 5-hour limit</td>
+<td>Prices stayed at $100 and $200. Any guide that says “Max costs $100 or $200” is out of date</td>
+</tr>
+<tr>
+<td>22 Sep 2026</td>
+<td>Opus 5.5 reached Pro and Max at no extra cost</td>
+<td>The strongest everyday model is on the $20 plan. One big reason to upgrade went away</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you chose Max 20x earlier this year, that was a fair call at the time. You are now on Ultra at the same price, and you got a better deal.</p>
+<h2>What each plan costs</h2>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th></th>
+<th>Free</th>
+<th>Pro</th>
+<th>Max</th>
+<th>Ultra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>$0</td>
+<td>$20 a month, or $17 a month billed $200 yearly</td>
+<td>$100 a month</td>
+<td>$200 a month</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>None</td>
+<td>Monthly or yearly</td>
+<td>Monthly only</td>
+<td>Monthly only</td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>Limited, every 5 hours and every week</td>
+<td>More than Free</td>
+<td>5 times Pro, every 5 hours and every week</td>
+<td>10 times Pro every week. No 5-hour limit when verified</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Sonnet, Haiku</td>
+<td>Opus, Sonnet, Haiku</td>
+<td>Opus, Sonnet, Haiku</td>
+<td>Opus, Sonnet, Haiku</td>
+</tr>
+<tr>
+<td>Fable 5.2</td>
+<td>No</td>
+<td>Usage credits only</td>
+<td>Included, up to half your weekly limit</td>
+<td>Included, up to half your weekly limit</td>
+</tr>
+<tr>
+<td>Monthly API credits</td>
+<td>None</td>
+<td>None</td>
+<td>$100</td>
+<td>$200</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What stays the same on Pro and Max</h2>
+<p>Most of what people pay for is already in Pro. Both plans include:</p>
+<ul>
+<li>Opus 5.5, Sonnet 5.5 and Haiku 5.5</li>
+<li>Claude Code in the terminal, the desktop app, the web and your editor</li>
+<li>Research, Projects and handing off or scheduling tasks</li>
+<li>Claude in Chrome and Claude for Microsoft 365</li>
+<li>Claude Data, Sheets and Whiteboards (beta) and Claude Science</li>
+<li>Usage credits, so you can keep working past a limit</li>
+</ul>
+<p>So the question is only about room. How often does the limit stop you, and what does the wait cost you?</p>
+<h2>What Max adds</h2>
+<ul>
+<li><strong>5 times Pro’s usage.</strong> It applies to the 5-hour session and to the week.</li>
+<li><strong>Fable 5.2 included.</strong> You can spend up to half your weekly limit on it. Max has a separate weekly Fable limit, and Fable drains it faster than other models.</li>
+<li><strong>$100 a month in API credits.</strong> These are for the Claude Platform, the developer side. They do not pay for usage credits inside Claude, Claude Code or Cowork.</li>
+<li><strong>Early access to new features and models.</strong></li>
+<li><strong>Priority access when traffic is high.</strong> Anthropic’s Pro help page lists this for Pro too, while the pricing table marks it as Max only. Do not pay $80 a month for this alone.</li>
+</ul>
+<p>Max does not unlock a stronger Opus, Sonnet or Haiku. You get the same models with a bigger allowance.</p>
+<h2>Where Ultra fits</h2>
+<p>Ultra is the old Max 20x plan under a new name, at the same $200 a month.</p>
+<ul>
+<li><strong>10 times Pro’s usage every week.</strong></li>
+<li><strong>No 5-hour limit, once your account is verified.</strong> Anthropic verifies accounts automatically from account and payment history. Until then a temporary limit applies. When the “Current session” bar disappears from Settings &gt; Usage, you are verified.</li>
+<li><strong>$200 a month in API credits.</strong></li>
+<li><strong>The weekly limit still applies,</strong> and so does the separate weekly Fable limit.</li>
+</ul>
+<p>Ultra suits one person: someone whose work stops at the 5-hour wall, such as a developer running Claude Code for most of the day. If your week runs out before your sessions do, Ultra helps less than you would think. Check the weekly meter first.</p>
+<p>Moving from Max to Ultra is charged pro rata for the rest of the billing month.</p>
+<h2>How the usage limits work</h2>
+<p>Every paid plan has two meters. You can see both under Settings &gt; Usage.</p>
+<ol>
+<li><strong>The session limit.</strong> It resets every 5 hours. Verified Ultra accounts do not have one.</li>
+<li><strong>The weekly limit.</strong> It covers all models and resets once a week, at a fixed time assigned to your account. Max and Ultra also have a separate weekly meter for Fable.</li>
+</ol>
+<p>A few rules decide how fast the meters fill:</p>
+<ul>
+<li><strong>One pool for everything.</strong> Claude on the web, the desktop app, the phone app, Claude Code and Cowork all draw from the same allowance.</li>
+<li><strong>There is no fixed message count.</strong> Anthropic says usage depends on message length, file length, conversation length, the model and the feature you use. Older guides quote about 45 short messages per 5 hours on Pro. Anthropic does not publish a number now, so treat that figure as a rough memory.</li>
+<li><strong>Long chats cost more.</strong> Every new message rereads the whole conversation. A 200-message thread costs far more per reply than a fresh chat.</li>
+<li><strong>Bigger models cost more.</strong> Opus fills the meter faster than Sonnet. Fable fills it faster still.</li>
+<li><strong>Anthropic can add limits.</strong> The help center says there may be other caps on certain models or features, and service is not guaranteed.</li>
+</ul>
+<p>This is why “5 times Pro” cannot be turned into a message count. It means five times whatever Pro gives you for the same kind of work.</p>
+<h2>When you hit a limit: usage credits</h2>
+<p>You do not have to stop or upgrade. Pro, Max and Ultra can all switch on usage credits and keep working at pay-as-you-go rates.</p>
+<ul>
+<li><strong>Turn them on</strong> in Settings &gt; Usage. If you subscribed through the iPhone or Android app, set them up on the web.</li>
+<li><strong>You pay standard API rates,</strong> charged separately from your subscription.</li>
+<li><strong>Set a monthly spending cap</strong> so a busy week cannot surprise you. Auto-reload is available on the web.</li>
+<li><strong>Buy bundles to save up to 30%.</strong> Individual plans can buy up to $2,000 of discounted bundles a month.</li>
+</ul>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Bundle</th>
+<th>You pay</th>
+<th>Saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$50 of credit</td>
+<td>$45</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>$250 of credit</td>
+<td>$200</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>$1,000 of credit</td>
+<td>$700</td>
+<td>30%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Credits are charged at these rates, per million tokens:</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Model</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable 5.2</td>
+<td>$8</td>
+<td>$40</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td>$4</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>Sonnet 5.5</td>
+<td>$2</td>
+<td>$10</td>
+</tr>
+<tr>
+<td>Haiku 5.5 (prompts up to 100K tokens)</td>
+<td>$0.10</td>
+<td>$0.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>The API credits that come with Max and Ultra cannot be used to pay for these.</p>
+<h2>Pro plus credits, or Max? Do the maths</h2>
+<p>Max costs $80 a month more than monthly Pro, and about $83 more than yearly Pro. That gap is the whole decision. There are two ways to measure it.</p>
+<p><strong>Measure it in credits.</strong> A long Opus 5.5 session that reads 200,000 tokens and writes 30,000 costs about $1.40 on credits ($0.80 in, $0.60 out). You would need about 57 sessions like that a month to spend $80. If your overflow is smaller, Pro plus credits is cheaper. If you would blow past $80 every month, Max is cheaper.</p>
+<p><strong>Measure it in time.</strong> Count the hours you sit waiting for the 5-hour reset each month, and multiply by what an hour of your work is worth.</p>
+<p class="formula">If hours waiting each month × your hourly value is more than $80, pick Max.</p>
+
+<p>A freelance developer who bills $50 an hour, hits the limit 3 times a week and waits about an hour each time loses around 12 hours a month. That is $600 of time against an $80 upgrade. Max is the easy call. A blogger who hits the limit once a week and switches to other work for an hour loses almost nothing. Pro is the better deal.</p>
+<p><strong>How much a subscription can be worth.</strong> One heavy Claude Code user logged a month of work on the $20 Pro plan and priced it at API list rates. It came to about $824 of usage, roughly 41 times the subscription price. Most of it was cached input being reread. That is one person’s pattern, and metered users would work differently. It still shows that a subscription is the cheapest way to run Claude hard. Keep credits for overflow. (<a href="https://asuwa.link/blog/is-claude-pro-a-good-deal/" rel="noopener" target="_blank">asuwa.link</a>)</p>
+<h2>The one-week test</h2>
+<p>Do not upgrade on a feeling. Watch one normal week first.</p>
+<ol>
+<li>Open Settings &gt; Usage on Monday and note when your weekly limit resets.</li>
+<li>Each time you hit a limit, write down the day, the time, which meter stopped you, and what you were doing.</li>
+<li>Note whether the wait stopped real work, or you just did something else.</li>
+<li>If you used credits, add up what you spent.</li>
+<li>At the end of the week, compare your credit spend and your lost hours with the $80 gap.</li>
+</ol>
+<p>Then match what you saw:</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>What you saw</th>
+<th>Uncle’s pick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You rarely hit a limit</td>
+<td>Stay on Pro</td>
+</tr>
+<tr>
+<td>You hit the 5-hour limit a few times, but the week had room left</td>
+<td>Pro plus credits. Max if it happens most workdays</td>
+</tr>
+<tr>
+<td>The weekly limit stopped you before the reset</td>
+<td>Max</td>
+</tr>
+<tr>
+<td>Max’s weekly limit stops you too</td>
+<td>Ultra, after checking the weekly meter again</td>
+</tr>
+<tr>
+<td>Most of your extra spend went on Fable</td>
+<td>Compare your Fable credit bill with $80. Max includes Fable up to half your week</td>
+</tr>
+</tbody>
+</table></div>
+<p>A full session bar on Tuesday with weekly room to spare is a burst. Credits handle bursts well. A full weekly bar on Thursday with the reset on Sunday is a real shortfall. That is what Max is for.</p>
+<h2>Make Pro last longer before you pay more</h2>
+<p>Try these for a week before you upgrade. They cost nothing.</p>
+<ul>
+<li><strong>Start a fresh chat for each new task.</strong> Long threads are the biggest drain.</li>
+<li><strong>Put reference files in a Project.</strong> Upload them once instead of attaching them again in every chat. Project files still count when Claude reads them, so keep them lean.</li>
+<li><strong>Use Sonnet 5.5 for routine work.</strong> It costs half as much as Opus per token, so it stretches your limit. Save Opus for hard problems.</li>
+<li><strong>Lower the effort setting for simple tasks.</strong> More thinking uses more of the meter.</li>
+<li><strong>Batch small questions into one message.</strong></li>
+<li><strong>Turn off connectors you are not using</strong> so they do not fill the context.</li>
+</ul>
+<p>If these get you through the week, you just saved $80 a month.</p>
+<h2>Two Pro accounts instead of Max?</h2>
+<p>Two Pro accounts cost $40 a month against $100 for Max, so people ask. Uncle says skip it.</p>
+<ul>
+<li>Your chats, Projects and memory are split across two accounts.</li>
+<li>Fable still costs credits on both.</li>
+<li>Anthropic’s usage policy forbids getting around product limits on purpose.</li>
+</ul>
+<p>If you need more room, pay for more room.</p>
+<h2>Is Claude Pro worth it over Free?</h2>
+<p>Yes, if you use Claude most days. No, if you use it a few times a week.</p>
+<p>Free is better than most people expect. It includes:</p>
+<ul>
+<li>Sonnet and Haiku</li>
+<li>Web search, memory and voice mode</li>
+<li>File creation and code execution</li>
+<li>Connectors and Artifacts</li>
+<li>Claude Design, Slides and Docs</li>
+<li>Up to 5 Projects, and incognito chats</li>
+</ul>
+<p>Pro adds:</p>
+<ul>
+<li><strong>Opus 5.5,</strong> the stronger model for hard reasoning and long tasks</li>
+<li><strong>Claude Code,</strong> Anthropic’s coding agent</li>
+<li><strong>Research,</strong> for longer reports with sources</li>
+<li><strong>Unlimited Projects</strong></li>
+<li><strong>Handing off and scheduling tasks</strong></li>
+<li><strong>Claude in Chrome and Claude for Microsoft 365</strong></li>
+<li><strong>Searching your past chats</strong></li>
+<li><strong>More usage per session,</strong> and usage credits when you need more</li>
+</ul>
+<p>Use Free for a week. If a limit cuts you off in the middle of work, or you keep wishing for Opus or Claude Code, Pro pays for itself.</p>
+<h3>What Pro will not do</h3>
+<ul>
+<li><strong>Make images or video.</strong> Claude can read images. It does not generate them.</li>
+<li><strong>Give you the API.</strong> Developer access through the Claude Console is billed separately. Pro includes no API credits.</li>
+<li><strong>Include Fable 5.2.</strong> On Pro it runs on credits only.</li>
+</ul>
+<h2>The cheapest honest way to pay</h2>
+<ol>
+<li><strong>Stay on Free</strong> if chat is all you need.</li>
+<li><strong>Pay for Pro yearly</strong> once you know you will keep it. $200 up front works out at $17 a month and saves $40 against 12 monthly payments. Monthly costs more but keeps the exit open.</li>
+<li><strong>Upgrade only when the one-week test says so.</strong> Max and Ultra are monthly only, so you are never locked in for a year.</li>
+</ol>
+<p>A few billing rules worth knowing before you click:</p>
+<ul>
+<li><strong>Annual Pro to Max.</strong> If your unused Pro balance is worth more than Max, the difference is credited to your account for future bills. Your billing address must match your old subscription.</li>
+<li><strong>Max to Ultra</strong> is charged pro rata for the rest of the month.</li>
+<li><strong>Phone app prices can differ</strong> from the web. On Google Play you pay the full new price and unused time becomes extra days.</li>
+<li><strong>There are no standard discounts.</strong> Support cannot issue coupons. The pricing page lists no student price, only an institution-wide Education plan.</li>
+<li><strong>Cancelling</strong> keeps your plan until the end of the period you paid for. Cancel at least a day before renewal to avoid the next charge.</li>
+</ul>
+<h2>Claude Max vs ChatGPT Pro</h2>
+<p>OpenAI now prices against Anthropic almost step for step. ChatGPT Plus is $20 a month with no yearly option. ChatGPT Pro comes in three monthly tiers.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Price a month</th>
+<th>Anthropic</th>
+<th>OpenAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$20</td>
+<td>Claude Pro, or $17 a month yearly</td>
+<td>ChatGPT Plus, monthly only</td>
+</tr>
+<tr>
+<td>$100</td>
+<td>Claude Max, 5 times Pro</td>
+<td>ChatGPT Pro 100, 5 times Plus</td>
+</tr>
+<tr>
+<td>$200</td>
+<td>Claude Ultra, 10 times Pro weekly</td>
+<td>ChatGPT Pro 200, 10 times Plus</td>
+</tr>
+<tr>
+<td>$500</td>
+<td>No plan</td>
+<td>ChatGPT Pro 500, 25 times Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither is better across the board. Pick the one your work already runs in. ChatGPT makes images and Claude does not. Claude Code and Codex are each included with their family’s plans, and both now share one allowance with chat. Paying for the top tier of both is rarely worth it. Pay for one, and keep the other on its $20 plan if you need it.</p>
+<h2>If you are a team of 2 or more</h2>
+<p>Look at Team before buying several Pro plans.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Team seat</th>
+<th>Monthly billing</th>
+<th>Yearly billing</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>$25 a seat</td>
+<td>$20 a seat</td>
+<td>More than Pro</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>$125 a seat</td>
+<td>$100 a seat</td>
+<td>5 times a Standard seat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Team runs from 2 to 150 seats, and you can mix seat types. It adds central billing, single sign-on, up to $500 a month in pooled API credits, and no training on your data by default. Five yearly Standard seats cost $1,200 a year. Five yearly Pro plans cost $1,000, without the admin and billing tools.</p>
+<h2>Your data on Free, Pro and Max</h2>
+<p>The same privacy rules cover all three individual plans.</p>
+<ul>
+<li>Your chats can help train Anthropic’s models if the setting is on. Turn it off under Settings &gt; Privacy, “Help improve our AI models”. That stops future use, not training already under way.</li>
+<li>Incognito chats are on every plan. They are not saved to history or memory and are not used for training.</li>
+<li>Team and Enterprise do not train on your data by default.</li>
+</ul>
+<h2>You can ignore these</h2>
+<ul>
+<li><strong>Max 20x.</strong> It was renamed Ultra on 30 October 2026. Guides that still list it are out of date.</li>
+<li><strong>Two Pro accounts.</strong> Split history and against the usage policy.</li>
+<li><strong>Upgrading for priority access.</strong> It is not worth $80 a month on its own.</li>
+<li><strong>Ultra for a weekly shortfall.</strong> Ultra’s big change is the missing 5-hour limit. If the week is your problem, Max is the cheaper first step.</li>
+</ul>
+<h2>Questions people ask</h2>
+<h3>Is Claude Pro worth it over Max?</h3>
+<p>For most people, yes. Pro has the same models and tools. Max is worth the extra $80 a month only if limits stop your work several times a week.</p>
+<h3>Is Claude Pro worth it in 2026?</h3>
+<p>Yes, if you use Claude daily or want Opus 5.5 or Claude Code. Since September, Opus 5.5 is on Pro at no extra cost, which makes the $20 plan better value than it was.</p>
+<h3>Does Claude Max run faster than Claude Pro?</h3>
+<p>Both use the same models. Max gives you more usage and lists priority access when traffic is high, which helps at busy times. Anthropic does not promise faster answers on Max.</p>
+<h3>Why is Claude Pro so limited?</h3>
+<p>Limits are measured in compute, not messages. Long chats, big files, Opus and Fable all use more of it. Fresh chats, Projects and Sonnet for routine work make Pro last much longer.</p>
+<h3>Is ChatGPT Pro better than Claude Max?</h3>
+<p>They cost the same at $100 and $200. ChatGPT Pro also has a $500 tier and makes images. Claude is the pick if your work is long documents, writing or Claude Code. Choose the one you already use.</p>
+<h3>Is Claude Pro better than ChatGPT Plus?</h3>
+<p>Both cost $20 a month. Claude Pro can be paid yearly for $17 a month, ChatGPT Plus cannot. Claude is stronger for long documents and coding with Claude Code. ChatGPT does images and voice better.</p>
+<h3>Is Claude Pro really better than Free?</h3>
+<p>Pro gives you Opus 5.5, Claude Code, Research, unlimited Projects and more usage per session. The models on Free, Sonnet and Haiku, are the same quality on both plans.</p>
+<h3>Does Claude Pro include Claude Code?</h3>
+<p>Yes. Claude Code is on Pro, Max and Ultra, and it shares the same limits as chat. It is not on Free.</p>
+<h3>Does Claude Pro include Opus 5.5?</h3>
+<p>Yes, at no extra cost since 22 September 2026.</p>
+<h3>Is there a free trial of Claude Pro?</h3>
+<p>Anthropic’s pricing page lists no free trial for Pro. Use the Free plan for a week as your trial.</p>
+<h3>Can I pay for Max yearly?</h3>
+<p>No. Max and Ultra are monthly only. Pro is the only individual plan with a yearly price.</p>
+<h3>Is the $200 Claude plan still called Max?</h3>
+<p>No. Since 30 October 2026 the $200 plan is Ultra. Max is the $100 plan.</p>
+<h3>Does Ultra remove every usage limit?</h3>
+<p>No. Verified Ultra accounts have no 5-hour limit, but the weekly limit and the weekly Fable limit stay.</p>
+<h3>Can I switch from Pro to Max and back?</h3>
+<p>Yes. Upgrades are charged pro rata. Because Max bills monthly, you can drop back to Pro at the end of any month.</p>
+<h3>Can Claude make images?</h3>
+<p>No. Claude can read and describe images, and it can build charts and pages in code. It does not generate pictures.</p>
+<h2>More short answers from Uncle</h2>
+<ul><li><a href="/guides/claude-sonnet-vs-opus/">Claude Sonnet vs Opus: when the bigger model is worth it</a></li><li><a href="/guides/cursor-vs-claude-code/">Cursor vs Claude Code: which one to pay for</a></li></ul>
+</div>
+</article>
+</main>
+<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:380px">We keep up so you can decide. Sponsored listings are always labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Site" style="display:flex;flex-direction:column"><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Short answers</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip lists</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#wrong" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Corrections</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">For vendors</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">[YEAR] SaaS Uncle</p></footer>
+</div>
+</body>
+</html>
