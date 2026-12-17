@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor vs Claude Code (Dec 2026): which one to pay for</title>
+<meta name="description" content="Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://saasuncle.com/guides/cursor-vs-claude-code/">
+<meta property="og:title" content="Cursor vs Claude Code (Dec 2026): which one to pay for">
+<meta property="og:description" content="Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saasuncle.com/guides/cursor-vs-claude-code/">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cursor vs Claude Code: which one to pay for", "description": "Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "publisher": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "mainEntityOfPage": "https://saasuncle.com/guides/cursor-vs-claude-code/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saasuncle.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cursor vs Claude Code: which one to pay for", "item": "https://saasuncle.com/guides/cursor-vs-claude-code/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cursor still called Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Since 30 November 2026 the app is called Grok Build. Same editor, new name, new plans."}}, {"@type": "Question", "name": "Can I still use Claude in Cursor or Grok Build?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month) or higher and is billed at API list price from prepaid credit. Old Cursor plans still include a monthly allowance."}}, {"@type": "Question", "name": "Is Claude Code free?", "acceptedAnswer": {"@type": "Answer", "text": "No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token."}}, {"@type": "Question", "name": "Which is cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude."}}, {"@type": "Question", "name": "Which is better for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did."}}, {"@type": "Question", "name": "Which is better for large refactors?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, in most hands-on tests. It plans across files, runs the tests and fixes what breaks without you steering each step."}}, {"@type": "Question", "name": "Does Claude Code have autocomplete?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not predict your next line as you type. Pair it with an editor if you want that."}}, {"@type": "Question", "name": "Can I use Claude Code inside Grok Build or VS Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Install the Claude Code extension. It shows diffs in the editor and shares your open file as context."}}, {"@type": "Question", "name": "Does Claude Code work on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash."}}, {"@type": "Question", "name": "Can either tool use any model?", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only."}}, {"@type": "Question", "name": "What happens to my old Cursor plan?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back."}}, {"@type": "Question", "name": "Which is better for a team?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code if your team works on Claude and wants agent work and CI. Grok Build if your team wants one shared editor and mostly uses Grok models."}}, {"@type": "Question", "name": "Should I switch from Cursor to Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "If your old Cursor plan still includes Claude, there is no rush. If you are about to be moved to a new plan, or are starting fresh, Claude Code gives you more Claude for the money."}}]}]}</script>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.72}
+.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
+.sec{padding-top:clamp(56px,8cqw,120px);padding-bottom:clamp(56px,8cqw,120px)}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
+.d1{margin:0;font-size:clamp(46px,10.2cqw,132px);font-weight:600;letter-spacing:-0.055em;line-height:0.94}
+.d2{margin:0;font-size:clamp(36px,5.6cqw,76px);font-weight:600;letter-spacing:-0.05em;line-height:1}
+.d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
+.lead{margin:0;font-size:clamp(19px,1.9cqw,26px);line-height:1.4;letter-spacing:-0.01em}
+.body{margin:0;font-size:clamp(17px,1.45cqw,20px);line-height:1.5}
+.cap{margin:0;font-size:16px;line-height:1.45}
+.row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
+.t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
+.t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
+.t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.nv{order:3;flex-basis:100%}}
+
+.prose{max-width:760px}
+.prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
+.prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
+.prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 22px;padding-left:24px}
+.prose li{margin:0 0 10px}
+.prose a{color:#4B3BFF;text-decoration:underline;text-underline-offset:3px}
+.prose strong{font-weight:600}
+.prose code{font-family:'Geist Mono',ui-monospace,monospace;font-size:0.9em;background:#F3F4F6;border-radius:6px;padding:2px 6px}
+.tw{overflow-x:auto;margin:8px 0 28px;-webkit-overflow-scrolling:touch}
+.tw .t{font-size:16px;min-width:560px}
+.tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
+.prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
+.gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
+.gcard:hover{opacity:1;border-color:#0A0B0F}
+
+html{scroll-behavior:smooth}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69CFF;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 32px;font-size:18px;font-weight:500"><a href="/#changed" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Short answers</a><a href="/#skip" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Skip lists</a><a href="/guides/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Guides</a><a href="/about/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">About</a></nav><a href="/#ask" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Ask Uncle</a></header><main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
+<nav aria-label="Breadcrumb" class="cap" style="color:#454A5A;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
+<article>
+<h1 class="d2" style="max-width:900px">Cursor vs Claude Code: which one to pay for</h1>
+<p class="cap mono" style="color:#454A5A;margin:20px 0 40px">Checked <time datetime="2026-12-17">17 December 2026</time> · By SaaS Uncle</p>
+<div class="prose">
+<h2>The short answer</h2>
+<p>Uncle says: if you are buying today, pick Claude Code on Claude Pro at $20 a month. If you already pay for an old Cursor Pro plan and use Claude in it, keep that plan and do not switch.</p>
+<p>One thing first. Cursor is now called Grok Build. SpaceX bought it in August, and the name changed on 30 November 2026. The editor still works the same, but the pricing changed in ways that matter if you use Claude models.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Option</th>
+<th>Price</th>
+<th>What you get</th>
+<th>Uncle’s verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code on Claude Pro</td>
+<td>$20 a month, or $17 a month yearly</td>
+<td>Anthropic’s coding agent in your terminal, VS Code, JetBrains, desktop app and browser. Opus 5.5 and Sonnet 5.5 included in your plan’s limits</td>
+<td>Good pick. The most Claude for the money</td>
+</tr>
+<tr>
+<td>Old Cursor Pro, Pro+ or Ultra plan</td>
+<td>$20, $60 or $200 a month</td>
+<td>The editor, plus $20, $70 or $400 of Claude, Gemini or GPT use each month at API prices</td>
+<td>Good pick if you have it. Switching away cannot be undone</td>
+</tr>
+<tr>
+<td>Grok Build Premium (new)</td>
+<td>$30 a month</td>
+<td>The editor, Grok and Composer models, cloud agents. Claude costs extra at API prices from the first request</td>
+<td>Not sure. Fine if you mostly use Grok models</td>
+</tr>
+<tr>
+<td>Grok Build Plus (new)</td>
+<td>$8 a month</td>
+<td>The editor with Grok and Composer models only. No Claude</td>
+<td>Skip it if you want Claude. A cheap try if you do not</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why Claude Code.</strong> Your $20 covers Claude’s best coding models inside a usage allowance. In Grok Build, the same Claude models now cost $30 a month plus every token at list price.</p>
+<p><strong>The catch.</strong> Claude Code only runs Claude models, and it has no tab autocomplete of its own. If you love Cursor’s inline predictions, you lose them.</p>
+<p><strong>The way out.</strong> Easy. Claude Pro is monthly, so you can stop at the end of any month. Claude Code also installs as an extension inside Grok Build and VS Code, so you can keep your editor and add it.</p>
+<p>Checked against <a href="https://claude.com/pricing" rel="noopener" target="_blank">claude.com/pricing</a>, the <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Claude Code docs</a>, <a href="https://grok.com/pricing" rel="noopener" target="_blank">grok.com/pricing</a> and the <a href="https://docs.grok.com/build/agents-window/models-and-pricing" rel="noopener" target="_blank">Grok Build models and pricing docs</a> on 17 December 2026.</p>
+<h2>What happened to Cursor in 2026</h2>
+<p>Most “Cursor vs Claude Code” pages on Google were written before this. Read them with the dates below in mind.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Date</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 Dec 2026</td>
+<td>@Cursor mentions in Slack, GitHub and other apps became @Build</td>
+</tr>
+<tr>
+<td>30 Nov 2026</td>
+<td>Cursor was renamed Grok Build. The Cursor desktop app became the Grok Build desktop app, and the Cursor CLI merged into the grok command</td>
+</tr>
+<tr>
+<td>25 Nov 2026</td>
+<td>OpenAI’s extended deadline for supplying models to Cursor passed. GPT models may still show in the picker, with no promise how long</td>
+</tr>
+<tr>
+<td>12 Oct 2026</td>
+<td>The X Subscription launched. It bundles X, Grok and Cursor. New plans stop including Claude, GPT and Gemini use in the price</td>
+</tr>
+<tr>
+<td>14 Aug 2026</td>
+<td>SpaceX closed its purchase of Cursor, reported at $60 billion</td>
+</tr>
+</tbody>
+</table></div>
+<p>What stayed the same: the editor, your agent sessions and the ability to pick Claude models. SpaceX says the app works the way it did.</p>
+<p>What changed: on the new plans, Grok and Cursor’s own Composer models are the default and are included in your plan. Claude, Gemini and GPT are billed on top at API list price.</p>
+<p>If you chose Cursor in 2025 or early 2026, that was a fair call. It was the best AI editor for many people, and it let you use Claude inside your plan. The deal you signed up for has changed since.</p>
+<h2>The real difference: who is driving</h2>
+<p>The two started from opposite ends, and they still feel that way.</p>
+<ul>
+<li><strong>Cursor, now Grok Build, is an editor you drive.</strong> It is a fork of VS Code. AI sits inside every keystroke: tab predictions, inline edits, chat beside your code, and an agent you can hand tasks to. You see each change and accept or reject it.</li>
+<li><strong>Claude Code is an agent you hand work to.</strong> You describe the job, and it reads the codebase, plans, edits many files, runs the tests, fixes what fails and commits. You review the result.</li>
+</ul>
+<p>The gap is narrower than it was. Claude Code now runs in VS Code, JetBrains, a desktop app with visual diffs, the browser and the Claude phone app. Grok Build now has a terminal agent and cloud agents. But the habit each one builds is still different. One keeps your hands on the keyboard. The other gives you your afternoon back.</p>
+<h2>Side by side</h2>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th></th>
+<th>Claude Code</th>
+<th>Grok Build (formerly Cursor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made by</td>
+<td>Anthropic</td>
+<td>SpaceX (SpaceXAI)</td>
+</tr>
+<tr>
+<td>What it is</td>
+<td>Coding agent</td>
+<td>AI code editor, a fork of VS Code, with agents</td>
+</tr>
+<tr>
+<td>Where it runs</td>
+<td>Terminal, VS Code, JetBrains, desktop app, browser, iPhone and Android app</td>
+<td>Desktop editor, terminal (grok), cloud agents, web, iPhone app</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Claude only: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2</td>
+<td>Grok 4.7, 4.6, 4.5 and Composer 2.5 included. Claude and Gemini at extra cost</td>
+</tr>
+<tr>
+<td>Tab autocomplete</td>
+<td>No</td>
+<td>Yes, its best-known feature</td>
+</tr>
+<tr>
+<td>How you review changes</td>
+<td>Diffs in the desktop app or your IDE, or the finished commit</td>
+<td>Inline diffs, accepted line by line</td>
+</tr>
+<tr>
+<td>Runs on its own for long tasks</td>
+<td>Yes, including scheduled and cloud tasks</td>
+<td>Yes, through cloud agents on Premium and up</td>
+</tr>
+<tr>
+<td>CI and scripting</td>
+<td>Yes: GitHub Actions, GitLab CI/CD, a scriptable CLI and an Agent SDK</td>
+<td>Terminal agent and cloud agents. Built mainly for people at the keyboard</td>
+</tr>
+<tr>
+<td>Project rules</td>
+<td>CLAUDE.md file read every session, plus automatic memory</td>
+<td>Project rules and an always-on codebase index</td>
+</tr>
+<tr>
+<td>MCP tool connections</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Entry price with Claude models</td>
+<td>$20 a month (Claude Pro)</td>
+<td>$30 a month (Premium) plus Claude at API list price</td>
+</tr>
+<tr>
+<td>Cheapest paid plan</td>
+<td>$20 a month</td>
+<td>$8 a month (Plus), Grok and Composer models only</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What each one costs</h2>
+<h3>Claude Code</h3>
+<p>There is no separate Claude Code price. It comes with every paid Claude plan and draws from the same usage allowance as chat. It is not on the Free plan.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Claude plan</th>
+<th>Price</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pro</td>
+<td>$20 a month, or $200 a year</td>
+<td>The baseline, with a 5-hour and a weekly limit</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>$100 a month</td>
+<td>5 times Pro, every 5 hours and every week</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>$200 a month</td>
+<td>10 times Pro every week. No 5-hour limit once verified</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>$25 a seat a month, or $20 yearly. Premium seats $125, or $100 yearly</td>
+<td>2 to 150 seats. Premium seats get more usage, plus $500 of pooled credits per team</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Pay per token</td>
+<td>Opus 5.5 at $4 / $20 per million tokens, Sonnet 5.5 at $2 / $10</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you hit a limit, you can wait for the reset, switch on usage credits at API rates, or upgrade. Our <a href="/guides/claude-pro-vs-max/">Claude Pro vs Max</a> guide has the full detail.</p>
+<h3>Grok Build, the new plans</h3>
+<p>New customers buy Grok Build through The X Subscription. It is one weekly usage pool shared across Grok Build, Grok chat, Grok Bot and the Grok apps.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Usage</th>
+<th>Claude models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>$0</td>
+<td>Limited</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>Plus</td>
+<td>$8 a month</td>
+<td>Base</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>$30 a month</td>
+<td>4 times Plus</td>
+<td>API list price from the first request, from prepaid credit</td>
+</tr>
+<tr>
+<td>Super</td>
+<td>$100 a month</td>
+<td>15 times Plus</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>$200 a month</td>
+<td>50 times Plus</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plus also locks you to medium effort, with no fast mode, no Auto model picker, no cloud agents, no Bugbot code review and no API keys of your own. Teams start at $30 a seat and add $0.25 per million tokens on top of third-party model prices.</p>
+<h3>Grok Build, the old Cursor plans</h3>
+<p>If you subscribed before October, you are probably still on one of these. They stay until SpaceX moves you, and it has promised advance notice.</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Old plan</th>
+<th>Price</th>
+<th>Claude, Gemini or GPT use included each month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pro</td>
+<td>$20 a month</td>
+<td>$20 at API prices</td>
+</tr>
+<tr>
+<td>Pro+</td>
+<td>$60 a month</td>
+<td>$70 at API prices</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>$200 a month</td>
+<td>$400 at API prices</td>
+</tr>
+</tbody>
+</table></div>
+<p>Switching to The X Subscription is optional and permanent. Support cannot bring back an old plan once you leave it.</p>
+<h2>What Claude actually costs you in each</h2>
+<p>This is where the two split for anyone who codes with Claude.</p>
+<ul>
+<li><strong>In Claude Code,</strong> Opus 5.5 and Sonnet 5.5 run inside your plan’s allowance. On Pro you pay $20 and stop when the limit hits, unless you turn on credits.</li>
+<li><strong>In Grok Build Premium,</strong> you pay $30 for the plan, then every Claude token at API list price.</li>
+</ul>
+<p>A Cursor Pro user who spent $20 a month on Claude now pays $50 on Premium: $30 for the plan and $20 for the tokens. A heavy user spends far more. One Claude Code user priced a month of their own work on the $20 Pro plan at API rates and got about $824. (<a href="https://asuwa.link/blog/is-claude-pro-a-good-deal/" rel="noopener" target="_blank">asuwa.link</a>) In Grok Build, that same use would be billed in full.</p>
+<p>SpaceX itself says it plainly: if most of your use is on third-party models, the new plans might cost you more.</p>
+<h2>Models: one family or many</h2>
+<p><strong>Claude Code</strong> runs Claude models only. You get Opus 5.5 by default on every paid plan, Sonnet 5.5 for lighter work, Haiku 5.5 for quick jobs, and Fable 5.2 on Max and Ultra or on credits. The upside is that the tool and the model are built by the same company, and new Claude models land there first. Through company accounts it can also run on Amazon Bedrock and Google Cloud Vertex AI.</p>
+<p><strong>Grok Build</strong> gives you more names in the menu:</p>
+<ul>
+<li><strong>Included in your plan:</strong> Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5</li>
+<li><strong>At extra cost on Premium and up:</strong> Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and several Gemini models</li>
+<li><strong>Uncertain:</strong> GPT models. OpenAI said it would stop supplying Cursor, then extended the deadline, and that deadline has passed. Do not plan around them</li>
+</ul>
+<p>If you want to switch models every hour, Grok Build gives you more choice. If you want Claude, Claude Code gives you more Claude for less.</p>
+<h2>How each one finds its way around your code</h2>
+<ul>
+<li><strong>Grok Build</strong> keeps an index of your whole workspace running all the time. It also follows the files you have open and the ones you pin. Context is ready, but it is curated.</li>
+<li><strong>Claude Code</strong> searches your repository when it needs to, the way an engineer would, and opens what is relevant. It reads a CLAUDE.md file at the start of every session for your conventions and commands, and it builds its own memory as it works. Opus 5.5 and Sonnet 5.5 can hold up to 1M tokens.</li>
+</ul>
+<p>The practical difference: Claude Code works the same in any folder, over SSH or in CI with no setup. It spends some of its budget finding its way each session, which a good CLAUDE.md file cuts down.</p>
+<h2>What hands-on tests found</h2>
+<p>No lab has run a fair head-to-head since the rename. These are individual developers’ own tests from 2026, on older model versions.</p>
+<ul>
+<li><strong>Same model, same output.</strong> One developer ran both tools on 120 real tasks over a month. With the same Claude model, code quality was about equal. The tool changed how the work was organised. (<a href="https://www.roborhythms.com/claude-code-vs-cursor/" rel="noopener" target="_blank">RoboRhythms</a>)</li>
+<li><strong>Who won which task.</strong> In the same test, Cursor narrowly won single-file edits and debugging a failing test. Claude Code won multi-file refactors, building new projects from scratch and code review.</li>
+<li><strong>A real refactor.</strong> Splitting a 400-line Express router into three modules, updating callers and adding tests: Claude Code took about 4 minutes and fixed a failing test on its own. Cursor took about 6 minutes and asked for confirmation, which caught a naming choice the developer wanted changed.</li>
+<li><strong>Tokens.</strong> Another developer reported Claude Code using 33,000 tokens on a task where Cursor used 188,000. They gave no method, so treat it as one person’s result. (<a href="https://themarketingagency.ca/blog/claude-code-vs-cursor/" rel="noopener" target="_blank">The Marketing Agency</a>)</li>
+</ul>
+<p>The common thread: on a single file with you watching, the editor is quicker. On a job that spans the codebase, the agent is quicker.</p>
+<h2>Where Claude Code is the better call</h2>
+<ul>
+<li><strong>Changes that touch many files.</strong> Refactors, library upgrades, renaming a pattern across a codebase, adding consistent error handling to every endpoint.</li>
+<li><strong>Work you want to hand off.</strong> Write the task, let it run tests and fix what fails, and come back to a branch or a pull request. Cloud and scheduled tasks keep going with your laptop shut.</li>
+<li><strong>Terminal and server work.</strong> It runs the same over SSH, in Docker or on a build server, with no editor needed.</li>
+<li><strong>CI and automation.</strong> It runs in GitHub Actions and GitLab CI/CD, reviews pull requests, and can be piped into scripts with claude -p.</li>
+<li><strong>People who already pay for Claude.</strong> The same $20 covers chat, Claude Code and the desktop app.</li>
+<li><strong>Long sessions on one codebase.</strong> A CLAUDE.md file and automatic memory carry your conventions from one session to the next.</li>
+</ul>
+<h2>Where Grok Build (Cursor) is the better call</h2>
+<ul>
+<li><strong>Writing code line by line.</strong> Tab predictions finish the next few lines as you type. Claude Code has nothing like it.</li>
+<li><strong>Seeing every change before it lands.</strong> Inline diffs let you accept or reject each edit. Good for learning, pairing and careful production work.</li>
+<li><strong>Front-end work.</strong> Quick visual feedback while you tweak components and styles.</li>
+<li><strong>Switching models.</strong> Grok and Composer for speed, Claude or Gemini when a task needs them.</li>
+<li><strong>The cheapest entry.</strong> Plus at $8 a month is the lowest price for an AI editor with an agent, if you can live without Claude.</li>
+<li><strong>People who do not want a terminal.</strong> It looks and works like VS Code from the first minute.</li>
+</ul>
+<h2>Can you use both?</h2>
+<p>Yes, and many developers do. Claude Code installs as an extension in VS Code and in Grok Build, so you can type with tab predictions and hand the big jobs to Claude Code in the same window.</p>
+<p>The cheapest way to run both today:</p>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>Setup</th>
+<th>Monthly cost</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Pro plus Grok Build Plus</td>
+<td>$28</td>
+<td>Tab predictions from Grok models, Claude for agent work</td>
+</tr>
+<tr>
+<td>Claude Pro plus an old Cursor Pro plan</td>
+<td>$40</td>
+<td>Keeping Claude inside the editor, if you still have the plan</td>
+</tr>
+<tr>
+<td>Claude Max plus Grok Build Plus</td>
+<td>$108</td>
+<td>Heavy daily agent work, with tab predictions</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you run both, give Claude Code the jobs that span the codebase and keep the editor for the code you write yourself. That way you are not paying twice for the same work.</p>
+<h2>If you are on an old Cursor plan</h2>
+<p>This is the part most guides skip.</p>
+<ol>
+<li><strong>Check where your usage goes.</strong> Open your usage page and see how much of last month went on Claude, Gemini or GPT.</li>
+<li><strong>If most of it went to third-party models, stay put.</strong> Your old plan includes $20, $70 or $400 of that use. The new plans include none.</li>
+<li><strong>If you mostly use Composer or Auto, the new plan may suit you.</strong> SpaceX says new plans give at least twice the coding use on its own models.</li>
+<li><strong>Do not switch to try it.</strong> Moving to The X Subscription is permanent. You cannot go back to the old plan.</li>
+<li><strong>Watch your email.</strong> SpaceX says it will move remaining old-plan users at some point, with advance notice, and has given no date.</li>
+</ol>
+<p>If you signed up for Cursor to use Claude, it was a fair call at the time. The plan you bought is still the better deal while it lasts.</p>
+<h2>Your code and your privacy</h2>
+<ul>
+<li><strong>Claude Code</strong> sends the parts of your code it reads to Anthropic to process. Consumer plans let you choose in your privacy settings whether chats and coding sessions help train models. Team and Enterprise plans are not used for training by default.</li>
+<li><strong>Grok Build</strong> has a privacy mode that stops code being stored or used for training. Check it is on.</li>
+<li>In July 2026, the Grok Build terminal tool was reported uploading whole repositories even with its privacy setting switched off. If your code is sensitive, confirm the current behaviour on your own machine before you trust either tool with it.</li>
+<li>Neither runs fully offline. Claude Code needs Anthropic or a cloud provider. Grok Build can point at local models through an OpenAI-compatible endpoint, with fewer features.</li>
+</ul>
+<h2>For teams</h2>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th></th>
+<th>Claude Code</th>
+<th>Grok Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry seat</td>
+<td>Team Standard: $25 a month, or $20 yearly</td>
+<td>$30 a seat (Plus is not available to teams)</td>
+</tr>
+<tr>
+<td>Heavier seat</td>
+<td>Team Premium: $125 a month, or $100 yearly</td>
+<td>$100 or $200 a seat</td>
+</tr>
+<tr>
+<td>Third-party model use</td>
+<td>Not applicable, Claude is included</td>
+<td>API list price plus $0.25 per million tokens</td>
+</tr>
+<tr>
+<td>Shared credits</td>
+<td>$500 pooled across the team</td>
+<td>None stated</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>SSO, central billing, usage controls</td>
+<td>SSO, central billing, usage analytics</td>
+</tr>
+</tbody>
+</table></div>
+<p>A team of 10 on Claude Team Standard pays $200 to $250 a month for Claude Code. The same team on Grok Build pays $300 a month before any Claude usage.</p>
+<h2>How to decide in one week</h2>
+<p>Do not decide on a two-hour trial. Both tools take a few days to get used to.</p>
+<ol>
+<li><strong>Pick two real tasks from your backlog.</strong> One small fix and one change that touches several files.</li>
+<li><strong>Give one tool each task.</strong> Do not switch tools halfway through.</li>
+<li><strong>Track three things:</strong> time to a working result, how much you had to fix by hand, and what it cost.</li>
+<li><strong>Swap and repeat</strong> with two more tasks.</li>
+<li><strong>Check the bill.</strong> Claude Code shows usage with /usage. Grok Build shows it on your account’s usage page.</li>
+</ol>
+<div class="tw"><table class="t">
+<thead>
+<tr>
+<th>What you notice</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You kept reaching for tab completion</td>
+<td>Keep an editor. Add Claude Code for the big jobs</td>
+</tr>
+<tr>
+<td>You left Claude Code running and did something else</td>
+<td>Claude Code is your main tool</td>
+</tr>
+<tr>
+<td>Grok models were good enough for most tasks</td>
+<td>Grok Build Plus or Premium alone may do</td>
+</tr>
+<tr>
+<td>You hit Claude Pro limits by Wednesday</td>
+<td>Look at Claude Max, or Pro with usage credits</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Other tools worth a look</h2>
+<ul>
+<li><strong>OpenAI Codex.</strong> The closest rival to Claude Code: a terminal and cloud coding agent included with ChatGPT plans.</li>
+<li><strong>GitHub Copilot.</strong> Works inside VS Code, Visual Studio and JetBrains, with an agent mode and model choice.</li>
+<li><strong>Windsurf.</strong> Another AI editor built on VS Code, the nearest like-for-like alternative to Cursor.</li>
+<li><strong>Gemini CLI.</strong> Google’s terminal agent, with a free tier, if your budget is tight.</li>
+</ul>
+<p>Check each one’s current price before you buy. This market changes monthly.</p>
+<h2>What users say</h2>
+<ul>
+<li>A developer who ran 120 tasks through both said the margin between them was small, and flips if you care most about a visual editor. (<a href="https://www.roborhythms.com/claude-code-vs-cursor/" rel="noopener" target="_blank">RoboRhythms</a>)</li>
+<li>In a 2026 developer survey cited on dev.to, 46% named Claude Code their most loved AI coding tool, against 19% for Cursor.</li>
+<li>Longtime Cursor Ultra users worry the new plans push them off Claude and GPT. One said they valued Cursor as one editor where they could use the best models. (<a href="https://thenewstack.io/x-subscription-cursor-pricing/" rel="noopener" target="_blank">The New Stack</a>)</li>
+<li>A common complaint about Claude Code is hitting the weekly limit on Pro during heavy weeks.</li>
+</ul>
+<h2>You can ignore these</h2>
+<ul>
+<li><strong>“Cursor is better at code quality.”</strong> With the same model, hands-on tests found the code about equal. The tool changes how you work, not how smart the model is.</li>
+<li><strong>Old price tables.</strong> Any page listing Cursor Pro at $20 with Claude included describes the old plan. The new plans no longer include Claude in the price.</li>
+<li><strong>Model names from early 2026.</strong> Sonnet 4.6, Opus 4.7 and GPT-5.3 have all been replaced.</li>
+<li><strong>“Claude Code is terminal only.”</strong> It now has a desktop app, IDE extensions, a web version and mobile.</li>
+</ul>
+<h2>Questions people ask</h2>
+<h3>Is Cursor still called Cursor?</h3>
+<p>No. Since 30 November 2026 the app is called Grok Build. Same editor, new name, new plans.</p>
+<h3>Can I still use Claude in Cursor or Grok Build?</h3>
+<p>Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month) or higher and is billed at API list price from prepaid credit. Old Cursor plans still include a monthly allowance.</p>
+<h3>Is Claude Code free?</h3>
+<p>No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token.</p>
+<h3>Which is cheaper?</h3>
+<p>For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude.</p>
+<h3>Which is better for beginners?</h3>
+<p>Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did.</p>
+<h3>Which is better for large refactors?</h3>
+<p>Claude Code, in most hands-on tests. It plans across files, runs the tests and fixes what breaks without you steering each step.</p>
+<h3>Does Claude Code have autocomplete?</h3>
+<p>No. It does not predict your next line as you type. Pair it with an editor if you want that.</p>
+<h3>Can I use Claude Code inside Grok Build or VS Code?</h3>
+<p>Yes. Install the Claude Code extension. It shows diffs in the editor and shares your open file as context.</p>
+<h3>Does Claude Code work on Windows?</h3>
+<p>Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash.</p>
+<h3>Can either tool use any model?</h3>
+<p>Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only.</p>
+<h3>What happens to my old Cursor plan?</h3>
+<p>Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back.</p>
+<h3>Which is better for a team?</h3>
+<p>Claude Code if your team works on Claude and wants agent work and CI. Grok Build if your team wants one shared editor and mostly uses Grok models.</p>
+<h3>Should I switch from Cursor to Claude Code?</h3>
+<p>If your old Cursor plan still includes Claude, there is no rush. If you are about to be moved to a new plan, or are starting fresh, Claude Code gives you more Claude for the money.</p>
+<h2>More short answers from Uncle</h2>
+<ul><li><a href="/guides/claude-pro-vs-max/">Claude Pro vs Max: which plan you actually need</a></li><li><a href="/guides/claude-sonnet-vs-opus/">Claude Sonnet vs Opus: when the bigger model is worth it</a></li></ul>
+</div>
+</article>
+</main>
+<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:380px">We keep up so you can decide. Sponsored listings are always labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Site" style="display:flex;flex-direction:column"><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Short answers</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip lists</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#wrong" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Corrections</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">For vendors</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">[YEAR] SaaS Uncle</p></footer>
+</div>
+</body>
+</html>
