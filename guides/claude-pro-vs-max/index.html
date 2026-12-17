@@ -21,23 +21,36 @@
 body{margin:0}
 a{color:inherit}a:hover{opacity:0.72}
 .wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
-.sec{padding-top:clamp(56px,8cqw,120px);padding-bottom:clamp(56px,8cqw,120px)}
+.sec{padding-top:clamp(56px,8cqw,112px);padding-bottom:clamp(56px,8cqw,112px)}
 .mono{font-family:'Geist Mono',ui-monospace,monospace}
 .wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
-.d1{margin:0;font-size:clamp(46px,10.2cqw,132px);font-weight:600;letter-spacing:-0.055em;line-height:0.94}
-.d2{margin:0;font-size:clamp(36px,5.6cqw,76px);font-weight:600;letter-spacing:-0.05em;line-height:1}
+.d1{margin:0;font-size:clamp(44px,8.6cqw,112px);font-weight:600;letter-spacing:-0.055em;line-height:0.96}
+.d2{margin:0;font-size:clamp(34px,5cqw,68px);font-weight:600;letter-spacing:-0.05em;line-height:1.02}
 .d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
-.lead{margin:0;font-size:clamp(19px,1.9cqw,26px);line-height:1.4;letter-spacing:-0.01em}
-.body{margin:0;font-size:clamp(17px,1.45cqw,20px);line-height:1.5}
+.lead{margin:0;font-size:clamp(19px,1.9cqw,25px);line-height:1.42;letter-spacing:-0.01em}
+.body{margin:0;font-size:clamp(17px,1.4cqw,19px);line-height:1.55}
 .cap{margin:0;font-size:16px;line-height:1.45}
 .row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
 .t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
 .t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
 .t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.nv{order:3;flex-basis:100%}}
+.nv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.qlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 0;border-top:1px solid #E6E8EC;text-decoration:none}
+.qlist a:hover{opacity:1}.qlist a:hover .qq{text-decoration:underline;text-underline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:20px;padding:28px;border:1px solid #E6E8EC;border-radius:24px;background:#fff}
+.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid #E6E8EC}
+.omt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;border-radius:18px;background:#FFF6ED}
+.chg{display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,1fr);gap:8px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
+.skip{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) auto;gap:6px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
+.mistakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@container (max-width:1040px){.cards,.mistakes{grid-template-columns:1fr}.card{padding:24px}}
+@container (max-width:860px){.hero{grid-template-columns:1fr}}
+@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.chg,.skip{grid-template-columns:1fr;gap:6px}.nvcta{display:none !important}.nv{gap:0 18px !important;font-size:17px !important}}
 
-.prose{max-width:760px}
+.prose{max-width:760px;min-width:0}
 .prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
 .prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
 .prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
@@ -51,6 +64,16 @@ a{color:inherit}a:hover{opacity:0.72}
 .tw .t{font-size:16px;min-width:560px}
 .tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
 .prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
+.gl{display:grid;grid-template-columns:minmax(0,760px) 260px;gap:72px;justify-content:space-between;align-items:start}
+.toc-d{position:sticky;top:24px;padding-top:56px}
+.toc-d ol,.toc-m ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-d a,.toc-m a{display:block;padding:6px 0;font-size:16px;line-height:1.35;color:#454A5A;text-decoration:none}
+.toc-d a:hover,.toc-m a:hover{color:#0A0B0F;opacity:1}
+.toc-m{display:none;margin:24px 0 8px;border:1px solid #E6E8EC;border-radius:16px;padding:14px 18px}
+.toc-m summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+.toc-m ol{margin-top:8px}
+.prose h2{scroll-margin-top:24px}
+@container (max-width:1040px){.gl{grid-template-columns:minmax(0,1fr)}.toc-d{display:none}.toc-m{display:block}}
 .gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
 .gcard:hover{opacity:1;border-color:#0A0B0F}
 
@@ -61,13 +84,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </head>
 <body>
 <div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
-<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 32px;font-size:18px;font-weight:500"><a href="/#changed" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Short answers</a><a href="/#skip" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Skip lists</a><a href="/guides/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Guides</a><a href="/about/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">About</a></nav><a href="/#ask" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Ask Uncle</a></header><main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 30px;font-size:18px;font-weight:500"><a href="/guides/" aria-current="page" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a><a href="/about/">About</a></nav><a class="nvcta" href="/#answers" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Get the answers</a></header><main class="wrap" style="padding-top:clamp(16px,3cqw,40px);padding-bottom:clamp(56px,8cqw,120px)">
 <nav aria-label="Breadcrumb" class="cap" style="color:#454A5A;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
 <article>
-<h1 class="d2" style="max-width:900px">Claude Pro vs Max: which plan you actually need</h1>
-<p class="cap mono" style="color:#454A5A;margin:20px 0 40px">Checked <time datetime="2026-12-17">17 December 2026</time> · By SaaS Uncle</p>
+<h1 class="d2" style="max-width:920px">Claude Pro vs Max: which plan you actually need</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 8px"><span class="mono" style="display:inline-block;font-size:16px;font-weight:500;line-height:1;padding:8px 11px;border-radius:7px;border:1.5px solid #0A0B0F;color:#0A0B0F;transform:rotate(-1.5deg);white-space:nowrap">Checked 17 Dec 2026</span><p class="cap" style="color:#454A5A">Prices are US web prices before tax.</p></div>
+<div class="gl">
 <div class="prose">
-<h2>The short answer</h2>
+<details class="toc-m"><summary>On this page</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#what-each-plan-costs">What each plan costs</a></li><li><a href="#what-stays-the-same-on-pro-and-max">What stays the same on Pro and Max</a></li><li><a href="#what-max-adds">What Max adds</a></li><li><a href="#where-ultra-fits">Where Ultra fits</a></li><li><a href="#how-the-usage-limits-work">How the usage limits work</a></li><li><a href="#when-you-hit-a-limit-usage-credits">When you hit a limit: usage credits</a></li><li><a href="#pro-plus-credits-or-max-do-the-maths">Pro plus credits, or Max? Do the maths</a></li><li><a href="#the-one-week-test">The one-week test</a></li><li><a href="#make-pro-last-longer-before-you-pay-more">Make Pro last longer before you pay more</a></li><li><a href="#two-pro-accounts-instead-of-max">Two Pro accounts instead of Max?</a></li><li><a href="#is-claude-pro-worth-it-over-free">Is Claude Pro worth it over Free?</a></li><li><a href="#the-cheapest-honest-way-to-pay">The cheapest honest way to pay</a></li><li><a href="#claude-max-vs-chatgpt-pro">Claude Max vs ChatGPT Pro</a></li><li><a href="#if-you-are-a-team-of-2-or-more">If you are a team of 2 or more</a></li><li><a href="#your-data-on-free-pro-and-max">Your data on Free, Pro and Max</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></details>
+<h2 id="the-short-answer">The short answer</h2>
 <p>Uncle says: stay on Pro. Most people who use Claude every day never need more than $20 a month.</p>
 <p>Move to Max at $100 a month only if the 5-hour limit stops you more than twice a week, or you want Fable 5.2 without paying per use. Move to Ultra at $200 a month only if Max still runs out before the week does.</p>
 <div class="tw"><table class="t">
@@ -104,7 +129,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <p><strong>The catch.</strong> Pro’s 5-hour window fills fast in long Claude Code sessions. Fable 5.2, Anthropic’s top model, costs extra on Pro.</p>
 <p><strong>The way out.</strong> Easy. Max and Ultra bill monthly, so you can step back down at the end of any month. Pro can bill monthly too. If you cancel, the plan runs to the end of the period you paid for.</p>
 <p>Checked against <a href="https://claude.com/pricing" rel="noopener" target="_blank">claude.com/pricing</a> and Anthropic’s help center on 17 December 2026. Prices are US web prices before tax. App store prices can differ.</p>
-<h2>What changed this autumn</h2>
+<div style="margin:8px 0 32px"><div class="omt"><div style="width:44px;height:44px"><span style="flex:none;display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#FFFFFF"><svg width="44" height="44" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span></div><div style="display:flex;flex-direction:column;gap:4px"><p class="cap" style="font-weight:600;color:#6B3F00">One more thing from Uncle</p><p class="body" style="color:#181B24">Before you upgrade, switch on usage credits for a month. Max costs $80 more than Pro. If your overflow costs less than that, Pro plus credits is cheaper.</p></div></div></div>
+<h2 id="what-changed-this-autumn">What changed this autumn</h2>
 <p>Three changes since September decide this question. Many guides were written before them, so check the date on anything you read.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -133,7 +159,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>If you chose Max 20x earlier this year, that was a fair call at the time. You are now on Ultra at the same price, and you got a better deal.</p>
-<h2>What each plan costs</h2>
+<h2 id="what-each-plan-costs">What each plan costs</h2>
 <div class="tw"><table class="t">
 <thead>
 <tr>
@@ -189,7 +215,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 </tbody>
 </table></div>
-<h2>What stays the same on Pro and Max</h2>
+<h2 id="what-stays-the-same-on-pro-and-max">What stays the same on Pro and Max</h2>
 <p>Most of what people pay for is already in Pro. Both plans include:</p>
 <ul>
 <li>Opus 5.5, Sonnet 5.5 and Haiku 5.5</li>
@@ -200,7 +226,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li>Usage credits, so you can keep working past a limit</li>
 </ul>
 <p>So the question is only about room. How often does the limit stop you, and what does the wait cost you?</p>
-<h2>What Max adds</h2>
+<h2 id="what-max-adds">What Max adds</h2>
 <ul>
 <li><strong>5 times Pro’s usage.</strong> It applies to the 5-hour session and to the week.</li>
 <li><strong>Fable 5.2 included.</strong> You can spend up to half your weekly limit on it. Max has a separate weekly Fable limit, and Fable drains it faster than other models.</li>
@@ -209,7 +235,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Priority access when traffic is high.</strong> Anthropic’s Pro help page lists this for Pro too, while the pricing table marks it as Max only. Do not pay $80 a month for this alone.</li>
 </ul>
 <p>Max does not unlock a stronger Opus, Sonnet or Haiku. You get the same models with a bigger allowance.</p>
-<h2>Where Ultra fits</h2>
+<h2 id="where-ultra-fits">Where Ultra fits</h2>
 <p>Ultra is the old Max 20x plan under a new name, at the same $200 a month.</p>
 <ul>
 <li><strong>10 times Pro’s usage every week.</strong></li>
@@ -219,7 +245,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </ul>
 <p>Ultra suits one person: someone whose work stops at the 5-hour wall, such as a developer running Claude Code for most of the day. If your week runs out before your sessions do, Ultra helps less than you would think. Check the weekly meter first.</p>
 <p>Moving from Max to Ultra is charged pro rata for the rest of the billing month.</p>
-<h2>How the usage limits work</h2>
+<h2 id="how-the-usage-limits-work">How the usage limits work</h2>
 <p>Every paid plan has two meters. You can see both under Settings &gt; Usage.</p>
 <ol>
 <li><strong>The session limit.</strong> It resets every 5 hours. Verified Ultra accounts do not have one.</li>
@@ -234,7 +260,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Anthropic can add limits.</strong> The help center says there may be other caps on certain models or features, and service is not guaranteed.</li>
 </ul>
 <p>This is why “5 times Pro” cannot be turned into a message count. It means five times whatever Pro gives you for the same kind of work.</p>
-<h2>When you hit a limit: usage credits</h2>
+<h2 id="when-you-hit-a-limit-usage-credits">When you hit a limit: usage credits</h2>
 <p>You do not have to stop or upgrade. Pro, Max and Ultra can all switch on usage credits and keep working at pay-as-you-go rates.</p>
 <ul>
 <li><strong>Turn them on</strong> in Settings &gt; Usage. If you subscribed through the iPhone or Android app, set them up on the web.</li>
@@ -301,7 +327,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>The API credits that come with Max and Ultra cannot be used to pay for these.</p>
-<h2>Pro plus credits, or Max? Do the maths</h2>
+<h2 id="pro-plus-credits-or-max-do-the-maths">Pro plus credits, or Max? Do the maths</h2>
 <p>Max costs $80 a month more than monthly Pro, and about $83 more than yearly Pro. That gap is the whole decision. There are two ways to measure it.</p>
 <p><strong>Measure it in credits.</strong> A long Opus 5.5 session that reads 200,000 tokens and writes 30,000 costs about $1.40 on credits ($0.80 in, $0.60 out). You would need about 57 sessions like that a month to spend $80. If your overflow is smaller, Pro plus credits is cheaper. If you would blow past $80 every month, Max is cheaper.</p>
 <p><strong>Measure it in time.</strong> Count the hours you sit waiting for the 5-hour reset each month, and multiply by what an hour of your work is worth.</p>
@@ -309,7 +335,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 
 <p>A freelance developer who bills $50 an hour, hits the limit 3 times a week and waits about an hour each time loses around 12 hours a month. That is $600 of time against an $80 upgrade. Max is the easy call. A blogger who hits the limit once a week and switches to other work for an hour loses almost nothing. Pro is the better deal.</p>
 <p><strong>How much a subscription can be worth.</strong> One heavy Claude Code user logged a month of work on the $20 Pro plan and priced it at API list rates. It came to about $824 of usage, roughly 41 times the subscription price. Most of it was cached input being reread. That is one person’s pattern, and metered users would work differently. It still shows that a subscription is the cheapest way to run Claude hard. Keep credits for overflow. (<a href="https://asuwa.link/blog/is-claude-pro-a-good-deal/" rel="noopener" target="_blank">asuwa.link</a>)</p>
-<h2>The one-week test</h2>
+<h2 id="the-one-week-test">The one-week test</h2>
 <p>Do not upgrade on a feeling. Watch one normal week first.</p>
 <ol>
 <li>Open Settings &gt; Usage on Monday and note when your weekly limit resets.</li>
@@ -350,7 +376,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>A full session bar on Tuesday with weekly room to spare is a burst. Credits handle bursts well. A full weekly bar on Thursday with the reset on Sunday is a real shortfall. That is what Max is for.</p>
-<h2>Make Pro last longer before you pay more</h2>
+<h2 id="make-pro-last-longer-before-you-pay-more">Make Pro last longer before you pay more</h2>
 <p>Try these for a week before you upgrade. They cost nothing.</p>
 <ul>
 <li><strong>Start a fresh chat for each new task.</strong> Long threads are the biggest drain.</li>
@@ -361,7 +387,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Turn off connectors you are not using</strong> so they do not fill the context.</li>
 </ul>
 <p>If these get you through the week, you just saved $80 a month.</p>
-<h2>Two Pro accounts instead of Max?</h2>
+<h2 id="two-pro-accounts-instead-of-max">Two Pro accounts instead of Max?</h2>
 <p>Two Pro accounts cost $40 a month against $100 for Max, so people ask. Uncle says skip it.</p>
 <ul>
 <li>Your chats, Projects and memory are split across two accounts.</li>
@@ -369,7 +395,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li>Anthropic’s usage policy forbids getting around product limits on purpose.</li>
 </ul>
 <p>If you need more room, pay for more room.</p>
-<h2>Is Claude Pro worth it over Free?</h2>
+<h2 id="is-claude-pro-worth-it-over-free">Is Claude Pro worth it over Free?</h2>
 <p>Yes, if you use Claude most days. No, if you use it a few times a week.</p>
 <p>Free is better than most people expect. It includes:</p>
 <ul>
@@ -392,13 +418,13 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>More usage per session,</strong> and usage credits when you need more</li>
 </ul>
 <p>Use Free for a week. If a limit cuts you off in the middle of work, or you keep wishing for Opus or Claude Code, Pro pays for itself.</p>
-<h3>What Pro will not do</h3>
+<h3 id="what-pro-will-not-do">What Pro will not do</h3>
 <ul>
 <li><strong>Make images or video.</strong> Claude can read images. It does not generate them.</li>
 <li><strong>Give you the API.</strong> Developer access through the Claude Console is billed separately. Pro includes no API credits.</li>
 <li><strong>Include Fable 5.2.</strong> On Pro it runs on credits only.</li>
 </ul>
-<h2>The cheapest honest way to pay</h2>
+<h2 id="the-cheapest-honest-way-to-pay">The cheapest honest way to pay</h2>
 <ol>
 <li><strong>Stay on Free</strong> if chat is all you need.</li>
 <li><strong>Pay for Pro yearly</strong> once you know you will keep it. $200 up front works out at $17 a month and saves $40 against 12 monthly payments. Monthly costs more but keeps the exit open.</li>
@@ -412,7 +438,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>There are no standard discounts.</strong> Support cannot issue coupons. The pricing page lists no student price, only an institution-wide Education plan.</li>
 <li><strong>Cancelling</strong> keeps your plan until the end of the period you paid for. Cancel at least a day before renewal to avoid the next charge.</li>
 </ul>
-<h2>Claude Max vs ChatGPT Pro</h2>
+<h2 id="claude-max-vs-chatgpt-pro">Claude Max vs ChatGPT Pro</h2>
 <p>OpenAI now prices against Anthropic almost step for step. ChatGPT Plus is $20 a month with no yearly option. ChatGPT Pro comes in three monthly tiers.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -446,7 +472,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>Neither is better across the board. Pick the one your work already runs in. ChatGPT makes images and Claude does not. Claude Code and Codex are each included with their family’s plans, and both now share one allowance with chat. Paying for the top tier of both is rarely worth it. Pay for one, and keep the other on its $20 plan if you need it.</p>
-<h2>If you are a team of 2 or more</h2>
+<h2 id="if-you-are-a-team-of-2-or-more">If you are a team of 2 or more</h2>
 <p>Look at Team before buying several Pro plans.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -473,57 +499,59 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>Team runs from 2 to 150 seats, and you can mix seat types. It adds central billing, single sign-on, up to $500 a month in pooled API credits, and no training on your data by default. Five yearly Standard seats cost $1,200 a year. Five yearly Pro plans cost $1,000, without the admin and billing tools.</p>
-<h2>Your data on Free, Pro and Max</h2>
+<h2 id="your-data-on-free-pro-and-max">Your data on Free, Pro and Max</h2>
 <p>The same privacy rules cover all three individual plans.</p>
 <ul>
 <li>Your chats can help train Anthropic’s models if the setting is on. Turn it off under Settings &gt; Privacy, “Help improve our AI models”. That stops future use, not training already under way.</li>
 <li>Incognito chats are on every plan. They are not saved to history or memory and are not used for training.</li>
 <li>Team and Enterprise do not train on your data by default.</li>
 </ul>
-<h2>You can ignore these</h2>
+<h2 id="you-can-ignore-these">You can ignore these</h2>
 <ul>
 <li><strong>Max 20x.</strong> It was renamed Ultra on 30 October 2026. Guides that still list it are out of date.</li>
 <li><strong>Two Pro accounts.</strong> Split history and against the usage policy.</li>
 <li><strong>Upgrading for priority access.</strong> It is not worth $80 a month on its own.</li>
 <li><strong>Ultra for a weekly shortfall.</strong> Ultra’s big change is the missing 5-hour limit. If the week is your problem, Max is the cheaper first step.</li>
 </ul>
-<h2>Questions people ask</h2>
-<h3>Is Claude Pro worth it over Max?</h3>
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="is-claude-pro-worth-it-over-max">Is Claude Pro worth it over Max?</h3>
 <p>For most people, yes. Pro has the same models and tools. Max is worth the extra $80 a month only if limits stop your work several times a week.</p>
-<h3>Is Claude Pro worth it in 2026?</h3>
+<h3 id="is-claude-pro-worth-it-in-2026">Is Claude Pro worth it in 2026?</h3>
 <p>Yes, if you use Claude daily or want Opus 5.5 or Claude Code. Since September, Opus 5.5 is on Pro at no extra cost, which makes the $20 plan better value than it was.</p>
-<h3>Does Claude Max run faster than Claude Pro?</h3>
+<h3 id="does-claude-max-run-faster-than-claude-pro">Does Claude Max run faster than Claude Pro?</h3>
 <p>Both use the same models. Max gives you more usage and lists priority access when traffic is high, which helps at busy times. Anthropic does not promise faster answers on Max.</p>
-<h3>Why is Claude Pro so limited?</h3>
+<h3 id="why-is-claude-pro-so-limited">Why is Claude Pro so limited?</h3>
 <p>Limits are measured in compute, not messages. Long chats, big files, Opus and Fable all use more of it. Fresh chats, Projects and Sonnet for routine work make Pro last much longer.</p>
-<h3>Is ChatGPT Pro better than Claude Max?</h3>
+<h3 id="is-chatgpt-pro-better-than-claude-max">Is ChatGPT Pro better than Claude Max?</h3>
 <p>They cost the same at $100 and $200. ChatGPT Pro also has a $500 tier and makes images. Claude is the pick if your work is long documents, writing or Claude Code. Choose the one you already use.</p>
-<h3>Is Claude Pro better than ChatGPT Plus?</h3>
+<h3 id="is-claude-pro-better-than-chatgpt-plus">Is Claude Pro better than ChatGPT Plus?</h3>
 <p>Both cost $20 a month. Claude Pro can be paid yearly for $17 a month, ChatGPT Plus cannot. Claude is stronger for long documents and coding with Claude Code. ChatGPT does images and voice better.</p>
-<h3>Is Claude Pro really better than Free?</h3>
+<h3 id="is-claude-pro-really-better-than-free">Is Claude Pro really better than Free?</h3>
 <p>Pro gives you Opus 5.5, Claude Code, Research, unlimited Projects and more usage per session. The models on Free, Sonnet and Haiku, are the same quality on both plans.</p>
-<h3>Does Claude Pro include Claude Code?</h3>
+<h3 id="does-claude-pro-include-claude-code">Does Claude Pro include Claude Code?</h3>
 <p>Yes. Claude Code is on Pro, Max and Ultra, and it shares the same limits as chat. It is not on Free.</p>
-<h3>Does Claude Pro include Opus 5.5?</h3>
+<h3 id="does-claude-pro-include-opus-55">Does Claude Pro include Opus 5.5?</h3>
 <p>Yes, at no extra cost since 22 September 2026.</p>
-<h3>Is there a free trial of Claude Pro?</h3>
+<h3 id="is-there-a-free-trial-of-claude-pro">Is there a free trial of Claude Pro?</h3>
 <p>Anthropic’s pricing page lists no free trial for Pro. Use the Free plan for a week as your trial.</p>
-<h3>Can I pay for Max yearly?</h3>
+<h3 id="can-i-pay-for-max-yearly">Can I pay for Max yearly?</h3>
 <p>No. Max and Ultra are monthly only. Pro is the only individual plan with a yearly price.</p>
-<h3>Is the $200 Claude plan still called Max?</h3>
+<h3 id="is-the-200-claude-plan-still-called-max">Is the $200 Claude plan still called Max?</h3>
 <p>No. Since 30 October 2026 the $200 plan is Ultra. Max is the $100 plan.</p>
-<h3>Does Ultra remove every usage limit?</h3>
+<h3 id="does-ultra-remove-every-usage-limit">Does Ultra remove every usage limit?</h3>
 <p>No. Verified Ultra accounts have no 5-hour limit, but the weekly limit and the weekly Fable limit stay.</p>
-<h3>Can I switch from Pro to Max and back?</h3>
+<h3 id="can-i-switch-from-pro-to-max-and-back">Can I switch from Pro to Max and back?</h3>
 <p>Yes. Upgrades are charged pro rata. Because Max bills monthly, you can drop back to Pro at the end of any month.</p>
-<h3>Can Claude make images?</h3>
+<h3 id="can-claude-make-images">Can Claude make images?</h3>
 <p>No. Claude can read and describe images, and it can build charts and pages in code. It does not generate pictures.</p>
 <h2>More short answers from Uncle</h2>
 <ul><li><a href="/guides/claude-sonnet-vs-opus/">Claude Sonnet vs Opus: when the bigger model is worth it</a></li><li><a href="/guides/cursor-vs-claude-code/">Cursor vs Claude Code: which one to pay for</a></li></ul>
 </div>
+<aside class="toc-d" aria-label="On this page"><p class="cap" style="font-weight:600;margin-bottom:10px">On this page</p><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#what-each-plan-costs">What each plan costs</a></li><li><a href="#what-stays-the-same-on-pro-and-max">What stays the same on Pro and Max</a></li><li><a href="#what-max-adds">What Max adds</a></li><li><a href="#where-ultra-fits">Where Ultra fits</a></li><li><a href="#how-the-usage-limits-work">How the usage limits work</a></li><li><a href="#when-you-hit-a-limit-usage-credits">When you hit a limit: usage credits</a></li><li><a href="#pro-plus-credits-or-max-do-the-maths">Pro plus credits, or Max? Do the maths</a></li><li><a href="#the-one-week-test">The one-week test</a></li><li><a href="#make-pro-last-longer-before-you-pay-more">Make Pro last longer before you pay more</a></li><li><a href="#two-pro-accounts-instead-of-max">Two Pro accounts instead of Max?</a></li><li><a href="#is-claude-pro-worth-it-over-free">Is Claude Pro worth it over Free?</a></li><li><a href="#the-cheapest-honest-way-to-pay">The cheapest honest way to pay</a></li><li><a href="#claude-max-vs-chatgpt-pro">Claude Max vs ChatGPT Pro</a></li><li><a href="#if-you-are-a-team-of-2-or-more">If you are a team of 2 or more</a></li><li><a href="#your-data-on-free-pro-and-max">Your data on Free, Pro and Max</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></aside>
+</div>
 </article>
 </main>
-<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:380px">We keep up so you can decide. Sponsored listings are always labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Site" style="display:flex;flex-direction:column"><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Short answers</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip lists</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#wrong" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Corrections</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">For vendors</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">[YEAR] SaaS Uncle</p></footer>
+<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:400px">We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Answers" style="display:flex;flex-direction:column"><a href="/guides/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Guides</a><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">What changed</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip list</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#check" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we check</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we make money</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">2026 SaaS Uncle</p></footer>
 </div>
 </body>
 </html>
