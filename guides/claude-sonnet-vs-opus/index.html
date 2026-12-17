@@ -21,23 +21,36 @@
 body{margin:0}
 a{color:inherit}a:hover{opacity:0.72}
 .wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
-.sec{padding-top:clamp(56px,8cqw,120px);padding-bottom:clamp(56px,8cqw,120px)}
+.sec{padding-top:clamp(56px,8cqw,112px);padding-bottom:clamp(56px,8cqw,112px)}
 .mono{font-family:'Geist Mono',ui-monospace,monospace}
 .wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
-.d1{margin:0;font-size:clamp(46px,10.2cqw,132px);font-weight:600;letter-spacing:-0.055em;line-height:0.94}
-.d2{margin:0;font-size:clamp(36px,5.6cqw,76px);font-weight:600;letter-spacing:-0.05em;line-height:1}
+.d1{margin:0;font-size:clamp(44px,8.6cqw,112px);font-weight:600;letter-spacing:-0.055em;line-height:0.96}
+.d2{margin:0;font-size:clamp(34px,5cqw,68px);font-weight:600;letter-spacing:-0.05em;line-height:1.02}
 .d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
-.lead{margin:0;font-size:clamp(19px,1.9cqw,26px);line-height:1.4;letter-spacing:-0.01em}
-.body{margin:0;font-size:clamp(17px,1.45cqw,20px);line-height:1.5}
+.lead{margin:0;font-size:clamp(19px,1.9cqw,25px);line-height:1.42;letter-spacing:-0.01em}
+.body{margin:0;font-size:clamp(17px,1.4cqw,19px);line-height:1.55}
 .cap{margin:0;font-size:16px;line-height:1.45}
 .row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
 .t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
 .t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
 .t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.nv{order:3;flex-basis:100%}}
+.nv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.qlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 0;border-top:1px solid #E6E8EC;text-decoration:none}
+.qlist a:hover{opacity:1}.qlist a:hover .qq{text-decoration:underline;text-underline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:20px;padding:28px;border:1px solid #E6E8EC;border-radius:24px;background:#fff}
+.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid #E6E8EC}
+.omt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;border-radius:18px;background:#FFF6ED}
+.chg{display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,1fr);gap:8px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
+.skip{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) auto;gap:6px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
+.mistakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@container (max-width:1040px){.cards,.mistakes{grid-template-columns:1fr}.card{padding:24px}}
+@container (max-width:860px){.hero{grid-template-columns:1fr}}
+@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.chg,.skip{grid-template-columns:1fr;gap:6px}.nvcta{display:none !important}.nv{gap:0 18px !important;font-size:17px !important}}
 
-.prose{max-width:760px}
+.prose{max-width:760px;min-width:0}
 .prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
 .prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
 .prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
@@ -51,6 +64,16 @@ a{color:inherit}a:hover{opacity:0.72}
 .tw .t{font-size:16px;min-width:560px}
 .tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
 .prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
+.gl{display:grid;grid-template-columns:minmax(0,760px) 260px;gap:72px;justify-content:space-between;align-items:start}
+.toc-d{position:sticky;top:24px;padding-top:56px}
+.toc-d ol,.toc-m ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-d a,.toc-m a{display:block;padding:6px 0;font-size:16px;line-height:1.35;color:#454A5A;text-decoration:none}
+.toc-d a:hover,.toc-m a:hover{color:#0A0B0F;opacity:1}
+.toc-m{display:none;margin:24px 0 8px;border:1px solid #E6E8EC;border-radius:16px;padding:14px 18px}
+.toc-m summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+.toc-m ol{margin-top:8px}
+.prose h2{scroll-margin-top:24px}
+@container (max-width:1040px){.gl{grid-template-columns:minmax(0,1fr)}.toc-d{display:none}.toc-m{display:block}}
 .gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
 .gcard:hover{opacity:1;border-color:#0A0B0F}
 
@@ -61,13 +84,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </head>
 <body>
 <div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
-<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 32px;font-size:18px;font-weight:500"><a href="/#changed" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Short answers</a><a href="/#skip" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Skip lists</a><a href="/guides/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Guides</a><a href="/about/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">About</a></nav><a href="/#ask" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Ask Uncle</a></header><main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 30px;font-size:18px;font-weight:500"><a href="/guides/" aria-current="page" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a><a href="/about/">About</a></nav><a class="nvcta" href="/#answers" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Get the answers</a></header><main class="wrap" style="padding-top:clamp(16px,3cqw,40px);padding-bottom:clamp(56px,8cqw,120px)">
 <nav aria-label="Breadcrumb" class="cap" style="color:#454A5A;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
 <article>
-<h1 class="d2" style="max-width:900px">Claude Sonnet vs Opus: when the bigger model is worth it</h1>
-<p class="cap mono" style="color:#454A5A;margin:20px 0 40px">Checked <time datetime="2026-12-17">17 December 2026</time> · By SaaS Uncle</p>
+<h1 class="d2" style="max-width:920px">Claude Sonnet vs Opus: when the bigger model is worth it</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 8px"><span class="mono" style="display:inline-block;font-size:16px;font-weight:500;line-height:1;padding:8px 11px;border-radius:7px;border:1.5px solid #0A0B0F;color:#0A0B0F;transform:rotate(-1.5deg);white-space:nowrap">Checked 17 Dec 2026</span><p class="cap" style="color:#454A5A">Prices are US web prices before tax.</p></div>
+<div class="gl">
 <div class="prose">
-<h2>The short answer</h2>
+<details class="toc-m"><summary>On this page</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#the-four-claude-models-in-one-line-each">The four Claude models, in one line each</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#how-they-compare-spec-by-spec">How they compare, spec by spec</a></li><li><a href="#the-benchmarks">The benchmarks</a></li><li><a href="#where-opus-55-is-worth-it">Where Opus 5.5 is worth it</a></li><li><a href="#where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</a></li><li><a href="#writing-which-one-sounds-better">Writing: which one sounds better?</a></li><li><a href="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</a></li><li><a href="#what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</a></li><li><a href="#effort-matters-as-much-as-the-model">Effort matters as much as the model</a></li><li><a href="#switching-models-in-claude-code">Switching models in Claude Code</a></li><li><a href="#a-simple-way-to-pick-every-time">A simple way to pick, every time</a></li><li><a href="#test-both-on-your-own-work">Test both on your own work</a></li><li><a href="#where-haiku-and-fable-fit">Where Haiku and Fable fit</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></details>
+<h2 id="the-short-answer">The short answer</h2>
 <p>Uncle says: start with Opus 5.5 for anything hard or long, and use Sonnet 5.5 for clear, everyday tasks. On a paid plan you already have both, so you choose per task.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -119,7 +144,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <p><strong>The catch.</strong> Opus costs twice as much per token and fills your plan’s usage meter faster. On a tight plan or a big API bill, that adds up.</p>
 <p><strong>The way out.</strong> Free and instant. You can switch models in the menu next to the send button, or with /model in Claude Code, and the conversation carries on.</p>
 <p>Checked against Anthropic’s <a href="https://platform.claude.com/docs/en/models/overview" rel="noopener" target="_blank">model overview</a>, <a href="https://claude.com/pricing" rel="noopener" target="_blank">pricing page</a> and launch posts on 17 December 2026.</p>
-<h2>The four Claude models, in one line each</h2>
+<div style="margin:8px 0 32px"><div class="omt"><div style="width:44px;height:44px"><span style="flex:none;display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#FFFFFF"><svg width="44" height="44" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span></div><div style="display:flex;flex-direction:column;gap:4px"><p class="cap" style="font-weight:600;color:#6B3F00">One more thing from Uncle</p><p class="body" style="color:#181B24">Cheaper per token is not cheaper per job. In one five-build test, Opus finished for $107.67 against Sonnet’s $118.33, and 154 minutes sooner.</p></div></div></div>
+<h2 id="the-four-claude-models-in-one-line-each">The four Claude models, in one line each</h2>
 <p>Anthropic sells four current models. Sonnet and Opus sit in the middle.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -152,7 +178,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 </tbody>
 </table></div>
-<h2>What changed this autumn</h2>
+<h2 id="what-changed-this-autumn">What changed this autumn</h2>
 <p>Most comparisons on page 1 still describe Opus 4.6, Opus 5 or Sonnet 4.6. The pair you get today is newer, and the gap between them is smaller.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -181,7 +207,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>If you settled on Sonnet earlier this year because Opus was too dear, that was a fair call. Opus 5 cost $5 / $25. The sums have changed.</p>
-<h2>How they compare, spec by spec</h2>
+<h2 id="how-they-compare-spec-by-spec">How they compare, spec by spec</h2>
 <div class="tw"><table class="t">
 <thead>
 <tr>
@@ -264,7 +290,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>Both read text and images, use tools and work in many languages. The window and the output limit are the same, so long documents are no reason to pick one over the other.</p>
-<h2>The benchmarks</h2>
+<h2 id="the-benchmarks">The benchmarks</h2>
 <p>These are Anthropic’s own published scores. They are close, and Sonnet wins one.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -316,7 +342,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </table></div>
 <p>Two things to know before you read too much into this. Opus was mostly tested at max effort, and Sonnet’s best FrontierCode score came at xhigh, not max. And Anthropic still says Opus is “clearly stronger” on complex, open-ended work. Benchmarks are short, clean tasks. The gap shows up on long, messy ones.</p>
 <p>An outside view agrees. Artificial Analysis put Opus 5.5 at 58 on its Intelligence Index and Sonnet 5.5 at 56, first and second when Sonnet launched in September. It also measured Sonnet 5.5 at max effort using more output tokens per task than any model it had tested.</p>
-<h2>Where Opus 5.5 is worth it</h2>
+<h2 id="where-opus-55-is-worth-it">Where Opus 5.5 is worth it</h2>
 <p>Pay for Opus when one wrong step early would spoil everything after it.</p>
 <ul>
 <li><strong>Changes across a whole codebase.</strong> Refactors that touch many files, or architecture decisions with no clear answer.</li>
@@ -326,7 +352,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>High-stakes review.</strong> Contracts, board reports, security-sensitive code, anything you would hate to get wrong.</li>
 <li><strong>Dense visuals and open research.</strong> Reading busy charts, diagrams and screenshots, and pulling a view together from sources that disagree.</li>
 </ul>
-<h2>Where Sonnet 5.5 is the better call</h2>
+<h2 id="where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</h2>
 <p>Use Sonnet when you already know what the finished thing looks like.</p>
 <ul>
 <li><strong>Everyday coding.</strong> A function, a test, an endpoint, a bug with a clear repro.</li>
@@ -335,10 +361,10 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Anything interactive.</strong> It answers faster, which matters when you are waiting.</li>
 <li><strong>Long documents on a budget.</strong> It reads the same 1M tokens at half the price.</li>
 </ul>
-<h2>Writing: which one sounds better?</h2>
+<h2 id="writing-which-one-sounds-better">Writing: which one sounds better?</h2>
 <p>Both 5.5 models write more clearly than the generation before, with the main point up front. One tester ran six office jobs twice on each model. Both got every job right. Sonnet kept closer to word limits: on a 100-word meeting summary Sonnet wrote 102 and 103 words, Opus wrote 118. A full set of jobs cost $0.19 on Sonnet and $0.40 on Opus. (<a href="https://www.aiformortals.co/blog/claude-sonnet-vs-opus" rel="noopener" target="_blank">AI for Mortals</a>)</p>
 <p>For drafting, rewriting and summaries, Sonnet is enough. For a nuanced synthesis or a hard edit of a long piece, Opus earns its price.</p>
-<h2>The price trap: cheaper per token is not always cheaper per job</h2>
+<h2 id="the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</h2>
 <p>Opus costs twice as much per token. It often costs less per finished task, because it takes fewer turns and fewer tokens to get there. Anthropic’s own guide says this, and one public test shows it.</p>
 <p>The same tester built five projects with no follow-up prompts, once on each model, at high effort, and priced every run at API rates:</p>
 <div class="tw"><table class="t">
@@ -384,7 +410,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </table></div>
 <p>Opus was cheaper on three of five builds, cheaper overall and finished sooner on four. On the website rebuild, Sonnet read 215.5M input tokens against Opus’s 90.5M. In blind rankings, Opus won two of the three judged builds. (<a href="https://www.aiformortals.co/blog/claude-sonnet-vs-opus" rel="noopener" target="_blank">AI for Mortals</a>)</p>
 <p>One person’s five builds prove nothing on their own. They do show the rule: on long jobs, measure cost per finished task, not price per token. And keep Sonnet off max effort, where it gets wordy.</p>
-<h2>What each one does to your plan’s limits</h2>
+<h2 id="what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</h2>
 <p>On Pro, Max and Ultra, both models draw from the same usage meter. Opus fills it faster per message, and Fable faster still.</p>
 <ul>
 <li><strong>Free</strong> gives you Sonnet and Haiku. Opus needs a paid plan.</li>
@@ -393,7 +419,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Long chats cost more on either model,</strong> because each reply rereads the conversation.</li>
 </ul>
 <p>Our <a href="/guides/claude-pro-vs-max/">Claude Pro vs Max</a> guide covers the limits in full.</p>
-<h2>Effort matters as much as the model</h2>
+<h2 id="effort-matters-as-much-as-the-model">Effort matters as much as the model</h2>
 <p>Effort tells Claude how hard to work. Higher effort means longer thinking, more tool calls and more checking. Lower effort gives a quicker, more direct pass.</p>
 <ul>
 <li>Both models offer low, medium, high, xhigh and max.</li>
@@ -401,7 +427,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li>Sonnet at max effort writes more tokens per task than any model Artificial Analysis has measured, so it can cost more than Opus at medium. Keep Sonnet on low, medium or high.</li>
 <li>Change one thing at a time. If an answer falls short, raise effort before you switch model, so you know which one helped.</li>
 </ul>
-<h2>Switching models in Claude Code</h2>
+<h2 id="switching-models-in-claude-code">Switching models in Claude Code</h2>
 <p>Claude Code starts on Opus 5.5 on every paid plan. You can change it at any time, and the conversation keeps its history.</p>
 <div class="tw"><table class="t">
 <thead>
@@ -442,7 +468,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p><strong>The best of both: opusplan.</strong> Type /model opusplan. Claude Code uses Opus while it plans, then switches to Sonnet to write the code. You get Opus’s judgment on the plan and Sonnet’s price on the typing. For most coding days, this is the setting Uncle would leave on.</p>
-<h2>A simple way to pick, every time</h2>
+<h2 id="a-simple-way-to-pick-every-time">A simple way to pick, every time</h2>
 <p>Ask four questions about the task. Each yes points toward Opus.</p>
 <ol>
 <li>Is the goal vague, or does it need a decision before any work?</li>
@@ -477,7 +503,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>When Sonnet stalls on a task, hand it to Opus with the plan so far and the error. Do not start again from scratch.</p>
-<h2>Test both on your own work</h2>
+<h2 id="test-both-on-your-own-work">Test both on your own work</h2>
 <p>Anthropic suggests a short test, and it beats any benchmark.</p>
 <ol>
 <li>Pick one short, clear task and one long, multi-step task you do often.</li>
@@ -486,47 +512,49 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li>Note the cost or how much of your limit each used.</li>
 </ol>
 <p>Rerun it when a new model comes out. The answer changes more often than people think.</p>
-<h2>Where Haiku and Fable fit</h2>
+<h2 id="where-haiku-and-fable-fit">Where Haiku and Fable fit</h2>
 <ul>
 <li><strong>Haiku 5.5</strong> is the fastest and cheapest, from $0.10 per million input tokens. Use it for short, high-volume jobs such as sorting tickets or pulling fields out of forms. Anthropic’s scores put it well behind Sonnet on hard work: 39.2% against 70.6% on Terminal-Bench.</li>
 <li><strong>Fable 5.2</strong> sits above Opus at twice the price. Anthropic suggests it only when Opus at higher effort still falls short. It is included on Max and Ultra up to half your weekly limit, and costs credits on Pro.</li>
 </ul>
-<h2>What users say</h2>
+<h2 id="what-users-say">What users say</h2>
 <p>Opinion is split, and both camps have a point. On Reddit’s r/claude, some users find Opus clearly more reliable on tricky work. Others say Sonnet does just as well when you give it a clear plan, and that Opus sometimes overcomplicates simple jobs. That split is the whole answer: Sonnet needs a plan, Opus can make one.</p>
-<h2>You can ignore these</h2>
+<h2 id="you-can-ignore-these">You can ignore these</h2>
 <ul>
 <li><strong>Comparisons of Opus 4.x and Sonnet 4.6.</strong> Those models are legacy now, and their prices ($5 / $25 and $3 / $15) no longer apply to the current pair.</li>
 <li><strong>“Sonnet is one fifth the price of Opus.”</strong> It was true for older models. Today Opus is exactly twice Sonnet’s token price.</li>
 <li><strong>Sonnet at max effort.</strong> It burns tokens for little gain. Move to Opus instead.</li>
 <li><strong>Picking one model for everything.</strong> You already pay for both.</li>
 </ul>
-<h2>Questions people ask</h2>
-<h3>Is Claude Opus better than Sonnet?</h3>
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="is-claude-opus-better-than-sonnet">Is Claude Opus better than Sonnet?</h3>
 <p>For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.5 is close enough and costs half as much per token. On Anthropic’s benchmarks the two are within a few points, and Sonnet wins on Terminal-Bench 4.0.</p>
-<h3>Is Claude Opus slower than Sonnet?</h3>
+<h3 id="is-claude-opus-slower-than-sonnet">Is Claude Opus slower than Sonnet?</h3>
 <p>Yes. Anthropic rates Sonnet 5.5 as fast and Opus 5.5 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. On the API and in Claude Code, Opus also has a fast mode at twice the price.</p>
-<h3>How much more expensive is Opus than Sonnet?</h3>
+<h3 id="how-much-more-expensive-is-opus-than-sonnet">How much more expensive is Opus than Sonnet?</h3>
 <p>Exactly twice per token: $4 against $2 per million input tokens, and $20 against $10 per million output tokens. Per finished task the gap is often smaller, and sometimes Opus is cheaper.</p>
-<h3>Is there anything better than Opus?</h3>
+<h3 id="is-there-anything-better-than-opus">Is there anything better than Opus?</h3>
 <p>Yes. Fable 5.2 is Anthropic’s top model, at $8 / $40 per million tokens. Anthropic suggests it only when Opus at higher effort still falls short.</p>
-<h3>Is Opus 4.5 the best coding model?</h3>
+<h3 id="is-opus-45-the-best-coding-model">Is Opus 4.5 the best coding model?</h3>
 <p>No. Opus 4.5 is a legacy model from 2025. The current Opus is 5.5, and Fable 5.2 sits above it.</p>
-<h3>Which Claude model is best for coding?</h3>
+<h3 id="which-claude-model-is-best-for-coding">Which Claude model is best for coding?</h3>
 <p>Opus 5.5 for long agent runs, big refactors and hard bugs. Sonnet 5.5 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code.</p>
-<h3>Can I use Claude Opus for free?</h3>
+<h3 id="can-i-use-claude-opus-for-free">Can I use Claude Opus for free?</h3>
 <p>No. The Free plan includes Sonnet and Haiku. Opus starts on Pro at $20 a month.</p>
-<h3>Does Sonnet use fewer tokens than Opus?</h3>
+<h3 id="does-sonnet-use-fewer-tokens-than-opus">Does Sonnet use fewer tokens than Opus?</h3>
 <p>Not always. On long jobs Sonnet can use more, because it takes more turns. In one public test Sonnet read 215.5M input tokens on a build where Opus read 90.5M.</p>
-<h3>Can businesses use Opus and Sonnet together?</h3>
+<h3 id="can-businesses-use-opus-and-sonnet-together">Can businesses use Opus and Sonnet together?</h3>
 <p>Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta.</p>
-<h3>Do Opus and Sonnet have the same context window?</h3>
+<h3 id="do-opus-and-sonnet-have-the-same-context-window">Do Opus and Sonnet have the same context window?</h3>
 <p>Yes. Both read up to 1M tokens and write up to 128K tokens in one reply.</p>
 <h2>More short answers from Uncle</h2>
 <ul><li><a href="/guides/claude-pro-vs-max/">Claude Pro vs Max: which plan you actually need</a></li><li><a href="/guides/cursor-vs-claude-code/">Cursor vs Claude Code: which one to pay for</a></li></ul>
 </div>
+<aside class="toc-d" aria-label="On this page"><p class="cap" style="font-weight:600;margin-bottom:10px">On this page</p><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#the-four-claude-models-in-one-line-each">The four Claude models, in one line each</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#how-they-compare-spec-by-spec">How they compare, spec by spec</a></li><li><a href="#the-benchmarks">The benchmarks</a></li><li><a href="#where-opus-55-is-worth-it">Where Opus 5.5 is worth it</a></li><li><a href="#where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</a></li><li><a href="#writing-which-one-sounds-better">Writing: which one sounds better?</a></li><li><a href="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</a></li><li><a href="#what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</a></li><li><a href="#effort-matters-as-much-as-the-model">Effort matters as much as the model</a></li><li><a href="#switching-models-in-claude-code">Switching models in Claude Code</a></li><li><a href="#a-simple-way-to-pick-every-time">A simple way to pick, every time</a></li><li><a href="#test-both-on-your-own-work">Test both on your own work</a></li><li><a href="#where-haiku-and-fable-fit">Where Haiku and Fable fit</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></aside>
+</div>
 </article>
 </main>
-<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:380px">We keep up so you can decide. Sponsored listings are always labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Site" style="display:flex;flex-direction:column"><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Short answers</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip lists</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#wrong" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Corrections</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">For vendors</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">[YEAR] SaaS Uncle</p></footer>
+<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:400px">We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Answers" style="display:flex;flex-direction:column"><a href="/guides/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Guides</a><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">What changed</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip list</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#check" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we check</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we make money</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">2026 SaaS Uncle</p></footer>
 </div>
 </body>
 </html>
