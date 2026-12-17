@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides: SaaS Uncle</title>
+<meta name="description" content="Short, dated answers to the software questions people ask most: which plan, which model, which tool.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://saasuncle.com/guides/">
+<meta property="og:title" content="Guides: SaaS Uncle">
+<meta property="og:description" content="Short, dated answers to the software questions people ask most: which plan, which model, which tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saasuncle.com/guides/">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saasuncle.com/guides/"}]}]}</script>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.72}
+.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
+.sec{padding-top:clamp(56px,8cqw,120px);padding-bottom:clamp(56px,8cqw,120px)}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
+.d1{margin:0;font-size:clamp(46px,10.2cqw,132px);font-weight:600;letter-spacing:-0.055em;line-height:0.94}
+.d2{margin:0;font-size:clamp(36px,5.6cqw,76px);font-weight:600;letter-spacing:-0.05em;line-height:1}
+.d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
+.lead{margin:0;font-size:clamp(19px,1.9cqw,26px);line-height:1.4;letter-spacing:-0.01em}
+.body{margin:0;font-size:clamp(17px,1.45cqw,20px);line-height:1.5}
+.cap{margin:0;font-size:16px;line-height:1.45}
+.row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
+.t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
+.t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
+.t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.nv{order:3;flex-basis:100%}}
+
+.prose{max-width:760px}
+.prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
+.prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
+.prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 22px;padding-left:24px}
+.prose li{margin:0 0 10px}
+.prose a{color:#4B3BFF;text-decoration:underline;text-underline-offset:3px}
+.prose strong{font-weight:600}
+.prose code{font-family:'Geist Mono',ui-monospace,monospace;font-size:0.9em;background:#F3F4F6;border-radius:6px;padding:2px 6px}
+.tw{overflow-x:auto;margin:8px 0 28px;-webkit-overflow-scrolling:touch}
+.tw .t{font-size:16px;min-width:560px}
+.tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
+.prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
+.gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
+.gcard:hover{opacity:1;border-color:#0A0B0F}
+
+html{scroll-behavior:smooth}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69CFF;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 32px;font-size:18px;font-weight:500"><a href="/#changed" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Short answers</a><a href="/#skip" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Skip lists</a><a href="/guides/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Guides</a><a href="/about/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">About</a></nav><a href="/#ask" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Ask Uncle</a></header><main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
+<h1 class="d2">Guides</h1>
+<p class="lead" style="color:#2A2E3A;max-width:680px;margin:20px 0 48px">One question, one answer, dated. Uncle checks the prices and plans so you can decide in one read.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px"><a class="gcard" href="/guides/claude-pro-vs-max/"><span class="d3">Claude Pro vs Max: which plan you actually need</span><span class="body" style="color:#2A2E3A">Pro, Max or Ultra. What each costs, what the limits feel like, and a one-week test to settle it.</span><span class="cap mono" style="color:#454A5A">Checked 17 December 2026</span></a><a class="gcard" href="/guides/claude-sonnet-vs-opus/"><span class="d3">Claude Sonnet vs Opus: when the bigger model is worth it</span><span class="body" style="color:#2A2E3A">Prices, benchmarks, real build costs and a four-question way to pick a model per task.</span><span class="cap mono" style="color:#454A5A">Checked 17 December 2026</span></a><a class="gcard" href="/guides/cursor-vs-claude-code/"><span class="d3">Cursor vs Claude Code: which one to pay for</span><span class="body" style="color:#2A2E3A">Cursor is now Grok Build, and Claude costs extra there. Which one to pay for, and what to do with an old plan.</span><span class="cap mono" style="color:#454A5A">Checked 17 December 2026</span></a></div>
+</main>
+<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:380px">We keep up so you can decide. Sponsored listings are always labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Site" style="display:flex;flex-direction:column"><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Changed this week</a><a href="/#answers" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Short answers</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip lists</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#wrong" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Corrections</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">For vendors</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">[YEAR] SaaS Uncle</p></footer>
+</div>
+</body>
+</html>
