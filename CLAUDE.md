@@ -1,0 +1,46 @@
+# Working on SaaS Uncle
+
+Rules for anyone, person or AI agent, who changes this repo. `README.md` explains how the repo is laid out and how publishing works.
+
+## What the site is
+
+SaaS Uncle is a directory of dated verdicts on software. The promise is "We keep up so you can decide." Each guide answers one question people have before they pay: which plan, which model, which tool. It gives one pick, the price, the catch and the way out, and it shows the day it was last checked.
+
+Uncle is the brand's character. He is a cool, experienced uncle: accurate, and he tells you a little more than you asked, because he cares and wants you to avoid the mistakes he made.
+
+## Voice
+
+- Verdict first. The pick goes before the reasons.
+- Date everything. A fact without a date is not finished.
+- Give facts and never take a dig at a company or at the reader.
+- Name the catch, and say what it costs to leave.
+- Spare the reader's pride. A choice that has aged badly was "a fair call at the time".
+- Calm, plain, short sentences. Sentence case. Numerals.
+- Prices carry the currency sign, the number and the billing period: "$20 a month".
+- No em dashes, no en dashes, no exclamation marks, no emoji, no hype words.
+- No small label above a heading, no pill-shaped labels, no dots between words.
+
+A guide keeps these parts: the short answer with Why, The catch and The way out; "One more thing from Uncle"; "You can ignore these"; "Questions people ask".
+
+## Evidence
+
+- Never state a current price, plan, limit, product name or date from memory. Fetch the vendor's own page first.
+- The vendor's own pages decide the facts. News, forums and social posts are leads until the vendor confirms them.
+- Every change names its source and the date it was checked.
+- Prices are US web prices before tax unless the page says otherwise.
+
+## How to change the site
+
+- Never push to `main`. Work on a branch and open a pull request. A person merges it.
+- One change per pull request. Title it "<Guide>: <what changed>".
+- Fill in the pull request template: what changed, the effect on the verdict (Verdict changed, Verdict holds or Watching), the source and the confidence.
+- A fact usually lives in more than one file. Use "Where things live" in `README.md`, and search the repo for the old value.
+- When a fact on a live guide changes, add a line to `CHANGES` in `src/site2.py` as well.
+- Change a pick only when the evidence changes the verdict, and say "Verdict changed" in the title.
+- Run `python src/build.py` before you open the request. It must end with "Built N pages".
+- Do not remove `noindex`, add tracking, add sponsored content or touch `src/static/CNAME` unless the owner asks.
+- Do not edit the old files in the repo root outside `src/`.
+
+## Internal links
+
+The site uses reverse silo linking. Each guide links up once, early in the body, to its sub-hub, or to its hub until the sub-hub exists, with the target's keyword as the link text. Guides in the same cluster link to their neighbours. Hubs link down to sub-hubs only. Body text does not link across silos.
