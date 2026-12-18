@@ -11,90 +11,419 @@
 <meta property="og:description" content="Sonnet 5.5 or Opus 5.5? Prices, benchmarks, real build costs, plan limits and a simple way to pick the right Claude model for each task.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://saasuncle.com/guides/claude-sonnet-vs-opus/">
-<meta name="theme-color" content="#0A0B0F">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Claude Sonnet vs Opus: when the bigger model is worth it", "description": "Sonnet 5.5 or Opus 5.5? Prices, benchmarks, real build costs, plan limits and a simple way to pick the right Claude model for each task.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "publisher": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "mainEntityOfPage": "https://saasuncle.com/guides/claude-sonnet-vs-opus/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saasuncle.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Claude Sonnet vs Opus: when the bigger model is worth it", "item": "https://saasuncle.com/guides/claude-sonnet-vs-opus/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Claude Opus better than Sonnet?", "acceptedAnswer": {"@type": "Answer", "text": "For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.5 is close enough and costs half as much per token. On Anthropic’s benchmarks the two are within a few points, and Sonnet wins on Terminal-Bench 4.0."}}, {"@type": "Question", "name": "Is Claude Opus slower than Sonnet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anthropic rates Sonnet 5.5 as fast and Opus 5.5 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. On the API and in Claude Code, Opus also has a fast mode at twice the price."}}, {"@type": "Question", "name": "How much more expensive is Opus than Sonnet?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly twice per token: $4 against $2 per million input tokens, and $20 against $10 per million output tokens. Per finished task the gap is often smaller, and sometimes Opus is cheaper."}}, {"@type": "Question", "name": "Is there anything better than Opus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fable 5.2 is Anthropic’s top model, at $8 / $40 per million tokens. Anthropic suggests it only when Opus at higher effort still falls short."}}, {"@type": "Question", "name": "Is Opus 4.5 the best coding model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Opus 4.5 is a legacy model from 2025. The current Opus is 5.5, and Fable 5.2 sits above it."}}, {"@type": "Question", "name": "Which Claude model is best for coding?", "acceptedAnswer": {"@type": "Answer", "text": "Opus 5.5 for long agent runs, big refactors and hard bugs. Sonnet 5.5 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code."}}, {"@type": "Question", "name": "Can I use Claude Opus for free?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Free plan includes Sonnet and Haiku. Opus starts on Pro at $20 a month."}}, {"@type": "Question", "name": "Does Sonnet use fewer tokens than Opus?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. On long jobs Sonnet can use more, because it takes more turns. In one public test Sonnet read 215.5M input tokens on a build where Opus read 90.5M."}}, {"@type": "Question", "name": "Can businesses use Opus and Sonnet together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta."}}, {"@type": "Question", "name": "Do Opus and Sonnet have the same context window?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both read up to 1M tokens and write up to 128K tokens in one reply."}}]}]}</script>
-<style>
-body{margin:0}
-a{color:inherit}a:hover{opacity:0.72}
-.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
-.sec{padding-top:clamp(56px,8cqw,112px);padding-bottom:clamp(56px,8cqw,112px)}
-.mono{font-family:'Geist Mono',ui-monospace,monospace}
-.wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
-.d1{margin:0;font-size:clamp(44px,8.6cqw,112px);font-weight:600;letter-spacing:-0.055em;line-height:0.96}
-.d2{margin:0;font-size:clamp(34px,5cqw,68px);font-weight:600;letter-spacing:-0.05em;line-height:1.02}
-.d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
-.lead{margin:0;font-size:clamp(19px,1.9cqw,25px);line-height:1.42;letter-spacing:-0.01em}
-.body{margin:0;font-size:clamp(17px,1.4cqw,19px);line-height:1.55}
-.cap{margin:0;font-size:16px;line-height:1.45}
-.row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
-.t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
-.t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
-.t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
-.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-.nv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:start}
-.qlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 0;border-top:1px solid #E6E8EC;text-decoration:none}
-.qlist a:hover{opacity:1}.qlist a:hover .qq{text-decoration:underline;text-underline-offset:4px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{display:flex;flex-direction:column;gap:20px;padding:28px;border:1px solid #E6E8EC;border-radius:24px;background:#fff}
-.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid #E6E8EC}
-.omt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;border-radius:18px;background:#FFF6ED}
-.chg{display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,1fr);gap:8px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
-.skip{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) auto;gap:6px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
-.mistakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@container (max-width:1040px){.cards,.mistakes{grid-template-columns:1fr}.card{padding:24px}}
-@container (max-width:860px){.hero{grid-template-columns:1fr}}
-@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.chg,.skip{grid-template-columns:1fr;gap:6px}.nvcta{display:none !important}.nv{gap:0 18px !important;font-size:17px !important}}
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Claude Sonnet vs Opus: when the bigger model is worth it", "description": "Sonnet 5.5 or Opus 5.5? Prices, benchmarks, real build costs, plan limits and a simple way to pick the right Claude model for each task.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "publisher": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "mainEntityOfPage": "https://saasuncle.com/guides/claude-sonnet-vs-opus/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "AI assistants", "item": "https://saasuncle.com/ai-assistants/"}, {"@type": "ListItem", "position": 3, "name": "Claude Sonnet vs Opus: when the bigger model is worth it", "item": "https://saasuncle.com/guides/claude-sonnet-vs-opus/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Claude Opus better than Sonnet?", "acceptedAnswer": {"@type": "Answer", "text": "For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.5 is close enough and costs half as much per token. On Anthropic’s benchmarks the two are within a few points, and Sonnet wins on Terminal-Bench 4.0."}}, {"@type": "Question", "name": "Is Claude Opus slower than Sonnet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anthropic rates Sonnet 5.5 as fast and Opus 5.5 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. On the API and in Claude Code, Opus also has a fast mode at twice the price."}}, {"@type": "Question", "name": "How much more expensive is Opus than Sonnet?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly twice per token: $4 against $2 per million input tokens, and $20 against $10 per million output tokens. Per finished task the gap is often smaller, and sometimes Opus is cheaper."}}, {"@type": "Question", "name": "Is there anything better than Opus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fable 5.2 is Anthropic’s top model, at $8 / $40 per million tokens. Anthropic suggests it only when Opus at higher effort still falls short."}}, {"@type": "Question", "name": "Is Opus 4.5 the best coding model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Opus 4.5 is a legacy model from 2025. The current Opus is 5.5, and Fable 5.2 sits above it."}}, {"@type": "Question", "name": "Which Claude model is best for coding?", "acceptedAnswer": {"@type": "Answer", "text": "Opus 5.5 for long agent runs, big refactors and hard bugs. Sonnet 5.5 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code."}}, {"@type": "Question", "name": "Can I use Claude Opus for free?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Free plan includes Sonnet and Haiku. Opus starts on Pro at $20 a month."}}, {"@type": "Question", "name": "Does Sonnet use fewer tokens than Opus?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. On long jobs Sonnet can use more, because it takes more turns. In one public test Sonnet read 215.5M input tokens on a build where Opus read 90.5M."}}, {"@type": "Question", "name": "Can businesses use Opus and Sonnet together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta."}}, {"@type": "Question", "name": "Do Opus and Sonnet have the same context window?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both read up to 1M tokens and write up to 128K tokens in one reply."}}]}]}</script>
+<style>@font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist fb";src:local("Arial");size-adjust:104%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
+:root{--ink:#0A0B0F;--i:#4B3BFF;--g50:#F5F6F8;--g100:#E6E8EC;--g200:#D2D5DD;--g300:#B9BDC8;--g600:#454A5A;--g700:#2A2E3A;
+--r1:8px;--r2:14px;--r3:24px;--fast:120ms;--mid:240ms;--slow:480ms;--out:cubic-bezier(.22,1,.36,1);--in:cubic-bezier(.4,0,1,1);--pad:56px}
+@view-transition{navigation:auto}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Geist,"Geist fb",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;font-variant-numeric:tabular-nums;hanging-punctuation:first}
+h1,h2,h3{text-wrap:balance}p,dd,li{text-wrap:pretty}
+::selection{background:var(--ink);color:#fff}
+.nw{white-space:nowrap}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block;flex:none}[hidden]{display:none!important}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.wm{font-weight:600;letter-spacing:-.04em;line-height:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #A69CFF;outline-offset:2px;border-radius:var(--r1)}
+.wrap{max-width:1312px;margin:0 auto;padding:0 var(--pad)}
+.skipl{position:absolute;left:16px;top:-64px;z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r2);font-size:16px;font-weight:600}
+.skipl:focus{top:16px}
 
-.prose{max-width:760px;min-width:0}
-.prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
-.prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
-.prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
-.prose p{margin:0 0 18px}
-.prose ul,.prose ol{margin:0 0 22px;padding-left:24px}
-.prose li{margin:0 0 10px}
-.prose a{color:#4B3BFF;text-decoration:underline;text-underline-offset:3px}
+/* header */
+#hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:transform var(--mid) var(--out),border-color var(--mid);view-transition-name:hd}
+#hd.sc{border-color:var(--g100)}#hd.up{transform:translateY(-100%)}
+.hd{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.nv{display:flex;gap:8px;margin-right:auto}
+.nv a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:var(--r2);font-size:16px;font-weight:500;text-decoration:none;transition:background var(--fast)}
+.nv a:hover{background:var(--g50)}
+.ha{display:flex;align-items:center;gap:8px}
+.sb{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--g100);border-radius:var(--r2);font-size:16px;color:var(--g600);transition:border-color var(--fast),color var(--fast)}
+.sb:hover{border-color:var(--ink);color:var(--ink)}
+kbd{font:500 16px/1 "Geist Mono",ui-monospace,monospace;border:1px solid var(--g200);border-radius:var(--r1);padding:4px 8px;color:var(--g600);background:#fff}
+.mb{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:var(--r2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 24px;border-radius:var(--r2);background:var(--i);color:#fff;font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform var(--fast) var(--out),background var(--fast)}
+.btn:hover{background:#3A2BDB}.btn:active{transform:scale(.98)}
+.btn svg{transition:transform var(--fast) var(--out)}.btn:hover svg,.go:hover svg{transform:translateX(4px)}
+.btn.sm{height:44px;padding:0 16px;font-size:16px}.btn.dk{background:var(--ink)}.btn.dk:hover{background:var(--g700)}
+.btn.wh{background:#fff;color:var(--ink)}.btn.wh:hover{background:var(--g100)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:16px;padding-bottom:72px}
+h1{font-size:clamp(40px,5.3vw,72px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}h1 .ln>span{display:block}
+.lead{font-size:22px;line-height:1.45;letter-spacing:-.012em;color:var(--g700)}
+.hl{display:flex;flex-direction:column;gap:24px}.hl .lead{max-width:480px}
+.hc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.stamp{display:inline-flex;align-items:center;gap:8px;font:500 16px/1 "Geist Mono",ui-monospace,monospace;padding:8px 12px;border:1.5px solid var(--ink);border-radius:var(--r1);white-space:nowrap}
+.stamp.tilt{transform:rotate(-2deg)}
+.stamp .ago{color:var(--g600)}
+.stamp.age{border-color:#C88306;color:#6B3F00;background:#FEEEDA}.stamp.old{border-style:dashed;border-color:var(--g300);color:var(--g600)}
+
+/* answer panel */
+.panel{border:1px solid var(--ink);border-radius:var(--r3);background:#fff;padding:12px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:var(--r2);background:var(--g50);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;height:44px;padding:0 16px;font-size:16px;font-weight:600;color:var(--g600);white-space:nowrap;scroll-snap-align:center;transition:background var(--fast),color var(--fast)}
+.tabs button{border-radius:var(--r1)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+[role=tabpanel]{padding:16px 12px 4px}
+.ph{display:flex;gap:16px;align-items:center}
+.face{flex:none;display:block;border-radius:50%;overflow:hidden;background:var(--g50)}
+.q{font-size:16px;color:var(--g600)}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:2px}.pick{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.pick span{display:inline-block;background:var(--i);color:#fff;padding:0 .16em;border-radius:var(--r1)}
+.price{font-size:18px;color:var(--g700)}
+dl{margin-top:12px;border-bottom:1px solid var(--g100)}
+dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--g100);font-size:16px;line-height:1.5}
+dt{font-weight:600}dd{color:var(--g700)}
+.note{margin-top:12px;font-size:16px;line-height:1.5;color:var(--g700)}
+.note b{font-weight:600;color:var(--ink)}
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:18px;font-weight:600;text-decoration:underline;text-decoration-color:var(--i);text-decoration-thickness:2px;text-underline-offset:4px}
+.go svg{transition:transform var(--fast) var(--out)}
+.cp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:var(--r1);font-size:16px;color:var(--g600);transition:color var(--fast),background var(--fast)}
+.cp:hover{color:var(--ink);background:var(--g50)}.cp.ico{width:44px;justify-content:center;padding:0}
+.pf .stamp{margin-left:auto}
+
+/* sections */
+h2{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.how{padding-bottom:96px}
+.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--ink);padding-top:24px}
+.how li{display:flex;flex-direction:column;gap:8px}
+.how h3{display:flex;gap:12px;align-items:baseline}
+.how .num{font-weight:400;color:var(--g600)}
+.how p{font-size:16px;line-height:1.5;color:var(--g700);max-width:36ch}
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:96px;padding-bottom:96px;position:relative}
+.ch::before,.end::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--g100)}
+.ct{position:sticky;top:104px;display:flex;flex-direction:column;gap:20px}
+.ct>div{display:flex;flex-direction:column;gap:20px}
+.wd{font-size:18px;line-height:1.5;color:var(--g700)}
+.wd b{font-weight:600;color:var(--ink)}
+.cv{min-width:0}
+.bw{border:1px solid var(--g200);border-radius:var(--r3);padding:16px;background:#fff}
+.tbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tbs span{height:40px;padding:0 12px;border-radius:var(--r1);background:var(--g50);font-size:16px;line-height:40px;color:var(--g700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bwn{margin-top:16px;font-size:16px;font-weight:600;color:var(--ink)}
+.arrow{display:flex;justify-content:center;padding:16px 0;color:var(--ink)}
+.ql{border:1px solid var(--ink);border-radius:var(--r3);padding:0 24px}
+.ql a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--g100);text-decoration:none}
+.ql a:first-child{border-top:0}
+.ql a>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ql b{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.ql a>span>span{font-size:16px;color:var(--g600)}.ql strong{font-weight:600;color:var(--ink)}
+.ql svg{color:var(--ink);transition:transform var(--fast) var(--out)}.ql a:hover svg{transform:translateX(4px)}.ql a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.cmp>div{border-radius:var(--r3);padding:24px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.cmp h3{font-size:16px;letter-spacing:0;font-weight:600}
+.cmp .big{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.cmp .foot{margin-top:auto;padding-top:16px}
+.old{border:1.5px dashed var(--g300);color:var(--g600)}.old .big{text-decoration:line-through;text-decoration-thickness:2px}
+.new{border:1.5px solid var(--ink)}.new p{color:var(--g700)}.new .big{color:var(--ink)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.fc{height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:500;transition:background var(--fast),color var(--fast),border-color var(--fast)}
+.fc:hover{border-color:var(--ink)}.fc[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chg{border-bottom:1px solid var(--g100)}
+.chg li{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px 24px;align-items:start;padding:20px 0;border-top:1px solid var(--g100);scroll-margin-top:96px}
+.chg li:first-child{border-top:0}
+.chg time{font-size:16px;color:var(--g600);padding-top:2px}
+.chg .mean{grid-column:2}.chg .cp{grid-column:3;grid-row:1}
+.mean{font-size:16px;line-height:1.5;color:var(--g700)}
+.mean a{color:var(--ink);text-underline-offset:3px}
+.vk{font-weight:600}.k1{color:var(--ink)}.k2{color:var(--g600)}.k3{color:#8A5200}
+.chg li:target{animation:flash 1.6s var(--out)}
+.more{margin-top:24px;height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:600;transition:border-color var(--fast)}
+.more:hover{border-color:var(--ink)}
+.skip{border-top:1px solid var(--g100)}
+.skip li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--g100)}
+.skip h3{color:var(--g600)}.skip p{grid-column:1;color:var(--g700)}
+.sk{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/100% 2px}
+.skip a{grid-column:2;grid-row:1/3;align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-underline-offset:3px}
+
+/* the catch band */
+.band{background:var(--ink);color:#fff}
+.band .ch::before{display:none}
+
+.band .lead,.band .wd{color:var(--g300)}.band .wd b{color:#fff}
+.band .face{background:#fff}
+.bu{width:170px;flex:none}.bu svg{width:100%;height:auto}
+.mh{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.mis{display:flex;flex-direction:column}
+.mis li{border-top:1px solid var(--g600);padding:20px 0;display:flex;flex-direction:column;gap:8px}
+.mis p{font-size:18px;line-height:1.5;color:var(--g300)}
+
+/* trust, close, footer */
+
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.trust li{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--g100);padding-top:16px}
+.trust p{font-size:16px;line-height:1.5;color:var(--g700)}
+.end{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;position:relative;padding-top:96px}
+.et{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-bottom:96px}
+.end h2{font-size:clamp(40px,5.3vw,72px);letter-spacing:-.045em;line-height:1.02}
+.end .lead{max-width:560px}
+.ft{padding-bottom:48px}
+.fi{border-top:1px solid var(--ink);padding-top:40px;display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:space-between}
+.fa{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}.fa p{font-size:16px;line-height:1.5;color:var(--g700);max-width:420px}
+.ft nav{display:flex;flex-direction:column}.ft nav a{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+.ft nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.cr{font-size:16px;color:var(--g600);margin-top:32px}
+
+/* dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(10,11,15,.45)}
+#sd{width:min(640px,calc(100vw - 32px));margin:12vh auto auto}
+.sdi{background:#fff;border-radius:var(--r3);overflow:hidden;box-shadow:0 24px 64px -16px rgba(10,11,15,.4)}
+.sr{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--g100);color:var(--g600)}
+#sq{flex:1;min-width:0;height:48px;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink);background:none}
+#sq::-webkit-search-cancel-button{display:none}
+.x{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r2);color:var(--ink)}.x:hover{background:var(--g50)}
+#sl{max-height:min(52vh,440px);overflow:auto;padding:8px}
+#sl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:10px 12px;border-radius:var(--r2);text-decoration:none}
+#sl a b{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sl a span{grid-column:1;font-size:16px;color:var(--g600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sl a i{grid-row:1/3;grid-column:2;font-style:normal;font-size:16px;color:var(--g600)}
+#sl li[aria-selected=true] a,#sl a:hover{background:var(--g50)}
+#sl .none{padding:24px 12px;font-size:16px;color:var(--g600)}
+.sh2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 20px;border-top:1px solid var(--g100);font-size:16px;color:var(--g600)}
+#md{width:100vw;height:100dvh;margin:0}
+.mdi{height:100%;background:#fff;padding:14px 20px 32px;display:flex;flex-direction:column;gap:24px}
+.mt{display:flex;justify-content:space-between;align-items:center}
+.mdi nav{display:flex;flex-direction:column;margin-top:8px}
+.mdi nav a{display:flex;align-items:center;min-height:64px;border-bottom:1px solid var(--g100);font-size:28px;font-weight:600;letter-spacing:-.035em;text-decoration:none}
+.mdi .btn{justify-content:center;margin-top:auto}
+
+/* motion */
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes thud{0%{opacity:0;scale:1.5}60%{opacity:1;scale:.96}100%{scale:1}}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+@keyframes glance{0%,100%{translate:0}25%,70%{translate:2.6px .6px}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes sheet{from{opacity:0;transform:translateY(-12px)}}
+@keyframes flash{from{background:#E3E0FF}}
+@keyframes strike{from{background-size:0 2px}}
+.pu{transform-box:fill-box;transform-origin:50% 0;animation:blink 6s infinite}
+@media (prefers-reduced-motion:no-preference){
+h1 .ln>span{animation:rise 700ms var(--out) both}h1 .ln+.ln>span{animation-delay:80ms}h1 .ln+.ln+.ln>span{animation-delay:160ms}
+.hl .lead{animation:fade var(--slow) var(--out) 200ms both}.hc{animation:fade var(--slow) var(--out) 300ms both}
+.stamp.tilt{animation:thud 320ms var(--out) 800ms both}
+.panel{animation:fade 600ms var(--out) 150ms both}
+[role=tabpanel]:not([hidden]){animation:fade var(--mid) var(--out)}
+[role=tabpanel]:not([hidden]) .pick span{animation:sweep 420ms var(--out) 120ms both}
+[role=tabpanel]:not([hidden]) .pu{animation:glance 1.4s var(--out) 200ms,blink 6s 1.6s infinite}
+.js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity var(--slow) var(--out) var(--d,0ms),transform var(--slow) var(--out) var(--d,0ms)}
+.js [data-rv].in{opacity:1;transform:none}
+@keyframes dim{to{opacity:.28;transform:scale(.97)}}
+.js .bw.in .tbs span{animation:dim 500ms var(--out) calc(var(--d) + 500ms) both}
+.js .skip li .sk{background-size:0 2px;transition:background-size 520ms var(--out) calc(var(--d,0ms) + 240ms)}
+.js .skip li.in .sk{background-size:100% 2px}
+#sd[open] .sdi{animation:pop var(--mid) var(--out)}#md[open] .mdi{animation:sheet var(--mid) var(--out)}
+dialog[open]::backdrop{animation:bd var(--mid) both}
+}
+@keyframes bd{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* responsive */
+@media (min-width:1440px){.hero{gap:96px;padding-top:56px;padding-bottom:96px}}
+@media (max-width:1180px){:root{--pad:32px}.hero{gap:40px}.sb span{display:none}.ch{gap:48px}}
+@media (max-width:1023px){
+.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px}.hl .lead{max-width:600px}
+.nv,.ha .btn{display:none}.mb{display:inline-flex}.sb kbd{display:none}.sb{width:44px;padding:0;justify-content:center;border:0;color:var(--ink)}.ha{margin-left:auto}
+.ch{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:72px;padding-bottom:72px}.ct{position:static}
+
+}
+@media (max-width:599px){
+:root{--pad:20px}
+.hd{height:64px;gap:8px}html{scroll-padding-top:76px}
+.hero{padding-top:24px;padding-bottom:56px;gap:32px}.hl{gap:16px}
+.lead{font-size:18px}.btn{height:52px}
+.panel{padding:8px;margin:0 -8px}[role=tabpanel]{padding:16px 12px 4px}
+.face{width:48px!important;height:48px!important}.face svg{width:48px;height:48px}
+.pick{font-size:28px}
+dl>div{grid-template-columns:1fr;gap:2px}
+.pf .stamp{display:none}
+h2{font-size:28px;letter-spacing:-.035em}
+.how{padding-bottom:56px}.how ol{grid-template-columns:1fr;gap:20px}
+.ch{padding-top:56px;padding-bottom:56px;gap:24px}.ct,.ct>div{gap:16px}
+.tbs{grid-template-columns:repeat(2,minmax(0,1fr))}.tbs span:nth-child(n+9){display:none}
+.ql{padding:0 16px}
+.cmp{grid-template-columns:1fr}
+.chg li{grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px}.chg time{grid-column:1;padding:0}.chg .what,.chg .mean{grid-column:1}.chg .cp{grid-column:2;grid-row:1}
+.trust{grid-template-columns:1fr;gap:20px}
+.end{padding-top:56px;gap:16px}.et{padding-bottom:56px}.bu{width:96px}
+#sd{margin-top:16px}.sh2{display:none}
+}
+/* article page */
+#pg{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.ah{display:flex;flex-direction:column;gap:20px;padding-top:40px;padding-bottom:48px}
+.ah h1{font-size:40px;letter-spacing:-.035em;line-height:1.08;max-width:22ch}
+.ah .lead{max-width:56ch}
+.am{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-size:16px;color:var(--g600)}
+.art{display:grid;grid-template-columns:208px minmax(0,680px) 208px;gap:56px;justify-content:space-between;align-items:start;padding-bottom:96px}
+.rail{position:sticky;top:88px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none;font-size:16px}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;flex-direction:column;border-left:1px solid var(--g100)}
+.rail a{display:block;padding:6px 0 6px 16px;margin-left:-1px;border-left:1px solid transparent;line-height:1.35;color:var(--g600);text-decoration:none;transition:color var(--fast),border-color var(--fast)}
+.rail a:hover{color:var(--ink)}.rail a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.side{position:sticky;top:88px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.side .pick{font-size:28px}.side .price{font-size:16px}
+.side .cp{padding:0;margin-top:4px}
+.prose{min-width:0;font-size:18px;line-height:1.65}
+.prose>*+*{margin-top:20px}
+.prose h2{font-size:28px;letter-spacing:-.03em;line-height:1.15;margin-top:72px;scroll-margin-top:88px;display:flex;align-items:baseline;gap:8px}
+.prose h2+*{margin-top:16px}
+.prose h3{margin-top:40px;scroll-margin-top:88px}.prose h3+*{margin-top:8px}
+.prose a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color var(--fast)}
+.prose a:hover{text-decoration-thickness:2px;text-decoration-color:var(--i)}
 .prose strong{font-weight:600}
-.prose code{font-family:'Geist Mono',ui-monospace,monospace;font-size:0.9em;background:#F3F4F6;border-radius:6px;padding:2px 6px}
-.tw{overflow-x:auto;margin:8px 0 28px;-webkit-overflow-scrolling:touch}
-.tw .t{font-size:16px;min-width:560px}
-.tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
-.prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
-.gl{display:grid;grid-template-columns:minmax(0,760px) 260px;gap:72px;justify-content:space-between;align-items:start}
-.toc-d{position:sticky;top:24px;padding-top:56px}
-.toc-d ol,.toc-m ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.toc-d a,.toc-m a{display:block;padding:6px 0;font-size:16px;line-height:1.35;color:#454A5A;text-decoration:none}
-.toc-d a:hover,.toc-m a:hover{color:#0A0B0F;opacity:1}
-.toc-m{display:none;margin:24px 0 8px;border:1px solid #E6E8EC;border-radius:16px;padding:14px 18px}
-.toc-m summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
-.toc-m ol{margin-top:8px}
-.prose h2{scroll-margin-top:24px}
-@container (max-width:1040px){.gl{grid-template-columns:minmax(0,1fr)}.toc-d{display:none}.toc-m{display:block}}
-.gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
-.gcard:hover{opacity:1;border-color:#0A0B0F}
-
-html{scroll-behavior:smooth}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69CFF;outline-offset:2px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.prose ul,.prose ol{padding-left:24px;list-style:revert}
+.prose li+li{margin-top:8px}.prose li::marker{color:var(--g600)}
+.prose code{font-family:"Geist Mono",ui-monospace,monospace;font-size:16px;background:var(--g50);border-radius:var(--r1);padding:2px 6px}
+.hx{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r1);color:var(--g300);opacity:0;transition:opacity var(--fast),color var(--fast)}
+h2:hover .hx,.hx:focus-visible{opacity:1}.hx:hover{color:var(--ink)}
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:24px;margin-bottom:8px;border:1px solid var(--g100);border-radius:var(--r2)}
+.tw table{width:100%;min-width:560px;border-collapse:collapse;font-size:16px;line-height:1.45}
+.tw th,.tw td{padding:12px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--g100)}
+.tw thead th{border-top:0;font-weight:600;background:var(--g50);white-space:nowrap}
+.tw td:first-child,.tw th:first-child{font-weight:600;position:sticky;left:0;background:#fff;min-width:112px}
+.tw thead th:first-child{background:var(--g50)}
+.tw.sc td:first-child,.tw.sc th:first-child{box-shadow:1px 0 0 var(--g100)}
+/* the short answer */
+.vd{border:1px solid var(--ink);border-radius:var(--r3);padding:24px;margin-top:0}
+.vd>*+*{margin-top:16px}
+.vd .ph{margin-bottom:4px}
+.vd dl{margin-top:16px}.vd .note{font-size:16px}
+.vd .src{font-size:16px;color:var(--g600)}
+.vd .tw{margin-bottom:0}
+/* bars */
+.bars{margin:32px 0 0;padding:24px;border-radius:var(--r3);background:var(--g50)}
+.bars figcaption{font-size:16px;font-weight:600;margin-bottom:16px}
+.br{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:16px;line-height:1.3}
+.br+.br{margin-top:12px}
+.bt{height:28px;border-radius:var(--r1);background:#fff;overflow:hidden}
+.bt i{display:block;height:100%;width:var(--w);min-width:3px;border-radius:var(--r1);background:var(--ink);transform-origin:0 50%}
+.br.pk .bt i{background:var(--i)}.br.pk .bl{font-weight:600}
+.bv{font-weight:600;min-width:56px;text-align:right}
+.bars .fn{margin-top:16px;font-size:16px;color:var(--g600)}
+/* tools */
+.tool{margin-top:32px;border:1px solid var(--ink);border-radius:var(--r3);padding:24px}
+.tool>*+*{margin-top:16px}
+.prose .tool h3{margin-top:0}
+.tool label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;font-size:16px}
+.tool output{font-weight:600}
+.tool input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.tool .res{border-top:1px solid var(--g100);padding-top:16px;font-size:18px;line-height:1.5}
+.tool .res b{font-weight:600}
+.tool .res .pick{font-size:28px;display:block;margin-top:8px}
+.tool .fn{font-size:16px;color:var(--g600)}
+.qs{display:flex;flex-direction:column;gap:8px}
+.qs button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;text-align:left;min-height:44px;padding:10px 12px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;line-height:1.45;transition:border-color var(--fast),background var(--fast)}
+.qs button:hover{border-color:var(--ink)}
+.qs button i{width:24px;height:24px;border:1.5px solid var(--g300);border-radius:var(--r1);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px}
+.qs button[aria-pressed=true]{border-color:var(--ink);background:var(--g50)}
+.qs button[aria-pressed=true] i{background:var(--ink);border-color:var(--ink);color:#fff}
+/* checklist */
+.prose ol.ck{list-style:none;padding:0;border-top:1px solid var(--g100)}
+.ck li{margin:0!important;border-bottom:1px solid var(--g100)}
+.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;cursor:pointer;align-items:start}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck i{width:24px;height:24px;border:1.5px solid var(--g300);border-radius:var(--r1);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:3px;transition:background var(--fast),border-color var(--fast)}
+.ck input:checked+i{background:var(--ink);border-color:var(--ink);color:#fff}
+.ck input:focus-visible+i{outline:3px solid #A69CFF;outline-offset:2px}
+.ck input:checked~span{color:var(--g600);text-decoration:line-through;text-decoration-color:var(--g300)}
+.ckn{font-size:16px;color:var(--g600);margin-top:12px!important}
+/* skip list and questions */
+.prose ul.ig{list-style:none;padding:0;border-top:1px solid var(--g100)}
+.ig li{margin:0!important;padding:12px 0;border-bottom:1px solid var(--g100)}
+.ig strong{color:var(--g600);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ink)}
+.faq{border-top:1px solid var(--g100)}
+.faq details{border-bottom:1px solid var(--g100);margin:0}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:16px;align-items:center;min-height:56px;padding:12px 0;cursor:pointer;font-weight:600;list-style:none;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{transition:transform var(--mid) var(--out)}.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details>div{padding:0 0 20px;color:var(--g700)}.faq details>div>*+*{margin-top:12px}
+/* end of article */
+.sh{margin-top:72px;padding-top:32px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.sh p{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.sh div{display:flex;gap:8px}
+.bt2{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:600;transition:border-color var(--fast)}
+.bt2:hover{border-color:var(--ink)}
+.nxt{padding-top:96px;padding-bottom:96px;position:relative}
+.nxt::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--g100)}
+.nxt h2{margin-bottom:32px}
+.nxt .ql{max-width:760px}
+.cta{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.cta h2{max-width:18ch}.cta div{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ol{background:transparent;box-shadow:inset 0 0 0 1px var(--g600);color:#fff}.btn.ol:hover{background:var(--g700)}
+/* phone reading bar */
+#rb{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;height:52px;padding:0 16px;border-radius:var(--r2);background:var(--ink);color:#fff;font-size:16px;font-weight:600;align-items:center;gap:12px;text-align:left;transition:transform var(--mid) var(--out)}
+#rb.off{transform:translateY(80px)}
+#rb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rb b{font-weight:400;color:var(--g300)}
+#td{width:100vw;margin:auto 0 0}
+.tdi{background:#fff;border-radius:var(--r3) var(--r3) 0 0;padding:8px 20px 24px;max-height:80dvh;overflow:auto}
+.tdi .mt{position:sticky;top:0;background:#fff;padding:8px 0;font-size:18px;font-weight:600}
+.tdi a{display:flex;align-items:center;min-height:48px;border-top:1px solid var(--g100);font-size:16px;text-decoration:none}
+.tdi a[aria-current]{font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+.js .bars .bt i{transform:scaleX(0);transition:transform 700ms var(--out) 120ms}.js .bars.in .bt i{transform:none}
+.js .bars .br:nth-child(3) .bt i{transition-delay:200ms}.js .bars .br:nth-child(4) .bt i{transition-delay:280ms}.js .bars .br:nth-child(5) .bt i{transition-delay:360ms}
+#td[open] .tdi{animation:up var(--mid) var(--out)}
+}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media (max-width:1180px){.art{grid-template-columns:200px minmax(0,680px);justify-content:start;gap:48px}.side{display:none}}
+@media (max-width:1023px){.art{grid-template-columns:minmax(0,680px);justify-content:center}.rail{display:none}#rb{display:flex}.ah{max-width:744px;margin:0 auto}.ft{padding-bottom:96px}}
+@media (max-width:599px){
+.ah{padding-top:24px;padding-bottom:32px;gap:16px}.ah h1{font-size:28px;letter-spacing:-.03em;line-height:1.12}
+.art{padding-bottom:56px}
+.prose{line-height:1.6}.prose h2{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-top:56px}.prose h3{font-size:18px;letter-spacing:-.01em;margin-top:32px}
+.hx{display:none}
+.vd,.tool,.bars{padding:16px;border-radius:var(--r2)}
+.tw{margin-left:-20px;margin-right:-20px;border-radius:0;border-left:0;border-right:0}.vd .tw{margin-left:-16px;margin-right:-16px}
+.tw th,.tw td{padding:12px}.tw td:first-child,.tw th:first-child{padding-left:20px;min-width:96px}
+.br{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.br .bl{grid-column:1/-1}
+.sh p{font-size:18px}.nxt,.cta{padding-top:56px;padding-bottom:56px}
+}
 </style>
 </head>
 <body>
-<div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
-<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 30px;font-size:18px;font-weight:500"><a href="/guides/" aria-current="page" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a><a href="/about/">About</a></nav><a class="nvcta" href="/#answers" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Get the answers</a></header><main class="wrap" style="padding-top:clamp(16px,3cqw,40px);padding-bottom:clamp(56px,8cqw,120px)">
-<nav aria-label="Breadcrumb" class="cap" style="color:#454A5A;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
-<article>
-<h1 class="d2" style="max-width:920px">Claude Sonnet vs Opus: when the bigger model is worth it</h1>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 8px"><span class="mono" style="display:inline-block;font-size:16px;font-weight:500;line-height:1;padding:8px 11px;border-radius:7px;border:1.5px solid #0A0B0F;color:#0A0B0F;transform:rotate(-1.5deg);white-space:nowrap">Checked 17 Dec 2026</span><p class="cap" style="color:#454A5A">Prices are US web prices before tax.</p></div>
-<div class="gl">
+<a class="skipl" href="#main">Skip to the answer</a>
+<header id="hd"><div class="wrap hd">
+<a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a>
+<nav class="nv" aria-label="Main"><a href="/guides/">Guides</a><a href="/#tabs">How it works</a><a href="/#changed">What changed</a><a href="/about/">About</a></nav>
+<div class="ha">
+<button class="sb" data-search aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span><kbd>/</kbd></button>
+<a class="btn sm dk" href="/#answers">Get the answers</a>
+<button class="mb" data-menu aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div><div id="pg" aria-hidden="true"></div></header>
+
+<main id="main"><article>
+<header class="wrap ah">
+<h1>Claude Sonnet vs Opus: when the bigger model is worth it</h1>
+<p class="lead">Prices, benchmarks, real build costs and a four-question way to pick a model per task.</p>
+<div class="am"><span class="stamp"><time datetime="2026-12-17" data-c="1">Checked 17 Dec 2026</time></span><span>11 min read</span><span>US web prices before tax</span></div>
+</header>
+<div class="wrap art">
+<nav class="rail" aria-label="On this page"><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#the-four-claude-models-in-one-line-each">The four Claude models, in one line each</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#how-they-compare-spec-by-spec">How they compare, spec by spec</a></li><li><a href="#the-benchmarks">The benchmarks</a></li><li><a href="#where-opus-55-is-worth-it">Where Opus 5.5 is worth it</a></li><li><a href="#where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</a></li><li><a href="#writing-which-one-sounds-better">Writing: which one sounds better?</a></li><li><a href="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</a></li><li><a href="#what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</a></li><li><a href="#effort-matters-as-much-as-the-model">Effort matters as much as the model</a></li><li><a href="#switching-models-in-claude-code">Switching models in Claude Code</a></li><li><a href="#a-simple-way-to-pick-every-time">A simple way to pick, every time</a></li><li><a href="#test-both-on-your-own-work">Test both on your own work</a></li><li><a href="#where-haiku-and-fable-fit">Where Haiku and Fable fit</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></nav>
 <div class="prose">
-<details class="toc-m"><summary>On this page</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#the-four-claude-models-in-one-line-each">The four Claude models, in one line each</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#how-they-compare-spec-by-spec">How they compare, spec by spec</a></li><li><a href="#the-benchmarks">The benchmarks</a></li><li><a href="#where-opus-55-is-worth-it">Where Opus 5.5 is worth it</a></li><li><a href="#where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</a></li><li><a href="#writing-which-one-sounds-better">Writing: which one sounds better?</a></li><li><a href="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</a></li><li><a href="#what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</a></li><li><a href="#effort-matters-as-much-as-the-model">Effort matters as much as the model</a></li><li><a href="#switching-models-in-claude-code">Switching models in Claude Code</a></li><li><a href="#a-simple-way-to-pick-every-time">A simple way to pick, every time</a></li><li><a href="#test-both-on-your-own-work">Test both on your own work</a></li><li><a href="#where-haiku-and-fable-fit">Where Haiku and Fable fit</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></details>
-<h2 id="the-short-answer">The short answer</h2>
+<h2 id="the-short-answer" class="vh">The short answer</h2><div class="vd"><div class="ph"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><div><p class="q">Claude Sonnet or Opus for my work?</p><p class="pr"><span class="pick"><span>Opus by default</span></span> <span class="price">Both on every paid plan</span></p></div></div>
 <p>Uncle says: start with Opus 5.5 for anything hard or long, and use Sonnet 5.5 for clear, everyday tasks. On a paid plan you already have both, so you choose per task.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
@@ -135,19 +464,16 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 <tr>
 <td>Uncle’s verdict</td>
-<td>Good pick. The default for most work</td>
-<td>Good pick. The right call when you know what “done” looks like</td>
+<td><b class="vk k1">Good pick</b>. The default for most work</td>
+<td><b class="vk k1">Good pick</b>. The right call when you know what “done” looks like</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Why Opus.</strong> It handles vague asks and long, multi-step jobs better, and it often finishes in fewer turns. Anthropic now recommends it as the starting model for most work.</p>
-<p><strong>The catch.</strong> Opus costs twice as much per token and fills your plan’s usage meter faster. On a tight plan or a big API bill, that adds up.</p>
-<p><strong>The way out.</strong> Free and instant. You can switch models in the menu next to the send button, or with /model in Claude Code, and the conversation carries on.</p>
-<p>Checked against Anthropic’s <a href="https://platform.claude.com/docs/en/models/overview" rel="noopener" target="_blank">model overview</a>, <a href="https://claude.com/pricing" rel="noopener" target="_blank">pricing page</a> and launch posts on 17 December 2026.</p>
-<div style="margin:8px 0 32px"><div class="omt"><div style="width:44px;height:44px"><span style="flex:none;display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#FFFFFF"><svg width="44" height="44" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span></div><div style="display:flex;flex-direction:column;gap:4px"><p class="cap" style="font-weight:600;color:#6B3F00">One more thing from Uncle</p><p class="body" style="color:#181B24">Cheaper per token is not cheaper per job. In one five-build test, Opus finished for $107.67 against Sonnet’s $118.33, and 154 minutes sooner.</p></div></div></div>
-<h2 id="the-four-claude-models-in-one-line-each">The four Claude models, in one line each</h2>
+<dl><div><dt>Why</dt><dd>It handles vague asks and long, multi-step jobs better, and it often finishes in fewer turns. Anthropic now recommends it as the starting model for most work.</dd></div><div><dt>The catch</dt><dd>Opus costs twice as much per token and fills your plan’s usage meter faster. On a tight plan or a big API bill, that adds up.</dd></div><div><dt>The way out</dt><dd>Free and instant. You can switch models in the menu next to the send button, or with /model in Claude Code, and the conversation carries on.</dd></div></dl><p class="note"><b>One more thing from Uncle.</b> Cheaper per token is not cheaper per job. In one five-build test, Opus finished for $107.67 against Sonnet’s $118.33, and 154 minutes sooner.</p><p class="src">Checked against Anthropic’s <a href="https://platform.claude.com/docs/en/models/overview" rel="noopener" target="_blank">model overview</a>, <a href="https://claude.com/pricing" rel="noopener" target="_blank">pricing page</a> and launch posts on 17 December 2026.</p>
+</div><h2 id="the-four-claude-models-in-one-line-each">The four Claude models, in one line each<button class="hx" data-cp="#the-four-claude-models-in-one-line-each" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Anthropic sells four current models. Sonnet and Opus sit in the middle.</p>
-<div class="tw"><table class="t">
+<p>Choosing between Claude and another <a href="/ai-assistants/">AI assistant</a>? Uncle keeps those answers on one page.</p>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -178,9 +504,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-changed-this-autumn">What changed this autumn</h2>
+<figure class="bars" data-rv><figcaption>API price per million output tokens</figcaption><div class="br"><span class="bl">Fable 5.2</span><span class="bt"><i style="--w:100.0%"></i></span><span class="bv">$40</span></div><div class="br pk"><span class="bl">Opus 5.5</span><span class="bt"><i style="--w:50.0%"></i></span><span class="bv">$20</span></div><div class="br"><span class="bl">Sonnet 5.5</span><span class="bt"><i style="--w:25.0%"></i></span><span class="bv">$10</span></div><div class="br"><span class="bl">Haiku 5.5</span><span class="bt"><i style="--w:1.2%"></i></span><span class="bv">From $0.50</span></div></figure><h2 id="what-changed-this-autumn">What changed this autumn<button class="hx" data-cp="#what-changed-this-autumn" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Most comparisons on page 1 still describe Opus 4.6, Opus 5 or Sonnet 4.6. The pair you get today is newer, and the gap between them is smaller.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Date</th>
@@ -189,26 +515,26 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </thead>
 <tbody>
 <tr>
-<td>9 Nov 2026</td>
+<td>9 Nov 2026</td>
 <td>Fable 5.2 arrived above Opus at $8 / $40</td>
 </tr>
 <tr>
-<td>7 Oct 2026</td>
+<td>7 Oct 2026</td>
 <td>Haiku 5.5 arrived for high-volume work</td>
 </tr>
 <tr>
-<td>28 Sep 2026</td>
+<td>28 Sep 2026</td>
 <td>Sonnet 5.5 arrived. Anthropic says it is over 30% faster than Sonnet 5 and costs up to 30% less per task, at the same $2 / $10</td>
 </tr>
 <tr>
-<td>22 Sep 2026</td>
+<td>22 Sep 2026</td>
 <td>Opus 5.5 arrived. Anthropic says it matches Fable 5.1 on most work and costs about 40% less to run than Opus 5. Its token price fell 20% to $4 / $20</td>
 </tr>
 </tbody>
 </table></div>
 <p>If you settled on Sonnet earlier this year because Opus was too dear, that was a fair call. Opus 5 cost $5 / $25. The sums have changed.</p>
-<h2 id="how-they-compare-spec-by-spec">How they compare, spec by spec</h2>
-<div class="tw"><table class="t">
+<h2 id="how-they-compare-spec-by-spec">How they compare, spec by spec<button class="hx" data-cp="#how-they-compare-spec-by-spec" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
@@ -290,9 +616,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>Both read text and images, use tools and work in many languages. The window and the output limit are the same, so long documents are no reason to pick one over the other.</p>
-<h2 id="the-benchmarks">The benchmarks</h2>
+<h2 id="the-benchmarks">The benchmarks<button class="hx" data-cp="#the-benchmarks" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>These are Anthropic’s own published scores. They are close, and Sonnet wins one.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Benchmark</th>
@@ -342,7 +668,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </table></div>
 <p>Two things to know before you read too much into this. Opus was mostly tested at max effort, and Sonnet’s best FrontierCode score came at xhigh, not max. And Anthropic still says Opus is “clearly stronger” on complex, open-ended work. Benchmarks are short, clean tasks. The gap shows up on long, messy ones.</p>
 <p>An outside view agrees. Artificial Analysis put Opus 5.5 at 58 on its Intelligence Index and Sonnet 5.5 at 56, first and second when Sonnet launched in September. It also measured Sonnet 5.5 at max effort using more output tokens per task than any model it had tested.</p>
-<h2 id="where-opus-55-is-worth-it">Where Opus 5.5 is worth it</h2>
+<h2 id="where-opus-55-is-worth-it">Where Opus 5.5 is worth it<button class="hx" data-cp="#where-opus-55-is-worth-it" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Pay for Opus when one wrong step early would spoil everything after it.</p>
 <ul>
 <li><strong>Changes across a whole codebase.</strong> Refactors that touch many files, or architecture decisions with no clear answer.</li>
@@ -352,7 +678,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>High-stakes review.</strong> Contracts, board reports, security-sensitive code, anything you would hate to get wrong.</li>
 <li><strong>Dense visuals and open research.</strong> Reading busy charts, diagrams and screenshots, and pulling a view together from sources that disagree.</li>
 </ul>
-<h2 id="where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</h2>
+<h2 id="where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call<button class="hx" data-cp="#where-sonnet-55-is-the-better-call" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Use Sonnet when you already know what the finished thing looks like.</p>
 <ul>
 <li><strong>Everyday coding.</strong> A function, a test, an endpoint, a bug with a clear repro.</li>
@@ -361,13 +687,13 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Anything interactive.</strong> It answers faster, which matters when you are waiting.</li>
 <li><strong>Long documents on a budget.</strong> It reads the same 1M tokens at half the price.</li>
 </ul>
-<h2 id="writing-which-one-sounds-better">Writing: which one sounds better?</h2>
+<h2 id="writing-which-one-sounds-better">Writing: which one sounds better?<button class="hx" data-cp="#writing-which-one-sounds-better" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Both 5.5 models write more clearly than the generation before, with the main point up front. One tester ran six office jobs twice on each model. Both got every job right. Sonnet kept closer to word limits: on a 100-word meeting summary Sonnet wrote 102 and 103 words, Opus wrote 118. A full set of jobs cost $0.19 on Sonnet and $0.40 on Opus. (<a href="https://www.aiformortals.co/blog/claude-sonnet-vs-opus" rel="noopener" target="_blank">AI for Mortals</a>)</p>
 <p>For drafting, rewriting and summaries, Sonnet is enough. For a nuanced synthesis or a hard edit of a long piece, Opus earns its price.</p>
-<h2 id="the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</h2>
+<h2 id="the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job<button class="hx" data-cp="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Opus costs twice as much per token. It often costs less per finished task, because it takes fewer turns and fewer tokens to get there. Anthropic’s own guide says this, and one public test shows it.</p>
 <p>The same tester built five projects with no follow-up prompts, once on each model, at high effort, and priced every run at API rates:</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Build</th>
@@ -410,7 +736,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </table></div>
 <p>Opus was cheaper on three of five builds, cheaper overall and finished sooner on four. On the website rebuild, Sonnet read 215.5M input tokens against Opus’s 90.5M. In blind rankings, Opus won two of the three judged builds. (<a href="https://www.aiformortals.co/blog/claude-sonnet-vs-opus" rel="noopener" target="_blank">AI for Mortals</a>)</p>
 <p>One person’s five builds prove nothing on their own. They do show the rule: on long jobs, measure cost per finished task, not price per token. And keep Sonnet off max effort, where it gets wordy.</p>
-<h2 id="what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</h2>
+<figure class="bars" data-rv><figcaption>Cost of the same five builds, at API prices</figcaption><div class="br"><span class="bl">Sonnet 5.5</span><span class="bt"><i style="--w:100.0%"></i></span><span class="bv">$118.33</span></div><div class="br pk"><span class="bl">Opus 5.5</span><span class="bt"><i style="--w:91.0%"></i></span><span class="bv">$107.67</span></div><p class="fn">Opus also finished in 370 minutes against 524. One tester, five builds.</p></figure><h2 id="what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits<button class="hx" data-cp="#what-each-one-does-to-your-plans-limits" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>On Pro, Max and Ultra, both models draw from the same usage meter. Opus fills it faster per message, and Fable faster still.</p>
 <ul>
 <li><strong>Free</strong> gives you Sonnet and Haiku. Opus needs a paid plan.</li>
@@ -419,7 +745,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Long chats cost more on either model,</strong> because each reply rereads the conversation.</li>
 </ul>
 <p>Our <a href="/guides/claude-pro-vs-max/">Claude Pro vs Max</a> guide covers the limits in full.</p>
-<h2 id="effort-matters-as-much-as-the-model">Effort matters as much as the model</h2>
+<h2 id="effort-matters-as-much-as-the-model">Effort matters as much as the model<button class="hx" data-cp="#effort-matters-as-much-as-the-model" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Effort tells Claude how hard to work. Higher effort means longer thinking, more tool calls and more checking. Lower effort gives a quicker, more direct pass.</p>
 <ul>
 <li>Both models offer low, medium, high, xhigh and max.</li>
@@ -427,9 +753,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li>Sonnet at max effort writes more tokens per task than any model Artificial Analysis has measured, so it can cost more than Opus at medium. Keep Sonnet on low, medium or high.</li>
 <li>Change one thing at a time. If an answer falls short, raise effort before you switch model, so you know which one helped.</li>
 </ul>
-<h2 id="switching-models-in-claude-code">Switching models in Claude Code</h2>
+<h2 id="switching-models-in-claude-code">Switching models in Claude Code<button class="hx" data-cp="#switching-models-in-claude-code" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Claude Code starts on Opus 5.5 on every paid plan. You can change it at any time, and the conversation keeps its history.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>What you want</th>
@@ -468,7 +794,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p><strong>The best of both: opusplan.</strong> Type /model opusplan. Claude Code uses Opus while it plans, then switches to Sonnet to write the code. You get Opus’s judgment on the plan and Sonnet’s price on the typing. For most coding days, this is the setting Uncle would leave on.</p>
-<h2 id="a-simple-way-to-pick-every-time">A simple way to pick, every time</h2>
+<h2 id="a-simple-way-to-pick-every-time">A simple way to pick, every time<button class="hx" data-cp="#a-simple-way-to-pick-every-time" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Ask four questions about the task. Each yes points toward Opus.</p>
 <ol>
 <li>Is the goal vague, or does it need a decision before any work?</li>
@@ -476,7 +802,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li>Will it run for a long time without you checking in?</li>
 <li>Would a mistake be expensive or embarrassing?</li>
 </ol>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Yes answers</th>
@@ -503,58 +829,120 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>When Sonnet stalls on a task, hand it to Opus with the plan so far and the error. Do not start again from scratch.</p>
-<h2 id="test-both-on-your-own-work">Test both on your own work</h2>
+<div class="tool" data-tool="four"><h3>Try it on the task in front of you</h3><div class="qs"><button type="button" aria-pressed="false"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>The goal is vague, or it needs a decision before any work</span></button><button type="button" aria-pressed="false"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>It will touch more than a handful of files or systems</span></button><button type="button" aria-pressed="false"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>It will run for a long time without me checking in</span></button><button type="button" aria-pressed="false"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>A mistake would be expensive or embarrassing</span></button></div><p class="res" aria-live="polite"></p></div><h2 id="test-both-on-your-own-work">Test both on your own work<button class="hx" data-cp="#test-both-on-your-own-work" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Anthropic suggests a short test, and it beats any benchmark.</p>
-<ol>
-<li>Pick one short, clear task and one long, multi-step task you do often.</li>
-<li>Run both on Opus and on Sonnet with the same prompt and files, at default effort.</li>
-<li>Count how many turns each needed to reach something you would use.</li>
-<li>Note the cost or how much of your limit each used.</li>
-</ol>
+<ol class="ck"><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Pick one short, clear task and one long, multi-step task you do often.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Run both on Opus and on Sonnet with the same prompt and files, at default effort.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Count how many turns each needed to reach something you would use.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Note the cost or how much of your limit each used.</span></label></li></ol><p class="ckn" aria-live="polite"></p>
 <p>Rerun it when a new model comes out. The answer changes more often than people think.</p>
-<h2 id="where-haiku-and-fable-fit">Where Haiku and Fable fit</h2>
+<h2 id="where-haiku-and-fable-fit">Where Haiku and Fable fit<button class="hx" data-cp="#where-haiku-and-fable-fit" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li><strong>Haiku 5.5</strong> is the fastest and cheapest, from $0.10 per million input tokens. Use it for short, high-volume jobs such as sorting tickets or pulling fields out of forms. Anthropic’s scores put it well behind Sonnet on hard work: 39.2% against 70.6% on Terminal-Bench.</li>
 <li><strong>Fable 5.2</strong> sits above Opus at twice the price. Anthropic suggests it only when Opus at higher effort still falls short. It is included on Max and Ultra up to half your weekly limit, and costs credits on Pro.</li>
 </ul>
-<h2 id="what-users-say">What users say</h2>
+<h2 id="what-users-say">What users say<button class="hx" data-cp="#what-users-say" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Opinion is split, and both camps have a point. On Reddit’s r/claude, some users find Opus clearly more reliable on tricky work. Others say Sonnet does just as well when you give it a clear plan, and that Opus sometimes overcomplicates simple jobs. That split is the whole answer: Sonnet needs a plan, Opus can make one.</p>
-<h2 id="you-can-ignore-these">You can ignore these</h2>
-<ul>
+<h2 id="you-can-ignore-these">You can ignore these<button class="hx" data-cp="#you-can-ignore-these" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
+<ul class="ig">
 <li><strong>Comparisons of Opus 4.x and Sonnet 4.6.</strong> Those models are legacy now, and their prices ($5 / $25 and $3 / $15) no longer apply to the current pair.</li>
 <li><strong>“Sonnet is one fifth the price of Opus.”</strong> It was true for older models. Today Opus is exactly twice Sonnet’s token price.</li>
 <li><strong>Sonnet at max effort.</strong> It burns tokens for little gain. Move to Opus instead.</li>
 <li><strong>Picking one model for everything.</strong> You already pay for both.</li>
 </ul>
-<h2 id="questions-people-ask">Questions people ask</h2>
-<h3 id="is-claude-opus-better-than-sonnet">Is Claude Opus better than Sonnet?</h3>
-<p>For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.5 is close enough and costs half as much per token. On Anthropic’s benchmarks the two are within a few points, and Sonnet wins on Terminal-Bench 4.0.</p>
-<h3 id="is-claude-opus-slower-than-sonnet">Is Claude Opus slower than Sonnet?</h3>
-<p>Yes. Anthropic rates Sonnet 5.5 as fast and Opus 5.5 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. On the API and in Claude Code, Opus also has a fast mode at twice the price.</p>
-<h3 id="how-much-more-expensive-is-opus-than-sonnet">How much more expensive is Opus than Sonnet?</h3>
-<p>Exactly twice per token: $4 against $2 per million input tokens, and $20 against $10 per million output tokens. Per finished task the gap is often smaller, and sometimes Opus is cheaper.</p>
-<h3 id="is-there-anything-better-than-opus">Is there anything better than Opus?</h3>
-<p>Yes. Fable 5.2 is Anthropic’s top model, at $8 / $40 per million tokens. Anthropic suggests it only when Opus at higher effort still falls short.</p>
-<h3 id="is-opus-45-the-best-coding-model">Is Opus 4.5 the best coding model?</h3>
-<p>No. Opus 4.5 is a legacy model from 2025. The current Opus is 5.5, and Fable 5.2 sits above it.</p>
-<h3 id="which-claude-model-is-best-for-coding">Which Claude model is best for coding?</h3>
-<p>Opus 5.5 for long agent runs, big refactors and hard bugs. Sonnet 5.5 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code.</p>
-<h3 id="can-i-use-claude-opus-for-free">Can I use Claude Opus for free?</h3>
-<p>No. The Free plan includes Sonnet and Haiku. Opus starts on Pro at $20 a month.</p>
-<h3 id="does-sonnet-use-fewer-tokens-than-opus">Does Sonnet use fewer tokens than Opus?</h3>
-<p>Not always. On long jobs Sonnet can use more, because it takes more turns. In one public test Sonnet read 215.5M input tokens on a build where Opus read 90.5M.</p>
-<h3 id="can-businesses-use-opus-and-sonnet-together">Can businesses use Opus and Sonnet together?</h3>
-<p>Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta.</p>
-<h3 id="do-opus-and-sonnet-have-the-same-context-window">Do Opus and Sonnet have the same context window?</h3>
-<p>Yes. Both read up to 1M tokens and write up to 128K tokens in one reply.</p>
-<h2>More short answers from Uncle</h2>
-<ul><li><a href="/guides/claude-pro-vs-max/">Claude Pro vs Max: which plan you actually need</a></li><li><a href="/guides/cursor-vs-claude-code/">Cursor vs Claude Code: which one to pay for</a></li></ul>
+<h2 id="questions-people-ask">Questions people ask<button class="hx" data-cp="#questions-people-ask" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2><div class="faq"><details open><summary>Is Claude Opus better than Sonnet?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.5 is close enough and costs half as much per token. On Anthropic’s benchmarks the two are within a few points, and Sonnet wins on Terminal-Bench 4.0.</p></div></details><details><summary>Is Claude Opus slower than Sonnet?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes. Anthropic rates Sonnet 5.5 as fast and Opus 5.5 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. On the API and in Claude Code, Opus also has a fast mode at twice the price.</p></div></details><details><summary>How much more expensive is Opus than Sonnet?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Exactly twice per token: $4 against $2 per million input tokens, and $20 against $10 per million output tokens. Per finished task the gap is often smaller, and sometimes Opus is cheaper.</p></div></details><details><summary>Is there anything better than Opus?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes. Fable 5.2 is Anthropic’s top model, at $8 / $40 per million tokens. Anthropic suggests it only when Opus at higher effort still falls short.</p></div></details><details><summary>Is Opus 4.5 the best coding model?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>No. Opus 4.5 is a legacy model from 2025. The current Opus is 5.5, and Fable 5.2 sits above it.</p></div></details><details><summary>Which Claude model is best for coding?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Opus 5.5 for long agent runs, big refactors and hard bugs. Sonnet 5.5 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code.</p></div></details><details><summary>Can I use Claude Opus for free?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>No. The Free plan includes Sonnet and Haiku. Opus starts on Pro at $20 a month.</p></div></details><details><summary>Does Sonnet use fewer tokens than Opus?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Not always. On long jobs Sonnet can use more, because it takes more turns. In one public test Sonnet read 215.5M input tokens on a build where Opus read 90.5M.</p></div></details><details><summary>Can businesses use Opus and Sonnet together?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta.</p></div></details><details><summary>Do Opus and Sonnet have the same context window?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes. Both read up to 1M tokens and write up to 128K tokens in one reply.</p></div></details></div>
+<div class="sh"><p>Know someone still deciding?</p><div><button class="bt2" data-cp=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button><button class="bt2" data-share>Share</button></div></div>
 </div>
-<aside class="toc-d" aria-label="On this page"><p class="cap" style="font-weight:600;margin-bottom:10px">On this page</p><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#the-four-claude-models-in-one-line-each">The four Claude models, in one line each</a></li><li><a href="#what-changed-this-autumn">What changed this autumn</a></li><li><a href="#how-they-compare-spec-by-spec">How they compare, spec by spec</a></li><li><a href="#the-benchmarks">The benchmarks</a></li><li><a href="#where-opus-55-is-worth-it">Where Opus 5.5 is worth it</a></li><li><a href="#where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</a></li><li><a href="#writing-which-one-sounds-better">Writing: which one sounds better?</a></li><li><a href="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</a></li><li><a href="#what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</a></li><li><a href="#effort-matters-as-much-as-the-model">Effort matters as much as the model</a></li><li><a href="#switching-models-in-claude-code">Switching models in Claude Code</a></li><li><a href="#a-simple-way-to-pick-every-time">A simple way to pick, every time</a></li><li><a href="#test-both-on-your-own-work">Test both on your own work</a></li><li><a href="#where-haiku-and-fable-fit">Where Haiku and Fable fit</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></aside>
+<aside class="side" aria-label="Uncle’s pick"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><p class="pick"><span>Opus by default</span></p><p class="price">Both on every paid plan</p><button class="cp" data-cp=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button></aside>
 </div>
 </article>
+
+<section class="wrap nxt"><h2 data-rv>Next question</h2><div class="ql" data-rv><a href="/guides/claude-pro-vs-max/"><span><b>Is Claude Max worth it over Pro?</b><span>Uncle says: <strong>Stay on Pro</strong>, $20 a month</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/guides/cursor-vs-claude-code/"><span><b>Cursor or Claude Code for coding?</b><span>Uncle says: <strong>Claude Code</strong>, on Claude Pro, $20 a month</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<section class="band"><div class="wrap cta"><h2 data-rv>Every answer on AI assistants, in one place.</h2><div data-rv><a class="btn wh" href="/guides/">See all the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
-<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:400px">We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Answers" style="display:flex;flex-direction:column"><a href="/guides/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Guides</a><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">What changed</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip list</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#check" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we check</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we make money</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">2026 SaaS Uncle</p></footer>
-</div>
+
+<footer class="wrap ft"><div class="fi" style="border-top:0">
+<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div>
+<nav aria-label="Topics"><a href="/ai-assistants/">AI assistants</a><a href="/ai-coding-tools/">AI coding tools</a><a href="/mcp-servers/">MCP servers</a><a href="/work-software/">Work software</a><a href="/cancel/">Cancel guides</a></nav>
+<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a></nav>
+<nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
+</div><p class="cr">2026 SaaS Uncle</p></footer>
+
+<button id="rb" class="off" aria-haspopup="dialog"><span>On this page</span><b>0%</b></button>
+<dialog id="td" aria-label="On this page"><div class="tdi"><div class="mt">On this page<button class="x" data-close aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><a href="#the-short-answer">The short answer</a><a href="#the-four-claude-models-in-one-line-each">The four Claude models, in one line each</a><a href="#what-changed-this-autumn">What changed this autumn</a><a href="#how-they-compare-spec-by-spec">How they compare, spec by spec</a><a href="#the-benchmarks">The benchmarks</a><a href="#where-opus-55-is-worth-it">Where Opus 5.5 is worth it</a><a href="#where-sonnet-55-is-the-better-call">Where Sonnet 5.5 is the better call</a><a href="#writing-which-one-sounds-better">Writing: which one sounds better?</a><a href="#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job">The price trap: cheaper per token is not always cheaper per job</a><a href="#what-each-one-does-to-your-plans-limits">What each one does to your plan’s limits</a><a href="#effort-matters-as-much-as-the-model">Effort matters as much as the model</a><a href="#switching-models-in-claude-code">Switching models in Claude Code</a><a href="#a-simple-way-to-pick-every-time">A simple way to pick, every time</a><a href="#test-both-on-your-own-work">Test both on your own work</a><a href="#where-haiku-and-fable-fit">Where Haiku and Fable fit</a><a href="#what-users-say">What users say</a><a href="#you-can-ignore-these">You can ignore these</a><a href="#questions-people-ask">Questions people ask</a></div></dialog>
+<dialog id="sd" aria-label="Search"><div class="sdi">
+<div class="sr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="sq" type="search" placeholder="Search answers, changes and the skip list" autocomplete="off" aria-controls="sl" aria-label="Search"><button class="x" data-close aria-label="Close search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<ul id="sl" role="listbox" aria-label="Results"></ul>
+<p class="sh2"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+</div></dialog>
+<dialog id="md" aria-label="Menu"><div class="mdi">
+<div class="mt"><a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a><button class="x" data-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<nav aria-label="Menu"><a href="/guides/">Guides</a><a href="/#tabs">How it works</a><a href="/#changed">What changed</a><a href="/about/">About</a></nav>
+<a class="btn" href="/#answers">Get the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></dialog>
+<script>(()=>{
+const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
+$$('time[data-c]').forEach(t=>{const n=Math.floor((Date.now()-new Date(t.dateTime+'T00:00:00Z'))/864e5),s=t.parentNode;
+  if(n<0)return;
+  if(n>=90){s.classList.add('old');t.textContent='Stale. Last checked '+t.textContent.replace('Checked ','')}
+  else{if(n>=30)s.classList.add('age');if(t.dataset.c==='0')return;const a=d.createElement('span');a.className='ago';a.textContent=n===0?'today':n===1?'yesterday':n+' days ago';s.append(a)}});
+const hd=$('#hd');let y=scrollY,tick=0;
+addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{const n=scrollY;hd.classList.toggle('sc',n>8);
+  if(Math.abs(n-y)>6){hd.classList.toggle('up',n>y&&n>160);y=n}tick=0})},{passive:true});
+hd.addEventListener('focusin',()=>hd.classList.remove('up'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $$('[data-rv]').forEach(e=>io.observe(e))}else $$('[data-rv]').forEach(e=>e.classList.add('in'));
+const sd=$('#sd'),md=$('#md'),sq=$('#sq'),sl=$('#sl'),IDX=[["AI assistants","Every answer on this topic","/ai-assistants/","Topic"],["AI coding tools","Every answer on this topic","/ai-coding-tools/","Topic"],["MCP servers","Every answer on this topic","/mcp-servers/","Topic"],["Work software","Every answer on this topic","/work-software/","Topic"],["Cancel guides","Every answer on this topic","/cancel/","Topic"],["Is Claude Max worth it over Pro?","Uncle says: Stay on Pro","/guides/claude-pro-vs-max/","Guide"],["Claude Sonnet or Opus for my work?","Uncle says: Opus by default","/guides/claude-sonnet-vs-opus/","Guide"],["Cursor or Claude Code for coding?","Uncle says: Claude Code","/guides/cursor-vs-claude-code/","Guide"],["What changed this autumn","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-changed-this-autumn","In a guide"],["What each plan costs","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-each-plan-costs","In a guide"],["What stays the same on Pro and Max","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-stays-the-same-on-pro-and-max","In a guide"],["What Max adds","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-max-adds","In a guide"],["Where Ultra fits","Claude Pro or Max?","/guides/claude-pro-vs-max/#where-ultra-fits","In a guide"],["How the usage limits work","Claude Pro or Max?","/guides/claude-pro-vs-max/#how-the-usage-limits-work","In a guide"],["When you hit a limit: usage credits","Claude Pro or Max?","/guides/claude-pro-vs-max/#when-you-hit-a-limit-usage-credits","In a guide"],["Pro plus credits, or Max? Do the maths","Claude Pro or Max?","/guides/claude-pro-vs-max/#pro-plus-credits-or-max-do-the-maths","In a guide"],["The one-week test","Claude Pro or Max?","/guides/claude-pro-vs-max/#the-one-week-test","In a guide"],["Make Pro last longer before you pay more","Claude Pro or Max?","/guides/claude-pro-vs-max/#make-pro-last-longer-before-you-pay-more","In a guide"],["Two Pro accounts instead of Max?","Claude Pro or Max?","/guides/claude-pro-vs-max/#two-pro-accounts-instead-of-max","In a guide"],["Is Claude Pro worth it over Free?","Claude Pro or Max?","/guides/claude-pro-vs-max/#is-claude-pro-worth-it-over-free","In a guide"],["The cheapest honest way to pay","Claude Pro or Max?","/guides/claude-pro-vs-max/#the-cheapest-honest-way-to-pay","In a guide"],["Claude Max vs ChatGPT Pro","Claude Pro or Max?","/guides/claude-pro-vs-max/#claude-max-vs-chatgpt-pro","In a guide"],["If you are a team of 2 or more","Claude Pro or Max?","/guides/claude-pro-vs-max/#if-you-are-a-team-of-2-or-more","In a guide"],["Your data on Free, Pro and Max","Claude Pro or Max?","/guides/claude-pro-vs-max/#your-data-on-free-pro-and-max","In a guide"],["The four Claude models, in one line each","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#the-four-claude-models-in-one-line-each","In a guide"],["What changed this autumn","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#what-changed-this-autumn","In a guide"],["How they compare, spec by spec","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#how-they-compare-spec-by-spec","In a guide"],["The benchmarks","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#the-benchmarks","In a guide"],["Where Opus 5.5 is worth it","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#where-opus-55-is-worth-it","In a guide"],["Where Sonnet 5.5 is the better call","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#where-sonnet-55-is-the-better-call","In a guide"],["Writing: which one sounds better?","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#writing-which-one-sounds-better","In a guide"],["The price trap: cheaper per token is not always cheaper per job","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job","In a guide"],["What each one does to your plan’s limits","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#what-each-one-does-to-your-plans-limits","In a guide"],["Effort matters as much as the model","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#effort-matters-as-much-as-the-model","In a guide"],["Switching models in Claude Code","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#switching-models-in-claude-code","In a guide"],["A simple way to pick, every time","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#a-simple-way-to-pick-every-time","In a guide"],["Test both on your own work","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#test-both-on-your-own-work","In a guide"],["Where Haiku and Fable fit","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#where-haiku-and-fable-fit","In a guide"],["What happened to Cursor in 2026","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-happened-to-cursor-in-2026","In a guide"],["The real difference: who is driving","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#the-real-difference-who-is-driving","In a guide"],["Side by side","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#side-by-side","In a guide"],["What each one costs","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-each-one-costs","In a guide"],["What Claude actually costs you in each","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-claude-actually-costs-you-in-each","In a guide"],["Models: one family or many","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#models-one-family-or-many","In a guide"],["How each one finds its way around your code","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#how-each-one-finds-its-way-around-your-code","In a guide"],["What hands-on tests found","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-hands-on-tests-found","In a guide"],["Where Claude Code is the better call","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#where-claude-code-is-the-better-call","In a guide"],["Where Grok Build (Cursor) is the better call","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#where-grok-build-cursor-is-the-better-call","In a guide"],["Can you use both?","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#can-you-use-both","In a guide"],["If you are on an old Cursor plan","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#if-you-are-on-an-old-cursor-plan","In a guide"],["Your code and your privacy","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#your-code-and-your-privacy","In a guide"],["For teams","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#for-teams","In a guide"],["How to decide in one week","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#how-to-decide-in-one-week","In a guide"],["Other tools worth a look","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#other-tools-worth-a-look","In a guide"],["@Cursor mentions in Slack and GitHub became @Build.","7 Dec 2026 · Verdict holds","/#c-2026-12-07","Change"],["Cursor was renamed Grok Build. On the new plans, Claude costs extra at API prices from $30 a month.","30 Nov 2026 · Verdict changed","/#c-2026-11-30","Change"],["OpenAI’s deadline for supplying GPT models to Cursor passed.","25 Nov 2026 · Watching","/#c-2026-11-25","Change"],["Fable 5.2, Anthropic’s top model, came to Claude Pro through usage credits.","9 Nov 2026 · Verdict holds","/#c-2026-11-09","Change"],["Claude Max 5x was renamed Max, and Max 20x was renamed Ultra.","30 Oct 2026 · Verdict holds","/#c-2026-10-30","Change"],["The X Subscription launched. New Cursor plans stopped including Claude, GPT and Gemini in the price.","12 Oct 2026 · Verdict changed","/#c-2026-10-12","Change"],["Max 20x","Skip list: It was renamed Ultra on 30 October. Any guide still selling it is out of date.","/guides/claude-pro-vs-max/","Skip"],["Two Pro accounts","Skip list: Your history ends up split in two, and it breaks the usage policy. Max is the honest route.","/guides/claude-pro-vs-max/","Skip"],["Sonnet at max effort","Skip list: It burns tokens for little gain. If a task needs that much thinking, use Opus.","/guides/claude-sonnet-vs-opus/","Skip"],["Cursor price tables from before October","Skip list: They show Claude included at $20. The new plans charge for it separately.","/guides/cursor-vs-claude-code/","Skip"]];let sel=0,res=[];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const draw=()=>{const q=sq.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  res=(q.length?IDX.filter(r=>{const h=(r[0]+' '+r[1]+' '+r[3]).toLowerCase();return q.every(w=>h.includes(w))}):IDX.filter(r=>r[3]==='Guide')).slice(0,8);
+  sel=Math.min(sel,Math.max(res.length-1,0));
+  sl.innerHTML=res.length?res.map((r,i)=>'<li role="option" aria-selected="'+(i===sel)+'"><a href="'+r[2]+'"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><i>'+r[3]+'</i></a></li>').join(''):'<li class="none">Uncle has no answer for that yet. Try a tool or plan name.</li>'};
+const openS=()=>{md.open&&md.close();if(!sd.open){sd.showModal();sq.value='';sel=0;draw();sq.focus()}};
+sq.addEventListener('input',()=>{sel=0;draw()});
+sq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+res.length)%(res.length||1);draw();const s=$('[aria-selected=true]',sl);s&&s.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&res[sel]){e.preventDefault();location.href=res[sel][2]}});
+$$('[data-search]').forEach(b=>b.addEventListener('click',openS));
+$$('[data-menu]').forEach(b=>b.addEventListener('click',()=>md.showModal()));
+[sd,md].forEach(g=>{g.addEventListener('click',e=>{if(e.target===g||e.target.closest('[data-close]')||e.target.closest('nav a,.btn'))g.close()})});
+addEventListener('keydown',e=>{const t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable;
+  if((e.key==='/'&&!typing)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openS()}});
+})();
+(()=>{
+const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
+const st={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const key=location.pathname,money=n=>'$'+Math.round(n).toLocaleString('en-US'),nb='\u00a0';
+/* progress, current section, phone bar */
+const pg=$('#pg'),art=$('.prose'),hs=$$('.prose h2[id]'),rail=$$('.rail a'),sheet=$$('.tdi a'),rb=$('#rb'),rbt=$('#rb span'),rbp=$('#rb b');let cur=-1,tk=0;
+const upd=()=>{tk=0;const r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight*.6)));
+  pg.style.transform='scaleX('+p+')';
+  let i=-1;hs.forEach((h,j)=>{if(h.getBoundingClientRect().top<140)i=j});
+  if(i!==cur){cur=i;[rail,sheet].forEach(l=>l.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')));
+    rbt.textContent=i<0?'On this page':hs[i].firstChild.textContent;const a=rail[i];a&&a.scrollIntoView({block:'nearest'})}
+  rbp.textContent=Math.round(p*100)+'%';rb.classList.toggle('off',r.top>-200||r.bottom<innerHeight*.6)};
+addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);upd();
+const td=$('#td');rb.addEventListener('click',()=>td.showModal());
+td.addEventListener('click',e=>{if(e.target===td||e.target.closest('a,[data-close]'))td.close()});
+/* copy and share */
+const copy=(u,b)=>{const l=$('span',b),o=l&&l.textContent;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{if(l){l.textContent='Copied';setTimeout(()=>l.textContent=o,1600)}else{b.style.color='#0A0B0F';setTimeout(()=>b.style.color='',1200)}},()=>prompt('Copy this link',u))};
+$$('[data-cp]').forEach(b=>b.addEventListener('click',()=>copy(location.origin+location.pathname+(b.dataset.cp||''),b)));
+const sb=$('[data-share]');if(sb){if(navigator.share)sb.addEventListener('click',()=>navigator.share({title:d.title,url:location.origin+location.pathname}).catch(()=>{}));else sb.hidden=true}
+/* tables: shadow on the first column once scrolled */
+$$('.tw').forEach(t=>t.addEventListener('scroll',()=>t.classList.toggle('sc',t.scrollLeft>2),{passive:true}));
+/* checklists */
+$$('ol.ck').forEach((ol,n)=>{const k='ck:'+key+':'+n,bs=$$('input',ol),note=ol.nextElementSibling,sv=st.get(k)||[];
+  const paint=()=>{const c=bs.filter(b=>b.checked).length;note.textContent=c===bs.length?'All '+c+' done. Now compare your notes with the table below.':c+' of '+bs.length+' done. Your ticks are saved on this device.'};
+  bs.forEach((b,i)=>{b.checked=!!sv[i];b.addEventListener('change',()=>{st.set(k,bs.map(x=>x.checked));paint()})});paint()});
+/* tools */
+$$('[data-tool=wait]').forEach(t=>{const [a,b,c]=$$('input',t),o=$$('output',t),res=$('.res',t);
+  const run=()=>{const h=a.value*b.value*4,v=h*c.value;o[0].textContent=a.value;o[1].textContent=(+b.value)+(b.value==1?' hour':' hours');o[2].textContent=money(c.value);
+    res.innerHTML='You lose about <b>'+(Math.round(h*10)/10)+' hours a month</b>. That is <b>'+money(v)+'</b> of time against an $80 upgrade.<span class="pick"><span>'+(v>80?'Max is the easy call':'Stay on Pro')+'</span></span>'};
+  [a,b,c].forEach(i=>i.addEventListener('input',run));run()});
+$$('[data-tool=four]').forEach(t=>{const bs=$$('.qs button',t),res=$('.res',t),R=['Sonnet 5.5 at low or medium effort','Sonnet 5.5 at high effort, or Opus 5.5 at medium','Opus 5.5'];
+  const run=()=>{const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;res.innerHTML='<b>'+n+' yes '+(n===1?'answer':'answers')+'.</b> Use:<span class="pick"><span>'+R[Math.min(n,2)]+'</span></span>'};
+  bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');run()}));run()});
+$$('[data-tool=claude]').forEach(t=>{const a=$('input',t),o=$('output',t),res=$('.res',t);
+  const run=()=>{const x=+a.value;o.textContent=money(x)+' a month';
+    res.innerHTML='Grok Build Premium: $30 for the plan plus '+money(x)+' of Claude is <b>'+money(30+x)+nb+'a'+nb+'month</b>.<br>Claude Code on Claude Pro: <b>$20'+nb+'a'+nb+'month</b>, inside the plan\u2019s limits.<span class="pick"><span>Claude Code saves '+money(10+x)+' a month</span></span>'};
+  a.addEventListener('input',run);run()});
+})();
+</script>
 </body>
 </html>
