@@ -11,91 +11,420 @@
 <meta property="og:description" content="Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://saasuncle.com/guides/cursor-vs-claude-code/">
-<meta name="theme-color" content="#0A0B0F">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cursor vs Claude Code: which one to pay for", "description": "Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "publisher": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "mainEntityOfPage": "https://saasuncle.com/guides/cursor-vs-claude-code/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://saasuncle.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cursor vs Claude Code: which one to pay for", "item": "https://saasuncle.com/guides/cursor-vs-claude-code/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cursor still called Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Since 30 November 2026 the app is called Grok Build. Same editor, new name, new plans."}}, {"@type": "Question", "name": "Can I still use Claude in Cursor or Grok Build?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month) or higher and is billed at API list price from prepaid credit. Old Cursor plans still include a monthly allowance."}}, {"@type": "Question", "name": "Is Claude Code free?", "acceptedAnswer": {"@type": "Answer", "text": "No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token."}}, {"@type": "Question", "name": "Which is cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude."}}, {"@type": "Question", "name": "Which is better for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did."}}, {"@type": "Question", "name": "Which is better for large refactors?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, in most hands-on tests. It plans across files, runs the tests and fixes what breaks without you steering each step."}}, {"@type": "Question", "name": "Does Claude Code have autocomplete?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not predict your next line as you type. Pair it with an editor if you want that."}}, {"@type": "Question", "name": "Can I use Claude Code inside Grok Build or VS Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Install the Claude Code extension. It shows diffs in the editor and shares your open file as context."}}, {"@type": "Question", "name": "Does Claude Code work on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash."}}, {"@type": "Question", "name": "Can either tool use any model?", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only."}}, {"@type": "Question", "name": "What happens to my old Cursor plan?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back."}}, {"@type": "Question", "name": "Which is better for a team?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code if your team works on Claude and wants agent work and CI. Grok Build if your team wants one shared editor and mostly uses Grok models."}}, {"@type": "Question", "name": "Should I switch from Cursor to Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "If your old Cursor plan still includes Claude, there is no rush. If you are about to be moved to a new plan, or are starting fresh, Claude Code gives you more Claude for the money."}}]}]}</script>
-<style>
-body{margin:0}
-a{color:inherit}a:hover{opacity:0.72}
-.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5cqw,56px);padding-right:clamp(20px,5cqw,56px)}
-.sec{padding-top:clamp(56px,8cqw,112px);padding-bottom:clamp(56px,8cqw,112px)}
-.mono{font-family:'Geist Mono',ui-monospace,monospace}
-.wm{font-weight:600;letter-spacing:-0.04em;line-height:1}
-.d1{margin:0;font-size:clamp(44px,8.6cqw,112px);font-weight:600;letter-spacing:-0.055em;line-height:0.96}
-.d2{margin:0;font-size:clamp(34px,5cqw,68px);font-weight:600;letter-spacing:-0.05em;line-height:1.02}
-.d3{margin:0;font-size:clamp(22px,2.3cqw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.2}
-.lead{margin:0;font-size:clamp(19px,1.9cqw,25px);line-height:1.42;letter-spacing:-0.01em}
-.body{margin:0;font-size:clamp(17px,1.4cqw,19px);line-height:1.55}
-.cap{margin:0;font-size:16px;line-height:1.45}
-.row{display:grid;grid-template-columns:var(--c,280px) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid #E6E8EC}
-.t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E6E8EC;border-radius:20px;font-size:18px;line-height:1.4}
-.t th,.t td{text-align:left;padding:18px 22px;border-bottom:1px solid #E6E8EC;font-weight:400;vertical-align:middle}
-.t thead th{font-weight:600;border-bottom:0;background:#0A0B0F;color:#fff}
-.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-.nv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:start}
-.qlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 0;border-top:1px solid #E6E8EC;text-decoration:none}
-.qlist a:hover{opacity:1}.qlist a:hover .qq{text-decoration:underline;text-underline-offset:4px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{display:flex;flex-direction:column;gap:20px;padding:28px;border:1px solid #E6E8EC;border-radius:24px;background:#fff}
-.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid #E6E8EC}
-.omt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;border-radius:18px;background:#FFF6ED}
-.chg{display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,1fr);gap:8px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
-.skip{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) auto;gap:6px 36px;padding:22px 0;border-top:1px solid #E6E8EC;align-items:baseline}
-.mistakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@container (max-width:1040px){.cards,.mistakes{grid-template-columns:1fr}.card{padding:24px}}
-@container (max-width:860px){.hero{grid-template-columns:1fr}}
-@container (max-width:760px){.row{grid-template-columns:1fr;row-gap:6px}.chg,.skip{grid-template-columns:1fr;gap:6px}.nvcta{display:none !important}.nv{gap:0 18px !important;font-size:17px !important}}
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cursor vs Claude Code: which one to pay for", "description": "Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "publisher": {"@type": "Organization", "name": "SaaS Uncle", "url": "https://saasuncle.com/"}, "mainEntityOfPage": "https://saasuncle.com/guides/cursor-vs-claude-code/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saasuncle.com/"}, {"@type": "ListItem", "position": 2, "name": "AI coding tools", "item": "https://saasuncle.com/ai-coding-tools/"}, {"@type": "ListItem", "position": 3, "name": "Cursor vs Claude Code: which one to pay for", "item": "https://saasuncle.com/guides/cursor-vs-claude-code/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cursor still called Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Since 30 November 2026 the app is called Grok Build. Same editor, new name, new plans."}}, {"@type": "Question", "name": "Can I still use Claude in Cursor or Grok Build?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month) or higher and is billed at API list price from prepaid credit. Old Cursor plans still include a monthly allowance."}}, {"@type": "Question", "name": "Is Claude Code free?", "acceptedAnswer": {"@type": "Answer", "text": "No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token."}}, {"@type": "Question", "name": "Which is cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude."}}, {"@type": "Question", "name": "Which is better for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did."}}, {"@type": "Question", "name": "Which is better for large refactors?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, in most hands-on tests. It plans across files, runs the tests and fixes what breaks without you steering each step."}}, {"@type": "Question", "name": "Does Claude Code have autocomplete?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not predict your next line as you type. Pair it with an editor if you want that."}}, {"@type": "Question", "name": "Can I use Claude Code inside Grok Build or VS Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Install the Claude Code extension. It shows diffs in the editor and shares your open file as context."}}, {"@type": "Question", "name": "Does Claude Code work on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash."}}, {"@type": "Question", "name": "Can either tool use any model?", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only."}}, {"@type": "Question", "name": "What happens to my old Cursor plan?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back."}}, {"@type": "Question", "name": "Which is better for a team?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code if your team works on Claude and wants agent work and CI. Grok Build if your team wants one shared editor and mostly uses Grok models."}}, {"@type": "Question", "name": "Should I switch from Cursor to Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "If your old Cursor plan still includes Claude, there is no rush. If you are about to be moved to a new plan, or are starting fresh, Claude Code gives you more Claude for the money."}}]}]}</script>
+<style>@font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist fb";src:local("Arial");size-adjust:104%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
+:root{--ink:#0A0B0F;--i:#4B3BFF;--g50:#F5F6F8;--g100:#E6E8EC;--g200:#D2D5DD;--g300:#B9BDC8;--g600:#454A5A;--g700:#2A2E3A;
+--r1:8px;--r2:14px;--r3:24px;--fast:120ms;--mid:240ms;--slow:480ms;--out:cubic-bezier(.22,1,.36,1);--in:cubic-bezier(.4,0,1,1);--pad:56px}
+@view-transition{navigation:auto}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Geist,"Geist fb",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;font-variant-numeric:tabular-nums;hanging-punctuation:first}
+h1,h2,h3{text-wrap:balance}p,dd,li{text-wrap:pretty}
+::selection{background:var(--ink);color:#fff}
+.nw{white-space:nowrap}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block;flex:none}[hidden]{display:none!important}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.wm{font-weight:600;letter-spacing:-.04em;line-height:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #A69CFF;outline-offset:2px;border-radius:var(--r1)}
+.wrap{max-width:1312px;margin:0 auto;padding:0 var(--pad)}
+.skipl{position:absolute;left:16px;top:-64px;z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r2);font-size:16px;font-weight:600}
+.skipl:focus{top:16px}
 
-.prose{max-width:760px;min-width:0}
-.prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
-.prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
-.prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
-.prose p{margin:0 0 18px}
-.prose ul,.prose ol{margin:0 0 22px;padding-left:24px}
-.prose li{margin:0 0 10px}
-.prose a{color:#4B3BFF;text-decoration:underline;text-underline-offset:3px}
+/* header */
+#hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:transform var(--mid) var(--out),border-color var(--mid);view-transition-name:hd}
+#hd.sc{border-color:var(--g100)}#hd.up{transform:translateY(-100%)}
+.hd{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.nv{display:flex;gap:8px;margin-right:auto}
+.nv a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:var(--r2);font-size:16px;font-weight:500;text-decoration:none;transition:background var(--fast)}
+.nv a:hover{background:var(--g50)}
+.ha{display:flex;align-items:center;gap:8px}
+.sb{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--g100);border-radius:var(--r2);font-size:16px;color:var(--g600);transition:border-color var(--fast),color var(--fast)}
+.sb:hover{border-color:var(--ink);color:var(--ink)}
+kbd{font:500 16px/1 "Geist Mono",ui-monospace,monospace;border:1px solid var(--g200);border-radius:var(--r1);padding:4px 8px;color:var(--g600);background:#fff}
+.mb{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:var(--r2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 24px;border-radius:var(--r2);background:var(--i);color:#fff;font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform var(--fast) var(--out),background var(--fast)}
+.btn:hover{background:#3A2BDB}.btn:active{transform:scale(.98)}
+.btn svg{transition:transform var(--fast) var(--out)}.btn:hover svg,.go:hover svg{transform:translateX(4px)}
+.btn.sm{height:44px;padding:0 16px;font-size:16px}.btn.dk{background:var(--ink)}.btn.dk:hover{background:var(--g700)}
+.btn.wh{background:#fff;color:var(--ink)}.btn.wh:hover{background:var(--g100)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:16px;padding-bottom:72px}
+h1{font-size:clamp(40px,5.3vw,72px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}h1 .ln>span{display:block}
+.lead{font-size:22px;line-height:1.45;letter-spacing:-.012em;color:var(--g700)}
+.hl{display:flex;flex-direction:column;gap:24px}.hl .lead{max-width:480px}
+.hc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.stamp{display:inline-flex;align-items:center;gap:8px;font:500 16px/1 "Geist Mono",ui-monospace,monospace;padding:8px 12px;border:1.5px solid var(--ink);border-radius:var(--r1);white-space:nowrap}
+.stamp.tilt{transform:rotate(-2deg)}
+.stamp .ago{color:var(--g600)}
+.stamp.age{border-color:#C88306;color:#6B3F00;background:#FEEEDA}.stamp.old{border-style:dashed;border-color:var(--g300);color:var(--g600)}
+
+/* answer panel */
+.panel{border:1px solid var(--ink);border-radius:var(--r3);background:#fff;padding:12px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:var(--r2);background:var(--g50);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;height:44px;padding:0 16px;font-size:16px;font-weight:600;color:var(--g600);white-space:nowrap;scroll-snap-align:center;transition:background var(--fast),color var(--fast)}
+.tabs button{border-radius:var(--r1)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+[role=tabpanel]{padding:16px 12px 4px}
+.ph{display:flex;gap:16px;align-items:center}
+.face{flex:none;display:block;border-radius:50%;overflow:hidden;background:var(--g50)}
+.q{font-size:16px;color:var(--g600)}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:2px}.pick{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.pick span{display:inline-block;background:var(--i);color:#fff;padding:0 .16em;border-radius:var(--r1)}
+.price{font-size:18px;color:var(--g700)}
+dl{margin-top:12px;border-bottom:1px solid var(--g100)}
+dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--g100);font-size:16px;line-height:1.5}
+dt{font-weight:600}dd{color:var(--g700)}
+.note{margin-top:12px;font-size:16px;line-height:1.5;color:var(--g700)}
+.note b{font-weight:600;color:var(--ink)}
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:18px;font-weight:600;text-decoration:underline;text-decoration-color:var(--i);text-decoration-thickness:2px;text-underline-offset:4px}
+.go svg{transition:transform var(--fast) var(--out)}
+.cp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:var(--r1);font-size:16px;color:var(--g600);transition:color var(--fast),background var(--fast)}
+.cp:hover{color:var(--ink);background:var(--g50)}.cp.ico{width:44px;justify-content:center;padding:0}
+.pf .stamp{margin-left:auto}
+
+/* sections */
+h2{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.how{padding-bottom:96px}
+.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--ink);padding-top:24px}
+.how li{display:flex;flex-direction:column;gap:8px}
+.how h3{display:flex;gap:12px;align-items:baseline}
+.how .num{font-weight:400;color:var(--g600)}
+.how p{font-size:16px;line-height:1.5;color:var(--g700);max-width:36ch}
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:96px;padding-bottom:96px;position:relative}
+.ch::before,.end::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--g100)}
+.ct{position:sticky;top:104px;display:flex;flex-direction:column;gap:20px}
+.ct>div{display:flex;flex-direction:column;gap:20px}
+.wd{font-size:18px;line-height:1.5;color:var(--g700)}
+.wd b{font-weight:600;color:var(--ink)}
+.cv{min-width:0}
+.bw{border:1px solid var(--g200);border-radius:var(--r3);padding:16px;background:#fff}
+.tbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tbs span{height:40px;padding:0 12px;border-radius:var(--r1);background:var(--g50);font-size:16px;line-height:40px;color:var(--g700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bwn{margin-top:16px;font-size:16px;font-weight:600;color:var(--ink)}
+.arrow{display:flex;justify-content:center;padding:16px 0;color:var(--ink)}
+.ql{border:1px solid var(--ink);border-radius:var(--r3);padding:0 24px}
+.ql a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--g100);text-decoration:none}
+.ql a:first-child{border-top:0}
+.ql a>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ql b{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.ql a>span>span{font-size:16px;color:var(--g600)}.ql strong{font-weight:600;color:var(--ink)}
+.ql svg{color:var(--ink);transition:transform var(--fast) var(--out)}.ql a:hover svg{transform:translateX(4px)}.ql a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.cmp>div{border-radius:var(--r3);padding:24px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.cmp h3{font-size:16px;letter-spacing:0;font-weight:600}
+.cmp .big{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.cmp .foot{margin-top:auto;padding-top:16px}
+.old{border:1.5px dashed var(--g300);color:var(--g600)}.old .big{text-decoration:line-through;text-decoration-thickness:2px}
+.new{border:1.5px solid var(--ink)}.new p{color:var(--g700)}.new .big{color:var(--ink)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.fc{height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:500;transition:background var(--fast),color var(--fast),border-color var(--fast)}
+.fc:hover{border-color:var(--ink)}.fc[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chg{border-bottom:1px solid var(--g100)}
+.chg li{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px 24px;align-items:start;padding:20px 0;border-top:1px solid var(--g100);scroll-margin-top:96px}
+.chg li:first-child{border-top:0}
+.chg time{font-size:16px;color:var(--g600);padding-top:2px}
+.chg .mean{grid-column:2}.chg .cp{grid-column:3;grid-row:1}
+.mean{font-size:16px;line-height:1.5;color:var(--g700)}
+.mean a{color:var(--ink);text-underline-offset:3px}
+.vk{font-weight:600}.k1{color:var(--ink)}.k2{color:var(--g600)}.k3{color:#8A5200}
+.chg li:target{animation:flash 1.6s var(--out)}
+.more{margin-top:24px;height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:600;transition:border-color var(--fast)}
+.more:hover{border-color:var(--ink)}
+.skip{border-top:1px solid var(--g100)}
+.skip li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--g100)}
+.skip h3{color:var(--g600)}.skip p{grid-column:1;color:var(--g700)}
+.sk{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/100% 2px}
+.skip a{grid-column:2;grid-row:1/3;align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-underline-offset:3px}
+
+/* the catch band */
+.band{background:var(--ink);color:#fff}
+.band .ch::before{display:none}
+
+.band .lead,.band .wd{color:var(--g300)}.band .wd b{color:#fff}
+.band .face{background:#fff}
+.bu{width:170px;flex:none}.bu svg{width:100%;height:auto}
+.mh{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.mis{display:flex;flex-direction:column}
+.mis li{border-top:1px solid var(--g600);padding:20px 0;display:flex;flex-direction:column;gap:8px}
+.mis p{font-size:18px;line-height:1.5;color:var(--g300)}
+
+/* trust, close, footer */
+
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.trust li{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--g100);padding-top:16px}
+.trust p{font-size:16px;line-height:1.5;color:var(--g700)}
+.end{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;position:relative;padding-top:96px}
+.et{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-bottom:96px}
+.end h2{font-size:clamp(40px,5.3vw,72px);letter-spacing:-.045em;line-height:1.02}
+.end .lead{max-width:560px}
+.ft{padding-bottom:48px}
+.fi{border-top:1px solid var(--ink);padding-top:40px;display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:space-between}
+.fa{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}.fa p{font-size:16px;line-height:1.5;color:var(--g700);max-width:420px}
+.ft nav{display:flex;flex-direction:column}.ft nav a{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+.ft nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.cr{font-size:16px;color:var(--g600);margin-top:32px}
+
+/* dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(10,11,15,.45)}
+#sd{width:min(640px,calc(100vw - 32px));margin:12vh auto auto}
+.sdi{background:#fff;border-radius:var(--r3);overflow:hidden;box-shadow:0 24px 64px -16px rgba(10,11,15,.4)}
+.sr{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--g100);color:var(--g600)}
+#sq{flex:1;min-width:0;height:48px;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink);background:none}
+#sq::-webkit-search-cancel-button{display:none}
+.x{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r2);color:var(--ink)}.x:hover{background:var(--g50)}
+#sl{max-height:min(52vh,440px);overflow:auto;padding:8px}
+#sl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:10px 12px;border-radius:var(--r2);text-decoration:none}
+#sl a b{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sl a span{grid-column:1;font-size:16px;color:var(--g600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sl a i{grid-row:1/3;grid-column:2;font-style:normal;font-size:16px;color:var(--g600)}
+#sl li[aria-selected=true] a,#sl a:hover{background:var(--g50)}
+#sl .none{padding:24px 12px;font-size:16px;color:var(--g600)}
+.sh2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 20px;border-top:1px solid var(--g100);font-size:16px;color:var(--g600)}
+#md{width:100vw;height:100dvh;margin:0}
+.mdi{height:100%;background:#fff;padding:14px 20px 32px;display:flex;flex-direction:column;gap:24px}
+.mt{display:flex;justify-content:space-between;align-items:center}
+.mdi nav{display:flex;flex-direction:column;margin-top:8px}
+.mdi nav a{display:flex;align-items:center;min-height:64px;border-bottom:1px solid var(--g100);font-size:28px;font-weight:600;letter-spacing:-.035em;text-decoration:none}
+.mdi .btn{justify-content:center;margin-top:auto}
+
+/* motion */
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes thud{0%{opacity:0;scale:1.5}60%{opacity:1;scale:.96}100%{scale:1}}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+@keyframes glance{0%,100%{translate:0}25%,70%{translate:2.6px .6px}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes sheet{from{opacity:0;transform:translateY(-12px)}}
+@keyframes flash{from{background:#E3E0FF}}
+@keyframes strike{from{background-size:0 2px}}
+.pu{transform-box:fill-box;transform-origin:50% 0;animation:blink 6s infinite}
+@media (prefers-reduced-motion:no-preference){
+h1 .ln>span{animation:rise 700ms var(--out) both}h1 .ln+.ln>span{animation-delay:80ms}h1 .ln+.ln+.ln>span{animation-delay:160ms}
+.hl .lead{animation:fade var(--slow) var(--out) 200ms both}.hc{animation:fade var(--slow) var(--out) 300ms both}
+.stamp.tilt{animation:thud 320ms var(--out) 800ms both}
+.panel{animation:fade 600ms var(--out) 150ms both}
+[role=tabpanel]:not([hidden]){animation:fade var(--mid) var(--out)}
+[role=tabpanel]:not([hidden]) .pick span{animation:sweep 420ms var(--out) 120ms both}
+[role=tabpanel]:not([hidden]) .pu{animation:glance 1.4s var(--out) 200ms,blink 6s 1.6s infinite}
+.js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity var(--slow) var(--out) var(--d,0ms),transform var(--slow) var(--out) var(--d,0ms)}
+.js [data-rv].in{opacity:1;transform:none}
+@keyframes dim{to{opacity:.28;transform:scale(.97)}}
+.js .bw.in .tbs span{animation:dim 500ms var(--out) calc(var(--d) + 500ms) both}
+.js .skip li .sk{background-size:0 2px;transition:background-size 520ms var(--out) calc(var(--d,0ms) + 240ms)}
+.js .skip li.in .sk{background-size:100% 2px}
+#sd[open] .sdi{animation:pop var(--mid) var(--out)}#md[open] .mdi{animation:sheet var(--mid) var(--out)}
+dialog[open]::backdrop{animation:bd var(--mid) both}
+}
+@keyframes bd{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* responsive */
+@media (min-width:1440px){.hero{gap:96px;padding-top:56px;padding-bottom:96px}}
+@media (max-width:1180px){:root{--pad:32px}.hero{gap:40px}.sb span{display:none}.ch{gap:48px}}
+@media (max-width:1023px){
+.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px}.hl .lead{max-width:600px}
+.nv,.ha .btn{display:none}.mb{display:inline-flex}.sb kbd{display:none}.sb{width:44px;padding:0;justify-content:center;border:0;color:var(--ink)}.ha{margin-left:auto}
+.ch{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:72px;padding-bottom:72px}.ct{position:static}
+
+}
+@media (max-width:599px){
+:root{--pad:20px}
+.hd{height:64px;gap:8px}html{scroll-padding-top:76px}
+.hero{padding-top:24px;padding-bottom:56px;gap:32px}.hl{gap:16px}
+.lead{font-size:18px}.btn{height:52px}
+.panel{padding:8px;margin:0 -8px}[role=tabpanel]{padding:16px 12px 4px}
+.face{width:48px!important;height:48px!important}.face svg{width:48px;height:48px}
+.pick{font-size:28px}
+dl>div{grid-template-columns:1fr;gap:2px}
+.pf .stamp{display:none}
+h2{font-size:28px;letter-spacing:-.035em}
+.how{padding-bottom:56px}.how ol{grid-template-columns:1fr;gap:20px}
+.ch{padding-top:56px;padding-bottom:56px;gap:24px}.ct,.ct>div{gap:16px}
+.tbs{grid-template-columns:repeat(2,minmax(0,1fr))}.tbs span:nth-child(n+9){display:none}
+.ql{padding:0 16px}
+.cmp{grid-template-columns:1fr}
+.chg li{grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px}.chg time{grid-column:1;padding:0}.chg .what,.chg .mean{grid-column:1}.chg .cp{grid-column:2;grid-row:1}
+.trust{grid-template-columns:1fr;gap:20px}
+.end{padding-top:56px;gap:16px}.et{padding-bottom:56px}.bu{width:96px}
+#sd{margin-top:16px}.sh2{display:none}
+}
+/* article page */
+#pg{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.ah{display:flex;flex-direction:column;gap:20px;padding-top:40px;padding-bottom:48px}
+.ah h1{font-size:40px;letter-spacing:-.035em;line-height:1.08;max-width:22ch}
+.ah .lead{max-width:56ch}
+.am{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-size:16px;color:var(--g600)}
+.art{display:grid;grid-template-columns:208px minmax(0,680px) 208px;gap:56px;justify-content:space-between;align-items:start;padding-bottom:96px}
+.rail{position:sticky;top:88px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:none;font-size:16px}
+.rail::-webkit-scrollbar{display:none}
+.rail ol{display:flex;flex-direction:column;border-left:1px solid var(--g100)}
+.rail a{display:block;padding:6px 0 6px 16px;margin-left:-1px;border-left:1px solid transparent;line-height:1.35;color:var(--g600);text-decoration:none;transition:color var(--fast),border-color var(--fast)}
+.rail a:hover{color:var(--ink)}.rail a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.side{position:sticky;top:88px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.side .pick{font-size:28px}.side .price{font-size:16px}
+.side .cp{padding:0;margin-top:4px}
+.prose{min-width:0;font-size:18px;line-height:1.65}
+.prose>*+*{margin-top:20px}
+.prose h2{font-size:28px;letter-spacing:-.03em;line-height:1.15;margin-top:72px;scroll-margin-top:88px;display:flex;align-items:baseline;gap:8px}
+.prose h2+*{margin-top:16px}
+.prose h3{margin-top:40px;scroll-margin-top:88px}.prose h3+*{margin-top:8px}
+.prose a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color var(--fast)}
+.prose a:hover{text-decoration-thickness:2px;text-decoration-color:var(--i)}
 .prose strong{font-weight:600}
-.prose code{font-family:'Geist Mono',ui-monospace,monospace;font-size:0.9em;background:#F3F4F6;border-radius:6px;padding:2px 6px}
-.tw{overflow-x:auto;margin:8px 0 28px;-webkit-overflow-scrolling:touch}
-.tw .t{font-size:16px;min-width:560px}
-.tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
-.prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
-.gl{display:grid;grid-template-columns:minmax(0,760px) 260px;gap:72px;justify-content:space-between;align-items:start}
-.toc-d{position:sticky;top:24px;padding-top:56px}
-.toc-d ol,.toc-m ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.toc-d a,.toc-m a{display:block;padding:6px 0;font-size:16px;line-height:1.35;color:#454A5A;text-decoration:none}
-.toc-d a:hover,.toc-m a:hover{color:#0A0B0F;opacity:1}
-.toc-m{display:none;margin:24px 0 8px;border:1px solid #E6E8EC;border-radius:16px;padding:14px 18px}
-.toc-m summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
-.toc-m ol{margin-top:8px}
-.prose h2{scroll-margin-top:24px}
-@container (max-width:1040px){.gl{grid-template-columns:minmax(0,1fr)}.toc-d{display:none}.toc-m{display:block}}
-.gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
-.gcard:hover{opacity:1;border-color:#0A0B0F}
-
-html{scroll-behavior:smooth}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69CFF;outline-offset:2px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.prose ul,.prose ol{padding-left:24px;list-style:revert}
+.prose li+li{margin-top:8px}.prose li::marker{color:var(--g600)}
+.prose code{font-family:"Geist Mono",ui-monospace,monospace;font-size:16px;background:var(--g50);border-radius:var(--r1);padding:2px 6px}
+.hx{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r1);color:var(--g300);opacity:0;transition:opacity var(--fast),color var(--fast)}
+h2:hover .hx,.hx:focus-visible{opacity:1}.hx:hover{color:var(--ink)}
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:24px;margin-bottom:8px;border:1px solid var(--g100);border-radius:var(--r2)}
+.tw table{width:100%;min-width:560px;border-collapse:collapse;font-size:16px;line-height:1.45}
+.tw th,.tw td{padding:12px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--g100)}
+.tw thead th{border-top:0;font-weight:600;background:var(--g50);white-space:nowrap}
+.tw td:first-child,.tw th:first-child{font-weight:600;position:sticky;left:0;background:#fff;min-width:112px}
+.tw thead th:first-child{background:var(--g50)}
+.tw.sc td:first-child,.tw.sc th:first-child{box-shadow:1px 0 0 var(--g100)}
+/* the short answer */
+.vd{border:1px solid var(--ink);border-radius:var(--r3);padding:24px;margin-top:0}
+.vd>*+*{margin-top:16px}
+.vd .ph{margin-bottom:4px}
+.vd dl{margin-top:16px}.vd .note{font-size:16px}
+.vd .src{font-size:16px;color:var(--g600)}
+.vd .tw{margin-bottom:0}
+/* bars */
+.bars{margin:32px 0 0;padding:24px;border-radius:var(--r3);background:var(--g50)}
+.bars figcaption{font-size:16px;font-weight:600;margin-bottom:16px}
+.br{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:16px;line-height:1.3}
+.br+.br{margin-top:12px}
+.bt{height:28px;border-radius:var(--r1);background:#fff;overflow:hidden}
+.bt i{display:block;height:100%;width:var(--w);min-width:3px;border-radius:var(--r1);background:var(--ink);transform-origin:0 50%}
+.br.pk .bt i{background:var(--i)}.br.pk .bl{font-weight:600}
+.bv{font-weight:600;min-width:56px;text-align:right}
+.bars .fn{margin-top:16px;font-size:16px;color:var(--g600)}
+/* tools */
+.tool{margin-top:32px;border:1px solid var(--ink);border-radius:var(--r3);padding:24px}
+.tool>*+*{margin-top:16px}
+.prose .tool h3{margin-top:0}
+.tool label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;font-size:16px}
+.tool output{font-weight:600}
+.tool input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.tool .res{border-top:1px solid var(--g100);padding-top:16px;font-size:18px;line-height:1.5}
+.tool .res b{font-weight:600}
+.tool .res .pick{font-size:28px;display:block;margin-top:8px}
+.tool .fn{font-size:16px;color:var(--g600)}
+.qs{display:flex;flex-direction:column;gap:8px}
+.qs button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;text-align:left;min-height:44px;padding:10px 12px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;line-height:1.45;transition:border-color var(--fast),background var(--fast)}
+.qs button:hover{border-color:var(--ink)}
+.qs button i{width:24px;height:24px;border:1.5px solid var(--g300);border-radius:var(--r1);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px}
+.qs button[aria-pressed=true]{border-color:var(--ink);background:var(--g50)}
+.qs button[aria-pressed=true] i{background:var(--ink);border-color:var(--ink);color:#fff}
+/* checklist */
+.prose ol.ck{list-style:none;padding:0;border-top:1px solid var(--g100)}
+.ck li{margin:0!important;border-bottom:1px solid var(--g100)}
+.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;cursor:pointer;align-items:start}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck i{width:24px;height:24px;border:1.5px solid var(--g300);border-radius:var(--r1);display:flex;align-items:center;justify-content:center;color:transparent;margin-top:3px;transition:background var(--fast),border-color var(--fast)}
+.ck input:checked+i{background:var(--ink);border-color:var(--ink);color:#fff}
+.ck input:focus-visible+i{outline:3px solid #A69CFF;outline-offset:2px}
+.ck input:checked~span{color:var(--g600);text-decoration:line-through;text-decoration-color:var(--g300)}
+.ckn{font-size:16px;color:var(--g600);margin-top:12px!important}
+/* skip list and questions */
+.prose ul.ig{list-style:none;padding:0;border-top:1px solid var(--g100)}
+.ig li{margin:0!important;padding:12px 0;border-bottom:1px solid var(--g100)}
+.ig strong{color:var(--g600);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ink)}
+.faq{border-top:1px solid var(--g100)}
+.faq details{border-bottom:1px solid var(--g100);margin:0}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:16px;align-items:center;min-height:56px;padding:12px 0;cursor:pointer;font-weight:600;list-style:none;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{transition:transform var(--mid) var(--out)}.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details>div{padding:0 0 20px;color:var(--g700)}.faq details>div>*+*{margin-top:12px}
+/* end of article */
+.sh{margin-top:72px;padding-top:32px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.sh p{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.sh div{display:flex;gap:8px}
+.bt2{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:600;transition:border-color var(--fast)}
+.bt2:hover{border-color:var(--ink)}
+.nxt{padding-top:96px;padding-bottom:96px;position:relative}
+.nxt::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--g100)}
+.nxt h2{margin-bottom:32px}
+.nxt .ql{max-width:760px}
+.cta{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.cta h2{max-width:18ch}.cta div{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ol{background:transparent;box-shadow:inset 0 0 0 1px var(--g600);color:#fff}.btn.ol:hover{background:var(--g700)}
+/* phone reading bar */
+#rb{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;height:52px;padding:0 16px;border-radius:var(--r2);background:var(--ink);color:#fff;font-size:16px;font-weight:600;align-items:center;gap:12px;text-align:left;transition:transform var(--mid) var(--out)}
+#rb.off{transform:translateY(80px)}
+#rb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rb b{font-weight:400;color:var(--g300)}
+#td{width:100vw;margin:auto 0 0}
+.tdi{background:#fff;border-radius:var(--r3) var(--r3) 0 0;padding:8px 20px 24px;max-height:80dvh;overflow:auto}
+.tdi .mt{position:sticky;top:0;background:#fff;padding:8px 0;font-size:18px;font-weight:600}
+.tdi a{display:flex;align-items:center;min-height:48px;border-top:1px solid var(--g100);font-size:16px;text-decoration:none}
+.tdi a[aria-current]{font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+.js .bars .bt i{transform:scaleX(0);transition:transform 700ms var(--out) 120ms}.js .bars.in .bt i{transform:none}
+.js .bars .br:nth-child(3) .bt i{transition-delay:200ms}.js .bars .br:nth-child(4) .bt i{transition-delay:280ms}.js .bars .br:nth-child(5) .bt i{transition-delay:360ms}
+#td[open] .tdi{animation:up var(--mid) var(--out)}
+}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media (max-width:1180px){.art{grid-template-columns:200px minmax(0,680px);justify-content:start;gap:48px}.side{display:none}}
+@media (max-width:1023px){.art{grid-template-columns:minmax(0,680px);justify-content:center}.rail{display:none}#rb{display:flex}.ah{max-width:744px;margin:0 auto}.ft{padding-bottom:96px}}
+@media (max-width:599px){
+.ah{padding-top:24px;padding-bottom:32px;gap:16px}.ah h1{font-size:28px;letter-spacing:-.03em;line-height:1.12}
+.art{padding-bottom:56px}
+.prose{line-height:1.6}.prose h2{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-top:56px}.prose h3{font-size:18px;letter-spacing:-.01em;margin-top:32px}
+.hx{display:none}
+.vd,.tool,.bars{padding:16px;border-radius:var(--r2)}
+.tw{margin-left:-20px;margin-right:-20px;border-radius:0;border-left:0;border-right:0}.vd .tw{margin-left:-16px;margin-right:-16px}
+.tw th,.tw td{padding:12px}.tw td:first-child,.tw th:first-child{padding-left:20px;min-width:96px}
+.br{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.br .bl{grid-column:1/-1}
+.sh p{font-size:18px}.nxt,.cta{padding-top:56px;padding-bottom:56px}
+}
 </style>
 </head>
 <body>
-<div style="container-type: inline-size; background: #FFFFFF; color: #0A0B0F; font-family: 'Geist', system-ui, sans-serif">
-<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap"><a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span></a><nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 30px;font-size:18px;font-weight:500"><a href="/guides/" aria-current="page" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a><a href="/about/">About</a></nav><a class="nvcta" href="/#answers" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:#0A0B0F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Get the answers</a></header><main class="wrap" style="padding-top:clamp(16px,3cqw,40px);padding-bottom:clamp(56px,8cqw,120px)">
-<nav aria-label="Breadcrumb" class="cap" style="color:#454A5A;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
-<article>
-<h1 class="d2" style="max-width:920px">Cursor vs Claude Code: which one to pay for</h1>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 8px"><span class="mono" style="display:inline-block;font-size:16px;font-weight:500;line-height:1;padding:8px 11px;border-radius:7px;border:1.5px solid #0A0B0F;color:#0A0B0F;transform:rotate(-1.5deg);white-space:nowrap">Checked 17 Dec 2026</span><p class="cap" style="color:#454A5A">Prices are US web prices before tax.</p></div>
-<div class="gl">
+<a class="skipl" href="#main">Skip to the answer</a>
+<header id="hd"><div class="wrap hd">
+<a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a>
+<nav class="nv" aria-label="Main"><a href="/guides/">Guides</a><a href="/#tabs">How it works</a><a href="/#changed">What changed</a><a href="/about/">About</a></nav>
+<div class="ha">
+<button class="sb" data-search aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span><kbd>/</kbd></button>
+<a class="btn sm dk" href="/#answers">Get the answers</a>
+<button class="mb" data-menu aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div><div id="pg" aria-hidden="true"></div></header>
+
+<main id="main"><article>
+<header class="wrap ah">
+<h1>Cursor vs Claude Code: which one to pay for</h1>
+<p class="lead">Cursor is now Grok Build, and Claude costs extra there. Which one to pay for, and what to do with an old plan.</p>
+<div class="am"><span class="stamp"><time datetime="2026-12-17" data-c="1">Checked 17 Dec 2026</time></span><span>17 min read</span><span>US web prices before tax</span></div>
+</header>
+<div class="wrap art">
+<nav class="rail" aria-label="On this page"><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#what-happened-to-cursor-in-2026">What happened to Cursor in 2026</a></li><li><a href="#the-real-difference-who-is-driving">The real difference: who is driving</a></li><li><a href="#side-by-side">Side by side</a></li><li><a href="#what-each-one-costs">What each one costs</a></li><li><a href="#what-claude-actually-costs-you-in-each">What Claude actually costs you in each</a></li><li><a href="#models-one-family-or-many">Models: one family or many</a></li><li><a href="#how-each-one-finds-its-way-around-your-code">How each one finds its way around your code</a></li><li><a href="#what-hands-on-tests-found">What hands-on tests found</a></li><li><a href="#where-claude-code-is-the-better-call">Where Claude Code is the better call</a></li><li><a href="#where-grok-build-cursor-is-the-better-call">Where Grok Build (Cursor) is the better call</a></li><li><a href="#can-you-use-both">Can you use both?</a></li><li><a href="#if-you-are-on-an-old-cursor-plan">If you are on an old Cursor plan</a></li><li><a href="#your-code-and-your-privacy">Your code and your privacy</a></li><li><a href="#for-teams">For teams</a></li><li><a href="#how-to-decide-in-one-week">How to decide in one week</a></li><li><a href="#other-tools-worth-a-look">Other tools worth a look</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></nav>
 <div class="prose">
-<details class="toc-m"><summary>On this page</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#what-happened-to-cursor-in-2026">What happened to Cursor in 2026</a></li><li><a href="#the-real-difference-who-is-driving">The real difference: who is driving</a></li><li><a href="#side-by-side">Side by side</a></li><li><a href="#what-each-one-costs">What each one costs</a></li><li><a href="#what-claude-actually-costs-you-in-each">What Claude actually costs you in each</a></li><li><a href="#models-one-family-or-many">Models: one family or many</a></li><li><a href="#how-each-one-finds-its-way-around-your-code">How each one finds its way around your code</a></li><li><a href="#what-hands-on-tests-found">What hands-on tests found</a></li><li><a href="#where-claude-code-is-the-better-call">Where Claude Code is the better call</a></li><li><a href="#where-grok-build-cursor-is-the-better-call">Where Grok Build (Cursor) is the better call</a></li><li><a href="#can-you-use-both">Can you use both?</a></li><li><a href="#if-you-are-on-an-old-cursor-plan">If you are on an old Cursor plan</a></li><li><a href="#your-code-and-your-privacy">Your code and your privacy</a></li><li><a href="#for-teams">For teams</a></li><li><a href="#how-to-decide-in-one-week">How to decide in one week</a></li><li><a href="#other-tools-worth-a-look">Other tools worth a look</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></details>
-<h2 id="the-short-answer">The short answer</h2>
-<p>Uncle says: if you are buying today, pick Claude Code on Claude Pro at $20 a month. If you already pay for an old Cursor Pro plan and use Claude in it, keep that plan and do not switch.</p>
-<p>One thing first. Cursor is now called Grok Build. SpaceX bought it in August, and the name changed on 30 November 2026. The editor still works the same, but the pricing changed in ways that matter if you use Claude models.</p>
-<div class="tw"><table class="t">
+<h2 id="the-short-answer" class="vh">The short answer</h2><div class="vd"><div class="ph"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><div><p class="q">Cursor or Claude Code for coding?</p><p class="pr"><span class="pick"><span>Claude Code</span></span> <span class="price">On Claude Pro, $20 a month</span></p></div></div>
+<p>Uncle says: if you are buying today, pick Claude Code on Claude Pro at $20 a month. If you already pay for an old Cursor Pro plan and use Claude in it, keep that plan and do not switch.</p>
+<p>One thing first. Cursor is now called Grok Build. SpaceX bought it in August, and the name changed on 30 November 2026. The editor still works the same, but the pricing changed in ways that matter if you use Claude models.</p>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -107,38 +436,35 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <tbody>
 <tr>
 <td>Claude Code on Claude Pro</td>
-<td>$20 a month, or $17 a month yearly</td>
+<td>$20 a month, or $17 a month yearly</td>
 <td>Anthropic’s coding agent in your terminal, VS Code, JetBrains, desktop app and browser. Opus 5.5 and Sonnet 5.5 included in your plan’s limits</td>
-<td>Good pick. The most Claude for the money</td>
+<td><b class="vk k1">Good pick</b>. The most Claude for the money</td>
 </tr>
 <tr>
 <td>Old Cursor Pro, Pro+ or Ultra plan</td>
-<td>$20, $60 or $200 a month</td>
+<td>$20, $60 or $200 a month</td>
 <td>The editor, plus $20, $70 or $400 of Claude, Gemini or GPT use each month at API prices</td>
-<td>Good pick if you have it. Switching away cannot be undone</td>
+<td><b class="vk k1">Good pick</b> if you have it. Switching away cannot be undone</td>
 </tr>
 <tr>
 <td>Grok Build Premium (new)</td>
-<td>$30 a month</td>
+<td>$30 a month</td>
 <td>The editor, Grok and Composer models, cloud agents. Claude costs extra at API prices from the first request</td>
-<td>Not sure. Fine if you mostly use Grok models</td>
+<td><b class="vk k3">Not sure</b>. Fine if you mostly use Grok models</td>
 </tr>
 <tr>
 <td>Grok Build Plus (new)</td>
-<td>$8 a month</td>
+<td>$8 a month</td>
 <td>The editor with Grok and Composer models only. No Claude</td>
-<td>Skip it if you want Claude. A cheap try if you do not</td>
+<td><b class="vk k2">Skip it</b> if you want Claude. A cheap try if you do not</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Why Claude Code.</strong> Your $20 covers Claude’s best coding models inside a usage allowance. In Grok Build, the same Claude models now cost $30 a month plus every token at list price.</p>
-<p><strong>The catch.</strong> Claude Code only runs Claude models, and it has no tab autocomplete of its own. If you love Cursor’s inline predictions, you lose them.</p>
-<p><strong>The way out.</strong> Easy. Claude Pro is monthly, so you can stop at the end of any month. Claude Code also installs as an extension inside Grok Build and VS Code, so you can keep your editor and add it.</p>
-<p>Checked against <a href="https://claude.com/pricing" rel="noopener" target="_blank">claude.com/pricing</a>, the <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Claude Code docs</a>, <a href="https://grok.com/pricing" rel="noopener" target="_blank">grok.com/pricing</a> and the <a href="https://docs.grok.com/build/agents-window/models-and-pricing" rel="noopener" target="_blank">Grok Build models and pricing docs</a> on 17 December 2026.</p>
-<div style="margin:8px 0 32px"><div class="omt"><div style="width:44px;height:44px"><span style="flex:none;display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#FFFFFF"><svg width="44" height="44" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span></div><div style="display:flex;flex-direction:column;gap:4px"><p class="cap" style="font-weight:600;color:#6B3F00">One more thing from Uncle</p><p class="body" style="color:#181B24">On an old Cursor plan? Check your usage page before you touch the new plans. Switching is permanent, and the old plan cannot come back.</p></div></div></div>
-<h2 id="what-happened-to-cursor-in-2026">What happened to Cursor in 2026</h2>
+<dl><div><dt>Why</dt><dd>Your $20 covers Claude’s best coding models inside a usage allowance. In Grok Build, the same Claude models now cost $30 a month plus every token at list price.</dd></div><div><dt>The catch</dt><dd>Claude Code only runs Claude models, and it has no tab autocomplete of its own. If you love Cursor’s inline predictions, you lose them.</dd></div><div><dt>The way out</dt><dd>Easy. Claude Pro is monthly, so you can stop at the end of any month. Claude Code also installs as an extension inside Grok Build and VS Code, so you can keep your editor and add it.</dd></div></dl><p class="note"><b>One more thing from Uncle.</b> On an old Cursor plan? Check your usage page before you touch the new plans. Switching is permanent, and the old plan cannot come back.</p><p class="src">Checked against <a href="https://claude.com/pricing" rel="noopener" target="_blank">claude.com/pricing</a>, the <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Claude Code docs</a>, <a href="https://grok.com/pricing" rel="noopener" target="_blank">grok.com/pricing</a> and the <a href="https://docs.grok.com/build/agents-window/models-and-pricing" rel="noopener" target="_blank">Grok Build models and pricing docs</a> on 17 December 2026.</p>
+</div><h2 id="what-happened-to-cursor-in-2026">What happened to Cursor in 2026<button class="hx" data-cp="#what-happened-to-cursor-in-2026" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Most “Cursor vs Claude Code” pages on Google were written before this. Read them with the dates below in mind.</p>
-<div class="tw"><table class="t">
+<p>These two are not the only options. If you are still choosing an <a href="/ai-coding-tools/">AI coding assistant</a>, Uncle keeps the rest of the answers on one page.</p>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Date</th>
@@ -147,23 +473,23 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </thead>
 <tbody>
 <tr>
-<td>7 Dec 2026</td>
+<td>7 Dec 2026</td>
 <td>@Cursor mentions in Slack, GitHub and other apps became @Build</td>
 </tr>
 <tr>
-<td>30 Nov 2026</td>
+<td>30 Nov 2026</td>
 <td>Cursor was renamed Grok Build. The Cursor desktop app became the Grok Build desktop app, and the Cursor CLI merged into the grok command</td>
 </tr>
 <tr>
-<td>25 Nov 2026</td>
+<td>25 Nov 2026</td>
 <td>OpenAI’s extended deadline for supplying models to Cursor passed. GPT models may still show in the picker, with no promise how long</td>
 </tr>
 <tr>
-<td>12 Oct 2026</td>
+<td>12 Oct 2026</td>
 <td>The X Subscription launched. It bundles X, Grok and Cursor. New plans stop including Claude, GPT and Gemini use in the price</td>
 </tr>
 <tr>
-<td>14 Aug 2026</td>
+<td>14 Aug 2026</td>
 <td>SpaceX closed its purchase of Cursor, reported at $60 billion</td>
 </tr>
 </tbody>
@@ -171,15 +497,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <p>What stayed the same: the editor, your agent sessions and the ability to pick Claude models. SpaceX says the app works the way it did.</p>
 <p>What changed: on the new plans, Grok and Cursor’s own Composer models are the default and are included in your plan. Claude, Gemini and GPT are billed on top at API list price.</p>
 <p>If you chose Cursor in 2025 or early 2026, that was a fair call. It was the best AI editor for many people, and it let you use Claude inside your plan. The deal you signed up for has changed since.</p>
-<h2 id="the-real-difference-who-is-driving">The real difference: who is driving</h2>
+<h2 id="the-real-difference-who-is-driving">The real difference: who is driving<button class="hx" data-cp="#the-real-difference-who-is-driving" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>The two started from opposite ends, and they still feel that way.</p>
 <ul>
 <li><strong>Cursor, now Grok Build, is an editor you drive.</strong> It is a fork of VS Code. AI sits inside every keystroke: tab predictions, inline edits, chat beside your code, and an agent you can hand tasks to. You see each change and accept or reject it.</li>
 <li><strong>Claude Code is an agent you hand work to.</strong> You describe the job, and it reads the codebase, plans, edits many files, runs the tests, fixes what fails and commits. You review the result.</li>
 </ul>
 <p>The gap is narrower than it was. Claude Code now runs in VS Code, JetBrains, a desktop app with visual diffs, the browser and the Claude phone app. Grok Build now has a terminal agent and cloud agents. But the habit each one builds is still different. One keeps your hands on the keyboard. The other gives you your afternoon back.</p>
-<h2 id="side-by-side">Side by side</h2>
-<div class="tw"><table class="t">
+<h2 id="side-by-side">Side by side<button class="hx" data-cp="#side-by-side" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
@@ -240,20 +566,20 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 <tr>
 <td>Entry price with Claude models</td>
-<td>$20 a month (Claude Pro)</td>
-<td>$30 a month (Premium) plus Claude at API list price</td>
+<td>$20 a month (Claude Pro)</td>
+<td>$30 a month (Premium) plus Claude at API list price</td>
 </tr>
 <tr>
 <td>Cheapest paid plan</td>
-<td>$20 a month</td>
-<td>$8 a month (Plus), Grok and Composer models only</td>
+<td>$20 a month</td>
+<td>$8 a month (Plus), Grok and Composer models only</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-each-one-costs">What each one costs</h2>
+<h2 id="what-each-one-costs">What each one costs<button class="hx" data-cp="#what-each-one-costs" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <h3 id="claude-code">Claude Code</h3>
 <p>There is no separate Claude Code price. It comes with every paid Claude plan and draws from the same usage allowance as chat. It is not on the Free plan.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Claude plan</th>
@@ -264,17 +590,17 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <tbody>
 <tr>
 <td>Pro</td>
-<td>$20 a month, or $200 a year</td>
+<td>$20 a month, or $200 a year</td>
 <td>The baseline, with a 5-hour and a weekly limit</td>
 </tr>
 <tr>
 <td>Max</td>
-<td>$100 a month</td>
+<td>$100 a month</td>
 <td>5 times Pro, every 5 hours and every week</td>
 </tr>
 <tr>
 <td>Ultra</td>
-<td>$200 a month</td>
+<td>$200 a month</td>
 <td>10 times Pro every week. No 5-hour limit once verified</td>
 </tr>
 <tr>
@@ -292,7 +618,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <p>When you hit a limit, you can wait for the reset, switch on usage credits at API rates, or upgrade. Our <a href="/guides/claude-pro-vs-max/">Claude Pro vs Max</a> guide has the full detail.</p>
 <h3 id="grok-build-the-new-plans">Grok Build, the new plans</h3>
 <p>New customers buy Grok Build through The X Subscription. It is one weekly usage pool shared across Grok Build, Grok chat, Grok Bot and the Grok apps.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Plan</th>
@@ -310,25 +636,25 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 <tr>
 <td>Plus</td>
-<td>$8 a month</td>
+<td>$8 a month</td>
 <td>Base</td>
 <td>Not available</td>
 </tr>
 <tr>
 <td>Premium</td>
-<td>$30 a month</td>
+<td>$30 a month</td>
 <td>4 times Plus</td>
 <td>API list price from the first request, from prepaid credit</td>
 </tr>
 <tr>
 <td>Super</td>
-<td>$100 a month</td>
+<td>$100 a month</td>
 <td>15 times Plus</td>
 <td>Same</td>
 </tr>
 <tr>
 <td>Ultra</td>
-<td>$200 a month</td>
+<td>$200 a month</td>
 <td>50 times Plus</td>
 <td>Same</td>
 </tr>
@@ -337,7 +663,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <p>Plus also locks you to medium effort, with no fast mode, no Auto model picker, no cloud agents, no Bugbot code review and no API keys of your own. Teams start at $30 a seat and add $0.25 per million tokens on top of third-party model prices.</p>
 <h3 id="grok-build-the-old-cursor-plans">Grok Build, the old Cursor plans</h3>
 <p>If you subscribed before October, you are probably still on one of these. They stay until SpaceX moves you, and it has promised advance notice.</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Old plan</th>
@@ -348,31 +674,31 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <tbody>
 <tr>
 <td>Pro</td>
-<td>$20 a month</td>
+<td>$20 a month</td>
 <td>$20 at API prices</td>
 </tr>
 <tr>
 <td>Pro+</td>
-<td>$60 a month</td>
+<td>$60 a month</td>
 <td>$70 at API prices</td>
 </tr>
 <tr>
 <td>Ultra</td>
-<td>$200 a month</td>
+<td>$200 a month</td>
 <td>$400 at API prices</td>
 </tr>
 </tbody>
 </table></div>
 <p>Switching to The X Subscription is optional and permanent. Support cannot bring back an old plan once you leave it.</p>
-<h2 id="what-claude-actually-costs-you-in-each">What Claude actually costs you in each</h2>
+<h2 id="what-claude-actually-costs-you-in-each">What Claude actually costs you in each<button class="hx" data-cp="#what-claude-actually-costs-you-in-each" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>This is where the two split for anyone who codes with Claude.</p>
 <ul>
 <li><strong>In Claude Code,</strong> Opus 5.5 and Sonnet 5.5 run inside your plan’s allowance. On Pro you pay $20 and stop when the limit hits, unless you turn on credits.</li>
 <li><strong>In Grok Build Premium,</strong> you pay $30 for the plan, then every Claude token at API list price.</li>
 </ul>
-<p>A Cursor Pro user who spent $20 a month on Claude now pays $50 on Premium: $30 for the plan and $20 for the tokens. A heavy user spends far more. One Claude Code user priced a month of their own work on the $20 Pro plan at API rates and got about $824. (<a href="https://asuwa.link/blog/is-claude-pro-a-good-deal/" rel="noopener" target="_blank">asuwa.link</a>) In Grok Build, that same use would be billed in full.</p>
+<p>A Cursor Pro user who spent $20 a month on Claude now pays $50 on Premium: $30 for the plan and $20 for the tokens. A heavy user spends far more. One Claude Code user priced a month of their own work on the $20 Pro plan at API rates and got about $824. (<a href="https://asuwa.link/blog/is-claude-pro-a-good-deal/" rel="noopener" target="_blank">asuwa.link</a>) In Grok Build, that same use would be billed in full.</p>
 <p>SpaceX itself says it plainly: if most of your use is on third-party models, the new plans might cost you more.</p>
-<h2 id="models-one-family-or-many">Models: one family or many</h2>
+<div class="tool" data-tool="claude"><h3>Put in your own Claude use</h3><label><span>Claude use at API prices</span><output></output><input type="range" min="10" max="300" step="10" value="20"></label><p class="res" aria-live="polite"></p><p class="fn">Claude Pro has a 5-hour and a weekly limit. Past them you wait, add usage credits or move up a plan.</p></div><figure class="bars" data-rv><figcaption>What a month costs if you use $20 of Claude</figcaption><div class="br pk"><span class="bl">Claude Code on Claude Pro</span><span class="bt"><i style="--w:40.0%"></i></span><span class="bv">$20</span></div><div class="br"><span class="bl">Old Cursor Pro plan</span><span class="bt"><i style="--w:40.0%"></i></span><span class="bv">$20</span></div><div class="br"><span class="bl">Grok Build Premium</span><span class="bt"><i style="--w:100.0%"></i></span><span class="bv">$50</span></div><p class="fn">Grok Build Premium is $30 for the plan plus the Claude tokens at API prices.</p></figure><h2 id="models-one-family-or-many">Models: one family or many<button class="hx" data-cp="#models-one-family-or-many" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p><strong>Claude Code</strong> runs Claude models only. You get Opus 5.5 by default on every paid plan, Sonnet 5.5 for lighter work, Haiku 5.5 for quick jobs, and Fable 5.2 on Max and Ultra or on credits. The upside is that the tool and the model are built by the same company, and new Claude models land there first. Through company accounts it can also run on Amazon Bedrock and Google Cloud Vertex AI.</p>
 <p><strong>Grok Build</strong> gives you more names in the menu:</p>
 <ul>
@@ -381,13 +707,13 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Uncertain:</strong> GPT models. OpenAI said it would stop supplying Cursor, then extended the deadline, and that deadline has passed. Do not plan around them</li>
 </ul>
 <p>If you want to switch models every hour, Grok Build gives you more choice. If you want Claude, Claude Code gives you more Claude for less.</p>
-<h2 id="how-each-one-finds-its-way-around-your-code">How each one finds its way around your code</h2>
+<h2 id="how-each-one-finds-its-way-around-your-code">How each one finds its way around your code<button class="hx" data-cp="#how-each-one-finds-its-way-around-your-code" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li><strong>Grok Build</strong> keeps an index of your whole workspace running all the time. It also follows the files you have open and the ones you pin. Context is ready, but it is curated.</li>
 <li><strong>Claude Code</strong> searches your repository when it needs to, the way an engineer would, and opens what is relevant. It reads a CLAUDE.md file at the start of every session for your conventions and commands, and it builds its own memory as it works. Opus 5.5 and Sonnet 5.5 can hold up to 1M tokens.</li>
 </ul>
 <p>The practical difference: Claude Code works the same in any folder, over SSH or in CI with no setup. It spends some of its budget finding its way each session, which a good CLAUDE.md file cuts down.</p>
-<h2 id="what-hands-on-tests-found">What hands-on tests found</h2>
+<h2 id="what-hands-on-tests-found">What hands-on tests found<button class="hx" data-cp="#what-hands-on-tests-found" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>No lab has run a fair head-to-head since the rename. These are individual developers’ own tests from 2026, on older model versions.</p>
 <ul>
 <li><strong>Same model, same output.</strong> One developer ran both tools on 120 real tasks over a month. With the same Claude model, code quality was about equal. The tool changed how the work was organised. (<a href="https://www.roborhythms.com/claude-code-vs-cursor/" rel="noopener" target="_blank">RoboRhythms</a>)</li>
@@ -396,7 +722,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Tokens.</strong> Another developer reported Claude Code using 33,000 tokens on a task where Cursor used 188,000. They gave no method, so treat it as one person’s result. (<a href="https://themarketingagency.ca/blog/claude-code-vs-cursor/" rel="noopener" target="_blank">The Marketing Agency</a>)</li>
 </ul>
 <p>The common thread: on a single file with you watching, the editor is quicker. On a job that spans the codebase, the agent is quicker.</p>
-<h2 id="where-claude-code-is-the-better-call">Where Claude Code is the better call</h2>
+<h2 id="where-claude-code-is-the-better-call">Where Claude Code is the better call<button class="hx" data-cp="#where-claude-code-is-the-better-call" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li><strong>Changes that touch many files.</strong> Refactors, library upgrades, renaming a pattern across a codebase, adding consistent error handling to every endpoint.</li>
 <li><strong>Work you want to hand off.</strong> Write the task, let it run tests and fix what fails, and come back to a branch or a pull request. Cloud and scheduled tasks keep going with your laptop shut.</li>
@@ -405,19 +731,19 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>People who already pay for Claude.</strong> The same $20 covers chat, Claude Code and the desktop app.</li>
 <li><strong>Long sessions on one codebase.</strong> A CLAUDE.md file and automatic memory carry your conventions from one session to the next.</li>
 </ul>
-<h2 id="where-grok-build-cursor-is-the-better-call">Where Grok Build (Cursor) is the better call</h2>
+<h2 id="where-grok-build-cursor-is-the-better-call">Where Grok Build (Cursor) is the better call<button class="hx" data-cp="#where-grok-build-cursor-is-the-better-call" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li><strong>Writing code line by line.</strong> Tab predictions finish the next few lines as you type. Claude Code has nothing like it.</li>
 <li><strong>Seeing every change before it lands.</strong> Inline diffs let you accept or reject each edit. Good for learning, pairing and careful production work.</li>
 <li><strong>Front-end work.</strong> Quick visual feedback while you tweak components and styles.</li>
 <li><strong>Switching models.</strong> Grok and Composer for speed, Claude or Gemini when a task needs them.</li>
-<li><strong>The cheapest entry.</strong> Plus at $8 a month is the lowest price for an AI editor with an agent, if you can live without Claude.</li>
+<li><strong>The cheapest entry.</strong> Plus at $8 a month is the lowest price for an AI editor with an agent, if you can live without Claude.</li>
 <li><strong>People who do not want a terminal.</strong> It looks and works like VS Code from the first minute.</li>
 </ul>
-<h2 id="can-you-use-both">Can you use both?</h2>
+<h2 id="can-you-use-both">Can you use both?<button class="hx" data-cp="#can-you-use-both" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Yes, and many developers do. Claude Code installs as an extension in VS Code and in Grok Build, so you can type with tab predictions and hand the big jobs to Claude Code in the same window.</p>
 <p>The cheapest way to run both today:</p>
-<div class="tw"><table class="t">
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>Setup</th>
@@ -444,7 +770,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tbody>
 </table></div>
 <p>If you run both, give Claude Code the jobs that span the codebase and keep the editor for the code you write yourself. That way you are not paying twice for the same work.</p>
-<h2 id="if-you-are-on-an-old-cursor-plan">If you are on an old Cursor plan</h2>
+<h2 id="if-you-are-on-an-old-cursor-plan">If you are on an old Cursor plan<button class="hx" data-cp="#if-you-are-on-an-old-cursor-plan" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>This is the part most guides skip.</p>
 <ol>
 <li><strong>Check where your usage goes.</strong> Open your usage page and see how much of last month went on Claude, Gemini or GPT.</li>
@@ -454,15 +780,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Watch your email.</strong> SpaceX says it will move remaining old-plan users at some point, with advance notice, and has given no date.</li>
 </ol>
 <p>If you signed up for Cursor to use Claude, it was a fair call at the time. The plan you bought is still the better deal while it lasts.</p>
-<h2 id="your-code-and-your-privacy">Your code and your privacy</h2>
+<h2 id="your-code-and-your-privacy">Your code and your privacy<button class="hx" data-cp="#your-code-and-your-privacy" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li><strong>Claude Code</strong> sends the parts of your code it reads to Anthropic to process. Consumer plans let you choose in your privacy settings whether chats and coding sessions help train models. Team and Enterprise plans are not used for training by default.</li>
 <li><strong>Grok Build</strong> has a privacy mode that stops code being stored or used for training. Check it is on.</li>
 <li>In July 2026, the Grok Build terminal tool was reported uploading whole repositories even with its privacy setting switched off. If your code is sensitive, confirm the current behaviour on your own machine before you trust either tool with it.</li>
 <li>Neither runs fully offline. Claude Code needs Anthropic or a cloud provider. Grok Build can point at local models through an OpenAI-compatible endpoint, with fewer features.</li>
 </ul>
-<h2 id="for-teams">For teams</h2>
-<div class="tw"><table class="t">
+<h2 id="for-teams">For teams<button class="hx" data-cp="#for-teams" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
@@ -473,12 +799,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <tbody>
 <tr>
 <td>Entry seat</td>
-<td>Team Standard: $25 a month, or $20 yearly</td>
+<td>Team Standard: $25 a month, or $20 yearly</td>
 <td>$30 a seat (Plus is not available to teams)</td>
 </tr>
 <tr>
 <td>Heavier seat</td>
-<td>Team Premium: $125 a month, or $100 yearly</td>
+<td>Team Premium: $125 a month, or $100 yearly</td>
 <td>$100 or $200 a seat</td>
 </tr>
 <tr>
@@ -498,17 +824,11 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 </tbody>
 </table></div>
-<p>A team of 10 on Claude Team Standard pays $200 to $250 a month for Claude Code. The same team on Grok Build pays $300 a month before any Claude usage.</p>
-<h2 id="how-to-decide-in-one-week">How to decide in one week</h2>
+<p>A team of 10 on Claude Team Standard pays $200 to $250 a month for Claude Code. The same team on Grok Build pays $300 a month before any Claude usage.</p>
+<h2 id="how-to-decide-in-one-week">How to decide in one week<button class="hx" data-cp="#how-to-decide-in-one-week" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <p>Do not decide on a two-hour trial. Both tools take a few days to get used to.</p>
-<ol>
-<li><strong>Pick two real tasks from your backlog.</strong> One small fix and one change that touches several files.</li>
-<li><strong>Give one tool each task.</strong> Do not switch tools halfway through.</li>
-<li><strong>Track three things:</strong> time to a working result, how much you had to fix by hand, and what it cost.</li>
-<li><strong>Swap and repeat</strong> with two more tasks.</li>
-<li><strong>Check the bill.</strong> Claude Code shows usage with /usage. Grok Build shows it on your account’s usage page.</li>
-</ol>
-<div class="tw"><table class="t">
+<ol class="ck"><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><strong>Pick two real tasks from your backlog.</strong> One small fix and one change that touches several files.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><strong>Give one tool each task.</strong> Do not switch tools halfway through.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><strong>Track three things:</strong> time to a working result, how much you had to fix by hand, and what it cost.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><strong>Swap and repeat</strong> with two more tasks.</span></label></li><li><label><input type="checkbox"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><strong>Check the bill.</strong> Claude Code shows usage with /usage. Grok Build shows it on your account’s usage page.</span></label></li></ol><p class="ckn" aria-live="polite"></p>
+<div class="tw" tabindex="0"><table>
 <thead>
 <tr>
 <th>What you notice</th>
@@ -534,7 +854,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 </tr>
 </tbody>
 </table></div>
-<h2 id="other-tools-worth-a-look">Other tools worth a look</h2>
+<h2 id="other-tools-worth-a-look">Other tools worth a look<button class="hx" data-cp="#other-tools-worth-a-look" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li><strong>OpenAI Codex.</strong> The closest rival to Claude Code: a terminal and cloud coding agent included with ChatGPT plans.</li>
 <li><strong>GitHub Copilot.</strong> Works inside VS Code, Visual Studio and JetBrains, with an agent mode and model choice.</li>
@@ -542,55 +862,116 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69C
 <li><strong>Gemini CLI.</strong> Google’s terminal agent, with a free tier, if your budget is tight.</li>
 </ul>
 <p>Check each one’s current price before you buy. This market changes monthly.</p>
-<h2 id="what-users-say">What users say</h2>
+<h2 id="what-users-say">What users say<button class="hx" data-cp="#what-users-say" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
 <ul>
 <li>A developer who ran 120 tasks through both said the margin between them was small, and flips if you care most about a visual editor. (<a href="https://www.roborhythms.com/claude-code-vs-cursor/" rel="noopener" target="_blank">RoboRhythms</a>)</li>
 <li>In a 2026 developer survey cited on dev.to, 46% named Claude Code their most loved AI coding tool, against 19% for Cursor.</li>
 <li>Longtime Cursor Ultra users worry the new plans push them off Claude and GPT. One said they valued Cursor as one editor where they could use the best models. (<a href="https://thenewstack.io/x-subscription-cursor-pricing/" rel="noopener" target="_blank">The New Stack</a>)</li>
 <li>A common complaint about Claude Code is hitting the weekly limit on Pro during heavy weeks.</li>
 </ul>
-<h2 id="you-can-ignore-these">You can ignore these</h2>
-<ul>
+<h2 id="you-can-ignore-these">You can ignore these<button class="hx" data-cp="#you-can-ignore-these" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2>
+<ul class="ig">
 <li><strong>“Cursor is better at code quality.”</strong> With the same model, hands-on tests found the code about equal. The tool changes how you work, not how smart the model is.</li>
 <li><strong>Old price tables.</strong> Any page listing Cursor Pro at $20 with Claude included describes the old plan. The new plans no longer include Claude in the price.</li>
 <li><strong>Model names from early 2026.</strong> Sonnet 4.6, Opus 4.7 and GPT-5.3 have all been replaced.</li>
 <li><strong>“Claude Code is terminal only.”</strong> It now has a desktop app, IDE extensions, a web version and mobile.</li>
 </ul>
-<h2 id="questions-people-ask">Questions people ask</h2>
-<h3 id="is-cursor-still-called-cursor">Is Cursor still called Cursor?</h3>
-<p>No. Since 30 November 2026 the app is called Grok Build. Same editor, new name, new plans.</p>
-<h3 id="can-i-still-use-claude-in-cursor-or-grok-build">Can I still use Claude in Cursor or Grok Build?</h3>
-<p>Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month) or higher and is billed at API list price from prepaid credit. Old Cursor plans still include a monthly allowance.</p>
-<h3 id="is-claude-code-free">Is Claude Code free?</h3>
-<p>No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token.</p>
-<h3 id="which-is-cheaper">Which is cheaper?</h3>
-<p>For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude.</p>
-<h3 id="which-is-better-for-beginners">Which is better for beginners?</h3>
-<p>Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did.</p>
-<h3 id="which-is-better-for-large-refactors">Which is better for large refactors?</h3>
-<p>Claude Code, in most hands-on tests. It plans across files, runs the tests and fixes what breaks without you steering each step.</p>
-<h3 id="does-claude-code-have-autocomplete">Does Claude Code have autocomplete?</h3>
-<p>No. It does not predict your next line as you type. Pair it with an editor if you want that.</p>
-<h3 id="can-i-use-claude-code-inside-grok-build-or-vs-code">Can I use Claude Code inside Grok Build or VS Code?</h3>
-<p>Yes. Install the Claude Code extension. It shows diffs in the editor and shares your open file as context.</p>
-<h3 id="does-claude-code-work-on-windows">Does Claude Code work on Windows?</h3>
-<p>Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash.</p>
-<h3 id="can-either-tool-use-any-model">Can either tool use any model?</h3>
-<p>Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only.</p>
-<h3 id="what-happens-to-my-old-cursor-plan">What happens to my old Cursor plan?</h3>
-<p>Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back.</p>
-<h3 id="which-is-better-for-a-team">Which is better for a team?</h3>
-<p>Claude Code if your team works on Claude and wants agent work and CI. Grok Build if your team wants one shared editor and mostly uses Grok models.</p>
-<h3 id="should-i-switch-from-cursor-to-claude-code">Should I switch from Cursor to Claude Code?</h3>
-<p>If your old Cursor plan still includes Claude, there is no rush. If you are about to be moved to a new plan, or are starting fresh, Claude Code gives you more Claude for the money.</p>
-<h2>More short answers from Uncle</h2>
-<ul><li><a href="/guides/claude-pro-vs-max/">Claude Pro vs Max: which plan you actually need</a></li><li><a href="/guides/claude-sonnet-vs-opus/">Claude Sonnet vs Opus: when the bigger model is worth it</a></li></ul>
+<h2 id="questions-people-ask">Questions people ask<button class="hx" data-cp="#questions-people-ask" aria-label="Copy link to this section"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></h2><div class="faq"><details open><summary>Is Cursor still called Cursor?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>No. Since 30 November 2026 the app is called Grok Build. Same editor, new name, new plans.</p></div></details><details><summary>Can I still use Claude in Cursor or Grok Build?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month) or higher and is billed at API list price from prepaid credit. Old Cursor plans still include a monthly allowance.</p></div></details><details><summary>Is Claude Code free?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token.</p></div></details><details><summary>Which is cheaper?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude.</p></div></details><details><summary>Which is better for beginners?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did.</p></div></details><details><summary>Which is better for large refactors?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Claude Code, in most hands-on tests. It plans across files, runs the tests and fixes what breaks without you steering each step.</p></div></details><details><summary>Does Claude Code have autocomplete?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>No. It does not predict your next line as you type. Pair it with an editor if you want that.</p></div></details><details><summary>Can I use Claude Code inside Grok Build or VS Code?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes. Install the Claude Code extension. It shows diffs in the editor and shares your open file as context.</p></div></details><details><summary>Does Claude Code work on Windows?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash.</p></div></details><details><summary>Can either tool use any model?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only.</p></div></details><details><summary>What happens to my old Cursor plan?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back.</p></div></details><details><summary>Which is better for a team?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Claude Code if your team works on Claude and wants agent work and CI. Grok Build if your team wants one shared editor and mostly uses Grok models.</p></div></details><details><summary>Should I switch from Cursor to Claude Code?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>If your old Cursor plan still includes Claude, there is no rush. If you are about to be moved to a new plan, or are starting fresh, Claude Code gives you more Claude for the money.</p></div></details></div>
+<div class="sh"><p>Know someone still deciding?</p><div><button class="bt2" data-cp=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button><button class="bt2" data-share>Share</button></div></div>
 </div>
-<aside class="toc-d" aria-label="On this page"><p class="cap" style="font-weight:600;margin-bottom:10px">On this page</p><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#what-happened-to-cursor-in-2026">What happened to Cursor in 2026</a></li><li><a href="#the-real-difference-who-is-driving">The real difference: who is driving</a></li><li><a href="#side-by-side">Side by side</a></li><li><a href="#what-each-one-costs">What each one costs</a></li><li><a href="#what-claude-actually-costs-you-in-each">What Claude actually costs you in each</a></li><li><a href="#models-one-family-or-many">Models: one family or many</a></li><li><a href="#how-each-one-finds-its-way-around-your-code">How each one finds its way around your code</a></li><li><a href="#what-hands-on-tests-found">What hands-on tests found</a></li><li><a href="#where-claude-code-is-the-better-call">Where Claude Code is the better call</a></li><li><a href="#where-grok-build-cursor-is-the-better-call">Where Grok Build (Cursor) is the better call</a></li><li><a href="#can-you-use-both">Can you use both?</a></li><li><a href="#if-you-are-on-an-old-cursor-plan">If you are on an old Cursor plan</a></li><li><a href="#your-code-and-your-privacy">Your code and your privacy</a></li><li><a href="#for-teams">For teams</a></li><li><a href="#how-to-decide-in-one-week">How to decide in one week</a></li><li><a href="#other-tools-worth-a-look">Other tools worth a look</a></li><li><a href="#what-users-say">What users say</a></li><li><a href="#you-can-ignore-these">You can ignore these</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></aside>
+<aside class="side" aria-label="Uncle’s pick"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><p class="pick"><span>Claude Code</span></p><p class="price">On Claude Pro, $20 a month</p><button class="cp" data-cp=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button></aside>
 </div>
 </article>
+
+<section class="wrap nxt"><h2 data-rv>Next question</h2><div class="ql" data-rv><a href="/guides/claude-pro-vs-max/"><span><b>Is Claude Max worth it over Pro?</b><span>Uncle says: <strong>Stay on Pro</strong>, $20 a month</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/guides/claude-sonnet-vs-opus/"><span><b>Claude Sonnet or Opus for my work?</b><span>Uncle says: <strong>Opus by default</strong>, both on every paid plan</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<section class="band"><div class="wrap cta"><h2 data-rv>Every answer on AI coding tools, in one place.</h2><div data-rv><a class="btn wh" href="/guides/">See all the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
-<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid #0A0B0F;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px"><span style="display:inline-flex;align-items:center;gap:11px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:28px;color:#0A0B0F">saasuncle</span></span><p class="body" style="color:#2A2E3A;max-width:400px">We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div><nav aria-label="Answers" style="display:flex;flex-direction:column"><a href="/guides/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Guides</a><a href="/#changed" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">What changed</a><a href="/#skip" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">Skip list</a></nav><nav aria-label="Company" style="display:flex;flex-direction:column"><a href="/about/" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">About</a><a href="/about/#check" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we check</a><a href="/about/#money" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">How we make money</a></nav></div><p class="cap mono" style="color:#454A5A;margin-top:40px">2026 SaaS Uncle</p></footer>
-</div>
+
+<footer class="wrap ft"><div class="fi" style="border-top:0">
+<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div>
+<nav aria-label="Topics"><a href="/ai-assistants/">AI assistants</a><a href="/ai-coding-tools/">AI coding tools</a><a href="/mcp-servers/">MCP servers</a><a href="/work-software/">Work software</a><a href="/cancel/">Cancel guides</a></nav>
+<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a></nav>
+<nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
+</div><p class="cr">2026 SaaS Uncle</p></footer>
+
+<button id="rb" class="off" aria-haspopup="dialog"><span>On this page</span><b>0%</b></button>
+<dialog id="td" aria-label="On this page"><div class="tdi"><div class="mt">On this page<button class="x" data-close aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><a href="#the-short-answer">The short answer</a><a href="#what-happened-to-cursor-in-2026">What happened to Cursor in 2026</a><a href="#the-real-difference-who-is-driving">The real difference: who is driving</a><a href="#side-by-side">Side by side</a><a href="#what-each-one-costs">What each one costs</a><a href="#what-claude-actually-costs-you-in-each">What Claude actually costs you in each</a><a href="#models-one-family-or-many">Models: one family or many</a><a href="#how-each-one-finds-its-way-around-your-code">How each one finds its way around your code</a><a href="#what-hands-on-tests-found">What hands-on tests found</a><a href="#where-claude-code-is-the-better-call">Where Claude Code is the better call</a><a href="#where-grok-build-cursor-is-the-better-call">Where Grok Build (Cursor) is the better call</a><a href="#can-you-use-both">Can you use both?</a><a href="#if-you-are-on-an-old-cursor-plan">If you are on an old Cursor plan</a><a href="#your-code-and-your-privacy">Your code and your privacy</a><a href="#for-teams">For teams</a><a href="#how-to-decide-in-one-week">How to decide in one week</a><a href="#other-tools-worth-a-look">Other tools worth a look</a><a href="#what-users-say">What users say</a><a href="#you-can-ignore-these">You can ignore these</a><a href="#questions-people-ask">Questions people ask</a></div></dialog>
+<dialog id="sd" aria-label="Search"><div class="sdi">
+<div class="sr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="sq" type="search" placeholder="Search answers, changes and the skip list" autocomplete="off" aria-controls="sl" aria-label="Search"><button class="x" data-close aria-label="Close search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<ul id="sl" role="listbox" aria-label="Results"></ul>
+<p class="sh2"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+</div></dialog>
+<dialog id="md" aria-label="Menu"><div class="mdi">
+<div class="mt"><a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a><button class="x" data-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<nav aria-label="Menu"><a href="/guides/">Guides</a><a href="/#tabs">How it works</a><a href="/#changed">What changed</a><a href="/about/">About</a></nav>
+<a class="btn" href="/#answers">Get the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></dialog>
+<script>(()=>{
+const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
+$$('time[data-c]').forEach(t=>{const n=Math.floor((Date.now()-new Date(t.dateTime+'T00:00:00Z'))/864e5),s=t.parentNode;
+  if(n<0)return;
+  if(n>=90){s.classList.add('old');t.textContent='Stale. Last checked '+t.textContent.replace('Checked ','')}
+  else{if(n>=30)s.classList.add('age');if(t.dataset.c==='0')return;const a=d.createElement('span');a.className='ago';a.textContent=n===0?'today':n===1?'yesterday':n+' days ago';s.append(a)}});
+const hd=$('#hd');let y=scrollY,tick=0;
+addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{const n=scrollY;hd.classList.toggle('sc',n>8);
+  if(Math.abs(n-y)>6){hd.classList.toggle('up',n>y&&n>160);y=n}tick=0})},{passive:true});
+hd.addEventListener('focusin',()=>hd.classList.remove('up'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $$('[data-rv]').forEach(e=>io.observe(e))}else $$('[data-rv]').forEach(e=>e.classList.add('in'));
+const sd=$('#sd'),md=$('#md'),sq=$('#sq'),sl=$('#sl'),IDX=[["AI assistants","Every answer on this topic","/ai-assistants/","Topic"],["AI coding tools","Every answer on this topic","/ai-coding-tools/","Topic"],["MCP servers","Every answer on this topic","/mcp-servers/","Topic"],["Work software","Every answer on this topic","/work-software/","Topic"],["Cancel guides","Every answer on this topic","/cancel/","Topic"],["Is Claude Max worth it over Pro?","Uncle says: Stay on Pro","/guides/claude-pro-vs-max/","Guide"],["Claude Sonnet or Opus for my work?","Uncle says: Opus by default","/guides/claude-sonnet-vs-opus/","Guide"],["Cursor or Claude Code for coding?","Uncle says: Claude Code","/guides/cursor-vs-claude-code/","Guide"],["What changed this autumn","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-changed-this-autumn","In a guide"],["What each plan costs","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-each-plan-costs","In a guide"],["What stays the same on Pro and Max","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-stays-the-same-on-pro-and-max","In a guide"],["What Max adds","Claude Pro or Max?","/guides/claude-pro-vs-max/#what-max-adds","In a guide"],["Where Ultra fits","Claude Pro or Max?","/guides/claude-pro-vs-max/#where-ultra-fits","In a guide"],["How the usage limits work","Claude Pro or Max?","/guides/claude-pro-vs-max/#how-the-usage-limits-work","In a guide"],["When you hit a limit: usage credits","Claude Pro or Max?","/guides/claude-pro-vs-max/#when-you-hit-a-limit-usage-credits","In a guide"],["Pro plus credits, or Max? Do the maths","Claude Pro or Max?","/guides/claude-pro-vs-max/#pro-plus-credits-or-max-do-the-maths","In a guide"],["The one-week test","Claude Pro or Max?","/guides/claude-pro-vs-max/#the-one-week-test","In a guide"],["Make Pro last longer before you pay more","Claude Pro or Max?","/guides/claude-pro-vs-max/#make-pro-last-longer-before-you-pay-more","In a guide"],["Two Pro accounts instead of Max?","Claude Pro or Max?","/guides/claude-pro-vs-max/#two-pro-accounts-instead-of-max","In a guide"],["Is Claude Pro worth it over Free?","Claude Pro or Max?","/guides/claude-pro-vs-max/#is-claude-pro-worth-it-over-free","In a guide"],["The cheapest honest way to pay","Claude Pro or Max?","/guides/claude-pro-vs-max/#the-cheapest-honest-way-to-pay","In a guide"],["Claude Max vs ChatGPT Pro","Claude Pro or Max?","/guides/claude-pro-vs-max/#claude-max-vs-chatgpt-pro","In a guide"],["If you are a team of 2 or more","Claude Pro or Max?","/guides/claude-pro-vs-max/#if-you-are-a-team-of-2-or-more","In a guide"],["Your data on Free, Pro and Max","Claude Pro or Max?","/guides/claude-pro-vs-max/#your-data-on-free-pro-and-max","In a guide"],["The four Claude models, in one line each","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#the-four-claude-models-in-one-line-each","In a guide"],["What changed this autumn","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#what-changed-this-autumn","In a guide"],["How they compare, spec by spec","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#how-they-compare-spec-by-spec","In a guide"],["The benchmarks","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#the-benchmarks","In a guide"],["Where Opus 5.5 is worth it","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#where-opus-55-is-worth-it","In a guide"],["Where Sonnet 5.5 is the better call","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#where-sonnet-55-is-the-better-call","In a guide"],["Writing: which one sounds better?","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#writing-which-one-sounds-better","In a guide"],["The price trap: cheaper per token is not always cheaper per job","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job","In a guide"],["What each one does to your plan’s limits","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#what-each-one-does-to-your-plans-limits","In a guide"],["Effort matters as much as the model","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#effort-matters-as-much-as-the-model","In a guide"],["Switching models in Claude Code","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#switching-models-in-claude-code","In a guide"],["A simple way to pick, every time","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#a-simple-way-to-pick-every-time","In a guide"],["Test both on your own work","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#test-both-on-your-own-work","In a guide"],["Where Haiku and Fable fit","Sonnet or Opus?","/guides/claude-sonnet-vs-opus/#where-haiku-and-fable-fit","In a guide"],["What happened to Cursor in 2026","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-happened-to-cursor-in-2026","In a guide"],["The real difference: who is driving","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#the-real-difference-who-is-driving","In a guide"],["Side by side","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#side-by-side","In a guide"],["What each one costs","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-each-one-costs","In a guide"],["What Claude actually costs you in each","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-claude-actually-costs-you-in-each","In a guide"],["Models: one family or many","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#models-one-family-or-many","In a guide"],["How each one finds its way around your code","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#how-each-one-finds-its-way-around-your-code","In a guide"],["What hands-on tests found","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#what-hands-on-tests-found","In a guide"],["Where Claude Code is the better call","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#where-claude-code-is-the-better-call","In a guide"],["Where Grok Build (Cursor) is the better call","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#where-grok-build-cursor-is-the-better-call","In a guide"],["Can you use both?","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#can-you-use-both","In a guide"],["If you are on an old Cursor plan","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#if-you-are-on-an-old-cursor-plan","In a guide"],["Your code and your privacy","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#your-code-and-your-privacy","In a guide"],["For teams","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#for-teams","In a guide"],["How to decide in one week","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#how-to-decide-in-one-week","In a guide"],["Other tools worth a look","Cursor or Claude Code?","/guides/cursor-vs-claude-code/#other-tools-worth-a-look","In a guide"],["@Cursor mentions in Slack and GitHub became @Build.","7 Dec 2026 · Verdict holds","/#c-2026-12-07","Change"],["Cursor was renamed Grok Build. On the new plans, Claude costs extra at API prices from $30 a month.","30 Nov 2026 · Verdict changed","/#c-2026-11-30","Change"],["OpenAI’s deadline for supplying GPT models to Cursor passed.","25 Nov 2026 · Watching","/#c-2026-11-25","Change"],["Fable 5.2, Anthropic’s top model, came to Claude Pro through usage credits.","9 Nov 2026 · Verdict holds","/#c-2026-11-09","Change"],["Claude Max 5x was renamed Max, and Max 20x was renamed Ultra.","30 Oct 2026 · Verdict holds","/#c-2026-10-30","Change"],["The X Subscription launched. New Cursor plans stopped including Claude, GPT and Gemini in the price.","12 Oct 2026 · Verdict changed","/#c-2026-10-12","Change"],["Max 20x","Skip list: It was renamed Ultra on 30 October. Any guide still selling it is out of date.","/guides/claude-pro-vs-max/","Skip"],["Two Pro accounts","Skip list: Your history ends up split in two, and it breaks the usage policy. Max is the honest route.","/guides/claude-pro-vs-max/","Skip"],["Sonnet at max effort","Skip list: It burns tokens for little gain. If a task needs that much thinking, use Opus.","/guides/claude-sonnet-vs-opus/","Skip"],["Cursor price tables from before October","Skip list: They show Claude included at $20. The new plans charge for it separately.","/guides/cursor-vs-claude-code/","Skip"]];let sel=0,res=[];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const draw=()=>{const q=sq.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  res=(q.length?IDX.filter(r=>{const h=(r[0]+' '+r[1]+' '+r[3]).toLowerCase();return q.every(w=>h.includes(w))}):IDX.filter(r=>r[3]==='Guide')).slice(0,8);
+  sel=Math.min(sel,Math.max(res.length-1,0));
+  sl.innerHTML=res.length?res.map((r,i)=>'<li role="option" aria-selected="'+(i===sel)+'"><a href="'+r[2]+'"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><i>'+r[3]+'</i></a></li>').join(''):'<li class="none">Uncle has no answer for that yet. Try a tool or plan name.</li>'};
+const openS=()=>{md.open&&md.close();if(!sd.open){sd.showModal();sq.value='';sel=0;draw();sq.focus()}};
+sq.addEventListener('input',()=>{sel=0;draw()});
+sq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+res.length)%(res.length||1);draw();const s=$('[aria-selected=true]',sl);s&&s.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&res[sel]){e.preventDefault();location.href=res[sel][2]}});
+$$('[data-search]').forEach(b=>b.addEventListener('click',openS));
+$$('[data-menu]').forEach(b=>b.addEventListener('click',()=>md.showModal()));
+[sd,md].forEach(g=>{g.addEventListener('click',e=>{if(e.target===g||e.target.closest('[data-close]')||e.target.closest('nav a,.btn'))g.close()})});
+addEventListener('keydown',e=>{const t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable;
+  if((e.key==='/'&&!typing)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openS()}});
+})();
+(()=>{
+const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
+const st={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const key=location.pathname,money=n=>'$'+Math.round(n).toLocaleString('en-US'),nb='\u00a0';
+/* progress, current section, phone bar */
+const pg=$('#pg'),art=$('.prose'),hs=$$('.prose h2[id]'),rail=$$('.rail a'),sheet=$$('.tdi a'),rb=$('#rb'),rbt=$('#rb span'),rbp=$('#rb b');let cur=-1,tk=0;
+const upd=()=>{tk=0;const r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight*.6)));
+  pg.style.transform='scaleX('+p+')';
+  let i=-1;hs.forEach((h,j)=>{if(h.getBoundingClientRect().top<140)i=j});
+  if(i!==cur){cur=i;[rail,sheet].forEach(l=>l.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')));
+    rbt.textContent=i<0?'On this page':hs[i].firstChild.textContent;const a=rail[i];a&&a.scrollIntoView({block:'nearest'})}
+  rbp.textContent=Math.round(p*100)+'%';rb.classList.toggle('off',r.top>-200||r.bottom<innerHeight*.6)};
+addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);upd();
+const td=$('#td');rb.addEventListener('click',()=>td.showModal());
+td.addEventListener('click',e=>{if(e.target===td||e.target.closest('a,[data-close]'))td.close()});
+/* copy and share */
+const copy=(u,b)=>{const l=$('span',b),o=l&&l.textContent;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{if(l){l.textContent='Copied';setTimeout(()=>l.textContent=o,1600)}else{b.style.color='#0A0B0F';setTimeout(()=>b.style.color='',1200)}},()=>prompt('Copy this link',u))};
+$$('[data-cp]').forEach(b=>b.addEventListener('click',()=>copy(location.origin+location.pathname+(b.dataset.cp||''),b)));
+const sb=$('[data-share]');if(sb){if(navigator.share)sb.addEventListener('click',()=>navigator.share({title:d.title,url:location.origin+location.pathname}).catch(()=>{}));else sb.hidden=true}
+/* tables: shadow on the first column once scrolled */
+$$('.tw').forEach(t=>t.addEventListener('scroll',()=>t.classList.toggle('sc',t.scrollLeft>2),{passive:true}));
+/* checklists */
+$$('ol.ck').forEach((ol,n)=>{const k='ck:'+key+':'+n,bs=$$('input',ol),note=ol.nextElementSibling,sv=st.get(k)||[];
+  const paint=()=>{const c=bs.filter(b=>b.checked).length;note.textContent=c===bs.length?'All '+c+' done. Now compare your notes with the table below.':c+' of '+bs.length+' done. Your ticks are saved on this device.'};
+  bs.forEach((b,i)=>{b.checked=!!sv[i];b.addEventListener('change',()=>{st.set(k,bs.map(x=>x.checked));paint()})});paint()});
+/* tools */
+$$('[data-tool=wait]').forEach(t=>{const [a,b,c]=$$('input',t),o=$$('output',t),res=$('.res',t);
+  const run=()=>{const h=a.value*b.value*4,v=h*c.value;o[0].textContent=a.value;o[1].textContent=(+b.value)+(b.value==1?' hour':' hours');o[2].textContent=money(c.value);
+    res.innerHTML='You lose about <b>'+(Math.round(h*10)/10)+' hours a month</b>. That is <b>'+money(v)+'</b> of time against an $80 upgrade.<span class="pick"><span>'+(v>80?'Max is the easy call':'Stay on Pro')+'</span></span>'};
+  [a,b,c].forEach(i=>i.addEventListener('input',run));run()});
+$$('[data-tool=four]').forEach(t=>{const bs=$$('.qs button',t),res=$('.res',t),R=['Sonnet 5.5 at low or medium effort','Sonnet 5.5 at high effort, or Opus 5.5 at medium','Opus 5.5'];
+  const run=()=>{const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;res.innerHTML='<b>'+n+' yes '+(n===1?'answer':'answers')+'.</b> Use:<span class="pick"><span>'+R[Math.min(n,2)]+'</span></span>'};
+  bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');run()}));run()});
+$$('[data-tool=claude]').forEach(t=>{const a=$('input',t),o=$('output',t),res=$('.res',t);
+  const run=()=>{const x=+a.value;o.textContent=money(x)+' a month';
+    res.innerHTML='Grok Build Premium: $30 for the plan plus '+money(x)+' of Claude is <b>'+money(30+x)+nb+'a'+nb+'month</b>.<br>Claude Code on Claude Pro: <b>$20'+nb+'a'+nb+'month</b>, inside the plan\u2019s limits.<span class="pick"><span>Claude Code saves '+money(10+x)+' a month</span></span>'};
+  a.addEventListener('input',run);run()});
+})();
+</script>
 </body>
 </html>
