@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SaaS Uncle: dated answers on which plan, model or tool to pay for</title>
-<meta name="description" content="Which plan, which model, which tool. One dated answer, the catch, the way out, and the mistake Uncle would avoid if he were you.">
+<title>SaaS Uncle: we tell you which software to pay for</title>
+<meta name="description" content="SaaS Uncle is a directory of straight answers about software. One pick, the price, the catch and the way out. Every answer is dated and checked again.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://saasuncle.com/">
-<meta property="og:title" content="SaaS Uncle: we keep up so you can decide">
-<meta property="og:description" content="Which plan, which model, which tool. One dated answer, the catch, the way out, and the mistake Uncle would avoid if he were you.">
+<meta property="og:title" content="SaaS Uncle: we tell you which software to pay for">
+<meta property="og:description" content="SaaS Uncle is a directory of straight answers about software. One pick, the price, the catch and the way out. Every answer is dated and checked again.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saasuncle.com/">
 <meta name="theme-color" content="#FFFFFF">
@@ -97,18 +97,47 @@ dt{font-weight:600}dd{color:var(--g700)}
 .pf .stamp{margin-left:auto}
 
 /* sections */
-.sec{padding-top:96px;padding-bottom:96px}
 h2{font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1.08}
 h3{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
-.sh{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}.sh .lead{max-width:680px}
-#changed{border-top:1px solid var(--g100)}
+.how{padding-bottom:96px}
+.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--ink);padding-top:24px}
+.how li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.how .num{font-size:22px;font-weight:500;color:var(--i)}
+.how p{grid-column:2;font-size:16px;line-height:1.5;color:var(--g700)}
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:96px;padding-bottom:96px;border-top:1px solid var(--g100)}
+.ct{position:sticky;top:104px;display:flex;flex-direction:column;gap:20px}
+.ct>div{display:flex;flex-direction:column;gap:20px}
+.wd{font-size:18px;line-height:1.5;padding-left:16px;border-left:3px solid var(--i)}
+.wd b{font-weight:600}
+.cv{min-width:0}
+.bw{border:1px solid var(--g200);border-radius:var(--r3);padding:16px;background:#fff}
+.bwt{display:flex;gap:8px;margin-bottom:16px}.bwt i{width:12px;height:12px;border-radius:50%;background:var(--g200)}
+.tbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tbs span{height:40px;padding:0 12px;border-radius:var(--r1);background:var(--g50);font-size:16px;line-height:40px;color:var(--g700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bwn{margin-top:16px;font-size:16px;color:var(--g600)}
+.arrow{display:flex;justify-content:center;padding:16px 0;color:var(--i)}
+.ql{border:1px solid var(--ink);border-radius:var(--r3);padding:0 24px;box-shadow:0 16px 40px -24px rgba(10,11,15,.25)}
+.ql a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--g100);text-decoration:none}
+.ql a:first-child{border-top:0}
+.ql a>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ql b{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.ql a>span>span{font-size:16px;color:var(--g600)}.ql strong{font-weight:600;color:var(--ink)}
+.ql svg{color:var(--i);transition:transform var(--fast) var(--out)}.ql a:hover svg{transform:translateX(4px)}.ql a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.cmp>div{border-radius:var(--r3);padding:24px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.cmp h3{font-size:16px;letter-spacing:0;font-weight:600}
+.cmp .big{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.cmp .foot{margin-top:auto;padding-top:16px}
+.old{border:1.5px dashed var(--g300);color:var(--g600)}.old .big{text-decoration:line-through;text-decoration-thickness:2px}
+.new{border:1.5px solid var(--ink)}.new p{color:var(--g700)}.new .big{color:var(--ink)}
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .fc{height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:500;transition:background var(--fast),color var(--fast),border-color var(--fast)}
 .fc:hover{border-color:var(--ink)}.fc[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chg{border-bottom:1px solid var(--g100)}
-.chg li{display:grid;grid-template-columns:136px minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px 32px;align-items:start;padding:20px 0;border-top:1px solid var(--g100);scroll-margin-top:96px}
+.chg li{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px 24px;align-items:start;padding:20px 0;border-top:1px solid var(--g100);scroll-margin-top:96px}
 .chg li:first-child{border-top:0}
 .chg time{font-size:16px;color:var(--g600);padding-top:3px}
+.chg .mean{grid-column:2}.chg .cp{grid-column:3;grid-row:1}
 .mean{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--g700)}
 .mean a{color:var(--ink);text-underline-offset:3px}
 .chip{display:inline-block;font-size:16px;font-weight:600;line-height:1;padding:6px 10px;border-radius:var(--r1);white-space:nowrap}
@@ -116,32 +145,35 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
 .chg li:target{animation:flash 1.6s var(--out)}
 .more{margin-top:24px;height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:var(--r2);font-size:16px;font-weight:600;transition:border-color var(--fast)}
 .more:hover{border-color:var(--ink)}
-#skip{border-top:1px solid var(--g100)}
 .skip{border-top:1px solid var(--g100)}
-.skip li{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--g100)}
-.skip h3{color:var(--g600)}
+.skip li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--g100)}
+.skip h3{color:var(--g600)}.skip p{grid-column:1;color:var(--g700)}
 .sk{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/100% 2px}
-.skip p{color:var(--g700)}
-.skip a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-underline-offset:3px}
+.skip a{grid-column:2;grid-row:1/3;align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-underline-offset:3px}
 
-/* uncle band */
+/* the catch band */
 .band{background:var(--ink);color:#fff}
-.bi{display:grid;grid-template-columns:200px minmax(0,1fr);gap:72px;align-items:end;padding-top:96px}
-.bu svg{width:100%;height:auto}
-.bt{display:flex;flex-direction:column;gap:24px;padding-bottom:96px}
-.bt .lead{color:var(--g300);max-width:720px}
-.mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:16px 0}
-.mis li{border-top:1px solid var(--g600);padding-top:16px;display:flex;flex-direction:column;gap:8px}
-.mis p{font-size:16px;line-height:1.5;color:var(--g300)}
+.band .ch{border-top:0}
 
-/* trust + footer */
-.tr{padding-top:72px;padding-bottom:72px}
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.trust li{display:flex;flex-direction:column;gap:8px}
-.trust h3{font-size:18px;letter-spacing:-.015em}
+.band .lead{color:var(--g300)}.band .wd{border-color:#fff}
+.band .face{background:#fff}
+.bu{width:170px;flex:none}.bu svg{width:100%;height:auto}
+.mh{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.mis{display:flex;flex-direction:column}
+.mis li{border-top:1px solid var(--g600);padding:20px 0;display:flex;flex-direction:column;gap:8px}
+.mis p{font-size:18px;line-height:1.5;color:var(--g300)}
+
+/* trust, close, footer */
+
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.trust li{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--g100);padding-top:16px}
 .trust p{font-size:16px;line-height:1.5;color:var(--g700)}
+.end{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;border-top:1px solid var(--g100);padding-top:96px}
+.et{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-bottom:96px}
+.end h2{font-size:clamp(40px,5.3vw,72px);letter-spacing:-.055em;line-height:1}
+.end .lead{max-width:560px}
 .ft{padding-bottom:48px}
-.fi{border-top:1px solid var(--g100);padding-top:40px;display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:space-between}
+.fi{border-top:1px solid var(--ink);padding-top:40px;display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:space-between}
 .fa{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}.fa p{font-size:16px;line-height:1.5;color:var(--g700);max-width:420px}
 .ft nav{display:flex;flex-direction:column}.ft nav a{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
 .ft nav a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -184,7 +216,7 @@ dialog::backdrop{background:rgba(10,11,15,.45)}
 @keyframes strike{from{background-size:0 2px}}
 .pu{transform-box:fill-box;transform-origin:50% 0;animation:blink 6s infinite}
 @media (prefers-reduced-motion:no-preference){
-h1 .ln>span{animation:rise 700ms var(--out) both}h1 .ln+.ln>span{animation-delay:90ms}
+h1 .ln>span{animation:rise 700ms var(--out) both}h1 .ln+.ln>span{animation-delay:80ms}h1 .ln+.ln+.ln>span{animation-delay:160ms}
 .hl .lead{animation:fade var(--slow) var(--out) 200ms both}.hc{animation:fade var(--slow) var(--out) 300ms both}
 .stamp.tilt{animation:thud 320ms var(--out) 800ms both}
 .panel{animation:fade 600ms var(--out) 150ms both}
@@ -193,6 +225,8 @@ h1 .ln>span{animation:rise 700ms var(--out) both}h1 .ln+.ln>span{animation-delay
 [role=tabpanel]:not([hidden]) .pu{animation:glance 1.4s var(--out) 200ms,blink 6s 1.6s infinite}
 .js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity var(--slow) var(--out) var(--d,0ms),transform var(--slow) var(--out) var(--d,0ms)}
 .js [data-rv].in{opacity:1;transform:none}
+@keyframes dim{to{opacity:.28;transform:scale(.97)}}
+.js .bw.in .tbs span{animation:dim 500ms var(--out) calc(var(--d) + 500ms) both}
 .js .skip li .sk{background-size:0 2px;transition:background-size 520ms var(--out) calc(var(--d,0ms) + 240ms)}
 .js .skip li.in .sk{background-size:100% 2px}
 #sd[open] .sdi{animation:pop var(--mid) var(--out)}#md[open] .mdi{animation:sheet var(--mid) var(--out)}
@@ -203,16 +237,15 @@ dialog[open]::backdrop{animation:bd var(--mid) both}
 
 /* responsive */
 @media (min-width:1440px){.hero{gap:96px;padding-top:56px;padding-bottom:96px}}
-@media (max-width:1180px){:root{--pad:32px}.hero{gap:40px}.sb span{display:none}}
+@media (max-width:1180px){:root{--pad:32px}.hero{gap:40px}.sb span{display:none}.ch{gap:48px}}
 @media (max-width:1023px){
-.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px}.hl .lead{max-width:560px}
+.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px}.hl .lead{max-width:600px}
 .nv,.ha .btn{display:none}.mb{display:inline-flex}.sb kbd{display:none}.sb{width:44px;padding:0;justify-content:center;border:0;color:var(--ink)}.ha{margin-left:auto}
-.chg li{grid-template-columns:136px minmax(0,1fr) 44px}.chg .mean{grid-column:2}.chg .cp{grid-column:3;grid-row:1}
-.bi{grid-template-columns:140px minmax(0,1fr);gap:40px}.mis{grid-template-columns:1fr;gap:24px}
-.trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ch{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:72px;padding-bottom:72px}.ct{position:static}
+
 }
 @media (max-width:599px){
-:root{--pad:20px}body{font-size:18px}
+:root{--pad:20px}
 .hd{height:64px;gap:8px}html{scroll-padding-top:76px}
 .hero{padding-top:24px;padding-bottom:56px;gap:32px}.hl{gap:16px}
 .lead{font-size:18px}.btn{height:52px}
@@ -221,12 +254,15 @@ dialog[open]::backdrop{animation:bd var(--mid) both}
 .pick{font-size:28px}
 dl>div{grid-template-columns:1fr;gap:2px}
 .pf .stamp{display:none}
-.sec{padding-top:56px;padding-bottom:56px}h2{font-size:28px;letter-spacing:-.035em}
-.sh{margin-bottom:24px}
+h2{font-size:28px;letter-spacing:-.035em}
+.how{padding-bottom:56px}.how ol{grid-template-columns:1fr;gap:20px}
+.ch{padding-top:56px;padding-bottom:56px;gap:24px}.ct,.ct>div{gap:16px}
+.tbs{grid-template-columns:repeat(2,minmax(0,1fr))}.tbs span:nth-child(n+9){display:none}
+.ql{padding:0 16px}
+.cmp{grid-template-columns:1fr}
 .chg li{grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px}.chg time{grid-column:1;padding:0}.chg .what,.chg .mean{grid-column:1}.chg .cp{grid-column:2;grid-row:1}
-.skip li{grid-template-columns:1fr;gap:4px}
-.bi{grid-template-columns:1fr;padding-top:56px;gap:0}.bu{order:2;width:140px;margin:0 auto}.bt{padding-bottom:40px}
-.tr{padding-top:56px;padding-bottom:56px}.trust{grid-template-columns:1fr;gap:24px}
+.trust{grid-template-columns:1fr;gap:20px}
+.end{padding-top:56px;gap:16px}.et{padding-bottom:56px}.bu{width:96px}
 #sd{margin-top:16px}.sh2{display:none}
 }
 </style>
@@ -235,7 +271,7 @@ dl>div{grid-template-columns:1fr;gap:2px}
 <a class="skipl" href="#main">Skip to the answers</a>
 <header id="hd"><div class="wrap hd">
 <a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a>
-<nav class="nv" aria-label="Main"><a href="/guides/">Guides</a><a href="#changed">What changed</a><a href="#skip">Skip list</a><a href="/about/">About</a></nav>
+<nav class="nv" aria-label="Main"><a href="/guides/">Guides</a><a href="#tabs">How it works</a><a href="#changed">What changed</a><a href="/about/">About</a></nav>
 <div class="ha">
 <button class="sb" data-search aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span><kbd>/</kbd></button>
 <a class="btn sm dk" href="#answers">Get the answers</a>
@@ -245,38 +281,68 @@ dl>div{grid-template-columns:1fr;gap:2px}
 <main id="main">
 <section class="wrap hero">
 <div class="hl">
-<h1><span class="ln"><span>We keep up so</span></span> <span class="ln"><span>you can decide.</span></span></h1>
-<p class="lead">Which plan, which model, which tool. One dated answer, the catch, the way out, and the mistake Uncle would avoid if he were you.</p>
-<div class="hc"><a class="btn" href="/guides/">See all guides<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="stamp tilt"><time datetime="2026-12-17" data-c="1">Checked 17 Dec 2026</time></span></div>
+<h1><span class="ln"><span>We tell you</span></span> <span class="ln"><span>which software</span></span> <span class="ln"><span>to pay for.</span></span></h1>
+<p class="lead">SaaS Uncle is a directory of straight answers about software. For questions like which plan, which model or which tool, you get one pick, the price, the catch and the way out. Every answer is dated and checked again.</p>
+<div class="hc"><a class="btn" href="/guides/">See the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="stamp tilt"><time datetime="2026-12-17" data-c="1">Checked 17 Dec 2026</time></span></div>
 </div>
 <div class="panel" id="answers" data-swipe>
-<div class="tabs" role="tablist" aria-label="Questions answered this week"><button role="tab" id="t-claude-pro-vs-max" aria-controls="claude-pro-vs-max" aria-selected="true" tabindex="0">Claude Pro or Max?</button><button role="tab" id="t-claude-sonnet-vs-opus" aria-controls="claude-sonnet-vs-opus" aria-selected="false" tabindex="-1">Sonnet or Opus?</button><button role="tab" id="t-cursor-vs-claude-code" aria-controls="cursor-vs-claude-code" aria-selected="false" tabindex="-1">Cursor or Claude Code?</button></div>
+<div class="tabs" role="tablist" aria-label="Three real answers. Pick a question."><button role="tab" id="t-claude-pro-vs-max" aria-controls="claude-pro-vs-max" aria-selected="true" tabindex="0">Claude Pro or Max?</button><button role="tab" id="t-claude-sonnet-vs-opus" aria-controls="claude-sonnet-vs-opus" aria-selected="false" tabindex="-1">Sonnet or Opus?</button><button role="tab" id="t-cursor-vs-claude-code" aria-controls="cursor-vs-claude-code" aria-selected="false" tabindex="-1">Cursor or Claude Code?</button></div>
 <div role="tabpanel" id="claude-pro-vs-max" aria-labelledby="t-claude-pro-vs-max"><div class="ph"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><div><p class="q">Is Claude Max worth it over Pro?</p><p class="pr"><span class="pick"><span>Stay on Pro</span></span> <span class="price mono">$20 a month</span></p></div></div><dl><div><dt>Why</dt><dd>Pro and Max run the same models and tools. Max only buys more room.</dd></div><div><dt>The catch</dt><dd>Long Claude Code sessions fill the 5-hour window fast, and Fable 5.2 costs extra on Pro.</dd></div><div><dt>The way out</dt><dd>Easy. Max bills monthly, so you can step back down at the end of any month.</dd></div></dl><p class="note"><b>One more thing from Uncle.</b> Before you upgrade, switch on usage credits for a month. Max costs $80 more than Pro. If your overflow costs less than that, Pro plus credits is cheaper.</p><div class="pf"><a class="go" href="/guides/claude-pro-vs-max/">Read the full answer<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="cp" data-copy="#claude-pro-vs-max" aria-label="Copy link to this answer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button><span class="stamp "><time datetime="2026-12-17" data-c="0">Checked 17 Dec 2026</time></span></div></div><div role="tabpanel" id="claude-sonnet-vs-opus" aria-labelledby="t-claude-sonnet-vs-opus" hidden><div class="ph"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><div><p class="q">Claude Sonnet or Opus for my work?</p><p class="pr"><span class="pick"><span>Opus by default</span></span> <span class="price mono">Both on every paid plan</span></p></div></div><dl><div><dt>Why</dt><dd>Opus handles vague asks and long, multi-step jobs better and often needs fewer turns.</dd></div><div><dt>The catch</dt><dd>It costs twice as much per token and fills your plan’s usage faster.</dd></div><div><dt>The way out</dt><dd>Free and instant. Switch models from the menu, or with /model in Claude Code.</dd></div></dl><p class="note"><b>One more thing from Uncle.</b> Cheaper per token is not cheaper per job. In one five-build test, Opus finished for $107.67 against Sonnet’s $118.33, and 154 minutes sooner.</p><div class="pf"><a class="go" href="/guides/claude-sonnet-vs-opus/">Read the full answer<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="cp" data-copy="#claude-sonnet-vs-opus" aria-label="Copy link to this answer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button><span class="stamp "><time datetime="2026-12-17" data-c="0">Checked 17 Dec 2026</time></span></div></div><div role="tabpanel" id="cursor-vs-claude-code" aria-labelledby="t-cursor-vs-claude-code" hidden><div class="ph"><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><div><p class="q">Cursor or Claude Code for coding?</p><p class="pr"><span class="pick"><span>Claude Code</span></span> <span class="price mono">On Claude Pro, $20 a month</span></p></div></div><dl><div><dt>Why</dt><dd>Your $20 covers Claude’s best coding models. Cursor, now Grok Build, charges extra for Claude on top of $30.</dd></div><div><dt>The catch</dt><dd>Claude Code runs Claude models only and has no tab autocomplete.</dd></div><div><dt>The way out</dt><dd>Easy. Claude Pro is monthly, and Claude Code also runs inside VS Code and Grok Build.</dd></div></dl><p class="note"><b>One more thing from Uncle.</b> On an old Cursor plan? Check your usage page before you touch the new plans. Switching is permanent, and the old plan cannot come back.</p><div class="pf"><a class="go" href="/guides/cursor-vs-claude-code/">Read the full answer<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="cp" data-copy="#cursor-vs-claude-code" aria-label="Copy link to this answer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button><span class="stamp "><time datetime="2026-12-17" data-c="0">Checked 17 Dec 2026</time></span></div></div>
 </div>
 </section>
 
-<section class="wrap sec" id="changed">
-<div class="sh" data-rv><h2>What changed lately</h2><p class="lead">Prices and plans move. Every change is dated, and each one says what it does to the verdict.</p></div>
-<div class="fl" role="group" aria-label="Filter changes" data-rv><button class="fc" data-f="all" aria-pressed="true">All</button><button class="fc" data-f="changed" aria-pressed="false">Verdict changed</button><button class="fc" data-f="watching" aria-pressed="false">Watching</button></div>
+<section class="wrap how" aria-label="How it works"><ol><li data-rv style="--d:0ms"><span class="mono num">1</span><h3>Start with a question</h3><p>Which plan, which model, which tool. We cover the ones that eat an evening.</p></li><li data-rv style="--d:60ms"><span class="mono num">2</span><h3>We do the reading</h3><p>Pricing pages, changelogs, help docs, terms and what real users report. Then we check again within 30 days.</p></li><li data-rv style="--d:120ms"><span class="mono num">3</span><h3>You get one pick</h3><p>One answer with the price, the catch and the way out. It is dated, so you know how fresh it is.</p></li></ol></section>
+
+<section class="wrap ch" id="tabs">
+<div class="ct" data-rv><h2>You open one tab to check a price. An hour later you have twelve.</h2>
+<p class="lead">Reviews, forum threads, a video, a pricing page that may be old. Everyone has an opinion and no two of them agree.</p>
+<p class="wd"><b>What Uncle does.</b> He reads all of it and gives you one pick, with the price, the catch and the way out.</p></div>
+<div class="cv">
+<div class="bw" data-rv aria-hidden="true"><div class="bwt"><i></i><i></i><i></i></div><div class="tbs"><span style="--d:200ms">Pro vs Max, a 2025 guide</span><span style="--d:245ms">Is Max worth it? 214 replies</span><span style="--d:290ms">Best AI plans, sponsored</span><span style="--d:335ms">Pricing</span><span style="--d:380ms">I tried every plan, video</span><span style="--d:425ms">Usage limits explained</span><span style="--d:470ms">Max 20x review</span><span style="--d:515ms">Hit my limit again</span><span style="--d:560ms">Top 10 AI tools</span><span style="--d:605ms">Plan calculator</span><span style="--d:650ms">Pricing, cached copy</span><span style="--d:695ms">Reply 87 of 214</span></div><p class="mono bwn">12 tabs. 1 hour. No answer.</p></div>
+<div class="arrow" data-rv aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+<div class="ql" data-rv><a href="/guides/claude-pro-vs-max/"><span><b>Claude Pro or Max?</b><span>Uncle says: <strong>Stay on Pro</strong>, $20 a month</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/guides/claude-sonnet-vs-opus/"><span><b>Sonnet or Opus?</b><span>Uncle says: <strong>Opus by default</strong>, both on every paid plan</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/guides/cursor-vs-claude-code/"><span><b>Cursor or Claude Code?</b><span>Uncle says: <strong>Claude Code</strong>, on Claude Pro, $20 a month</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+</section>
+
+<section class="wrap ch" id="changed">
+<div class="ct" data-rv><h2>The page you trusted was written before the price changed.</h2>
+<p class="lead">Software changes its prices, its plans and even its name every few weeks. Most comparison pages never go back to fix it.</p>
+<p class="wd"><b>What Uncle does.</b> Every answer shows the day it was checked. Every change is logged, with what it does to the verdict.</p></div>
+<div class="cv">
+<div class="cmp" data-rv>
+<div class="old"><h3>What an old page still says</h3><p class="big">Cursor Pro, $20 a month</p><p>Claude models included in the price.</p><p class="mono foot">No date on the page</p></div>
+<div class="new"><h3>What is true today</h3><p class="big">Grok Build Premium, $30 a month</p><p>Renamed on 30 November. Claude is billed on top.</p><p class="foot"><span class="stamp "><time datetime="2026-12-17" data-c="0">Checked 17 Dec 2026</time></span></p></div>
+</div>
+<div class="fl" role="group" aria-label="Filter changes" data-rv><button class="fc" data-f="all" aria-pressed="true">All changes</button><button class="fc" data-f="changed" aria-pressed="false">Verdict changed</button><button class="fc" data-f="watching" aria-pressed="false">Watching</button></div>
 <ol class="chg"><li id="c-2026-12-07" data-k="unchanged" data-rv style="--d:0ms"><time class="mono" datetime="2026-12-07">7 Dec 2026</time><p class="what">@Cursor mentions in Slack and GitHub became @Build.</p><div class="mean"><span class="chip k2">Verdict holds</span><p>Name only. Nothing to do. <a href="/guides/cursor-vs-claude-code/">Read why</a></p></div><button class="cp ico" data-copy="#c-2026-12-07" aria-label="Copy link to this change"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li><li id="c-2026-11-30" data-k="changed" data-rv style="--d:60ms"><time class="mono" datetime="2026-11-30">30 Nov 2026</time><p class="what">Cursor was renamed Grok Build. On the new plans, Claude costs extra at API prices from $30 a month.</p><div class="mean"><span class="chip k1">Verdict changed</span><p>For Claude users, Claude Code is now the better buy. <a href="/guides/cursor-vs-claude-code/">Read why</a></p></div><button class="cp ico" data-copy="#c-2026-11-30" aria-label="Copy link to this change"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li><li id="c-2026-11-25" data-k="watching" data-rv style="--d:120ms"><time class="mono" datetime="2026-11-25">25 Nov 2026</time><p class="what">OpenAI’s deadline for supplying GPT models to Cursor passed.</p><div class="mean"><span class="chip k3">Watching</span><p>GPT may still show in the picker. Do not plan around it. <a href="/guides/cursor-vs-claude-code/">Read why</a></p></div><button class="cp ico" data-copy="#c-2026-11-25" aria-label="Copy link to this change"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li><li id="c-2026-11-09" data-k="unchanged" data-rv style="--d:180ms"><time class="mono" datetime="2026-11-09">9 Nov 2026</time><p class="what">Fable 5.2, Anthropic’s top model, came to Claude Pro through usage credits.</p><div class="mean"><span class="chip k2">Verdict holds</span><p>Pro is still the pick. You can try Fable and pay per use. <a href="/guides/claude-pro-vs-max/">Read why</a></p></div><button class="cp ico" data-copy="#c-2026-11-09" aria-label="Copy link to this change"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li><li id="c-2026-10-30" data-k="unchanged" data-rv style="--d:180ms"><time class="mono" datetime="2026-10-30">30 Oct 2026</time><p class="what">Claude Max 5x was renamed Max, and Max 20x was renamed Ultra.</p><div class="mean"><span class="chip k2">Verdict holds</span><p>Same prices. Guides that say Max costs $200 are out of date. <a href="/guides/claude-pro-vs-max/">Read why</a></p></div><button class="cp ico" data-copy="#c-2026-10-30" aria-label="Copy link to this change"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li><li id="c-2026-10-12" data-k="changed" data-rv style="--d:180ms"><time class="mono" datetime="2026-10-12">12 Oct 2026</time><p class="what">The X Subscription launched. New Cursor plans stopped including Claude, GPT and Gemini in the price.</p><div class="mean"><span class="chip k1">Verdict changed</span><p>Old Cursor plans are now the better deal while they last. <a href="/guides/cursor-vs-claude-code/">Read why</a></p></div><button class="cp ico" data-copy="#c-2026-10-12" aria-label="Copy link to this change"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li></ol>
 <button class="more" data-more hidden>Show all 6 changes</button>
+</div>
 </section>
 
-<section class="wrap sec" id="skip">
-<div class="sh" data-rv><h2>You can ignore these</h2><p class="lead">Half of deciding is knowing what to stop reading about. Each one gets a fair reason, and none gets a dig.</p></div>
-<ul class="skip"><li data-rv style="--d:0ms"><h3><span class="sk">Max 20x</span></h3><p>It was renamed Ultra on 30 October. Any guide still selling it is out of date.</p><a href="/guides/claude-pro-vs-max/">Details<span class="vh"> on Max 20x</span></a></li><li data-rv style="--d:60ms"><h3><span class="sk">Two Pro accounts</span></h3><p>Your history ends up split in two, and it breaks the usage policy. Max is the honest route.</p><a href="/guides/claude-pro-vs-max/">Details<span class="vh"> on Two Pro accounts</span></a></li><li data-rv style="--d:120ms"><h3><span class="sk">Sonnet at max effort</span></h3><p>It burns tokens for little gain. If a task needs that much thinking, use Opus.</p><a href="/guides/claude-sonnet-vs-opus/">Details<span class="vh"> on Sonnet at max effort</span></a></li><li data-rv style="--d:180ms"><h3><span class="sk">Cursor price tables from before October</span></h3><p>They show Claude included at $20. The new plans charge for it separately.</p><a href="/guides/cursor-vs-claude-code/">Details<span class="vh"> on Cursor price tables from before October</span></a></li></ul>
+<section class="wrap ch" id="skip">
+<div class="ct" data-rv><h2>Half the options were never worth your evening.</h2>
+<p class="lead">Renamed plans, workarounds that break the rules, settings that burn money. They fill the search results and eat your time.</p>
+<p class="wd"><b>What Uncle does.</b> He keeps a skip list, with a fair reason for each one, so you can stop reading about them.</p></div>
+<div class="cv"><ul class="skip"><li data-rv style="--d:0ms"><h3><span class="sk">Max 20x</span></h3><p>It was renamed Ultra on 30 October. Any guide still selling it is out of date.</p><a href="/guides/claude-pro-vs-max/">Details<span class="vh"> on Max 20x</span></a></li><li data-rv style="--d:60ms"><h3><span class="sk">Two Pro accounts</span></h3><p>Your history ends up split in two, and it breaks the usage policy. Max is the honest route.</p><a href="/guides/claude-pro-vs-max/">Details<span class="vh"> on Two Pro accounts</span></a></li><li data-rv style="--d:120ms"><h3><span class="sk">Sonnet at max effort</span></h3><p>It burns tokens for little gain. If a task needs that much thinking, use Opus.</p><a href="/guides/claude-sonnet-vs-opus/">Details<span class="vh"> on Sonnet at max effort</span></a></li><li data-rv style="--d:180ms"><h3><span class="sk">Cursor price tables from before October</span></h3><p>They show Claude included at $20. The new plans charge for it separately.</p><a href="/guides/cursor-vs-claude-code/">Details<span class="vh"> on Cursor price tables from before October</span></a></li></ul></div>
 </section>
 
-<section class="band" id="uncle"><div class="wrap bi">
-<div class="bu" data-rv><svg width="163" height="340" viewBox="0 0 240 500" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Uncle, standing with his hands in his pockets" style="flex:none;"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><path d="M64 300H122L116 462H72Z" fill="#2A2E3A"/><path d="M118 300H176L186 462H142Z" fill="#2A2E3A"/><rect x="56" y="456" width="66" height="26" rx="13" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="136" y="456" width="66" height="26" rx="13" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><path d="M58 178H182V312a10 10 0 0 1-10 10H68a10 10 0 0 1-10-10Z" fill="#4B3BFF"/><g transform="translate(20 0)"><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><path d="M22 200v-22a40 40 0 0 1 40-40h76a40 40 0 0 1 40 40v22z" fill="#4B3BFF"/><path d="M80 138L100 196L120 138Z" fill="#2A2E3A"/><path d="M80 138L64 144L86 178L100 196Z" fill="#2C20AD"/><path d="M120 138L136 144L114 178L100 196Z" fill="#2C20AD"/><circle cx="72" cy="158" r="3.5" fill="#fff"/></g><path d="M120 196V322" stroke="#2C20AD" stroke-width="4"/><circle cx="120" cy="222" r="4.5" fill="#1F167D"/><path d="M52 170C34 214 40 262 70 286" stroke="#3A2BDB" stroke-width="30"/><path d="M188 170C206 214 200 262 170 286" stroke="#3A2BDB" stroke-width="30"/><path d="M58 280l34 8M182 280l-34 8" stroke="#1F167D" stroke-width="5"/><g transform="translate(120 124) scale(1.14) translate(-100 -124)"><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></g></svg></div>
-<div class="bt">
-<h2 data-rv>Why Uncle tells you more than you asked</h2>
-<p class="lead" data-rv>He is not showing off. He has paid for the plan he never used, signed the yearly deal he could not leave, and moved to the tool that got bought a month later. He would rather you skip those.</p>
-<ul class="mis"><li data-rv style="--d:0ms"><h3>Upgrading after one bad day</h3><p>One wall in a busy week is not a pattern. Track a normal week before you pay $80 more a month.</p></li><li data-rv style="--d:60ms"><h3>Picking by the price per token</h3><p>The cheap model can cost more per finished job. Count the job, not the token.</p></li><li data-rv style="--d:120ms"><h3>Leaving a plan you cannot get back</h3><p>Old plans are often the better deal. Check what you would lose before you switch.</p></li></ul>
-<div data-rv><a class="btn wh" href="/about/">How we check every answer<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</div></div></section>
+<section class="band" id="catch"><div class="wrap ch">
+<div class="ct"><div data-rv><h2>Nobody mentions the catch until after you pay.</h2>
+<p class="lead">Uncle has paid for the plan he never used, signed the yearly deal he could not leave, and moved to the tool that got bought a month later.</p>
+<p class="wd"><b>What Uncle does.</b> Every answer ends with one more thing: the mistake he would avoid if he were you.</p>
+<p><a class="btn wh" href="/about/">How we check every answer<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></div>
+<div class="cv"><div class="mh" data-rv><span class="face" style="width:56px;height:56px"><svg width="56" height="56" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><g class="pu"><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/></g><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></svg></span><h3>Three mistakes he sees most</h3></div><ul class="mis"><li data-rv style="--d:0ms"><h3>Upgrading after one bad day</h3><p>One wall in a busy week is not a pattern. Track a normal week before you pay $80 more a month.</p></li><li data-rv style="--d:60ms"><h3>Picking by the price per token</h3><p>The cheap model can cost more per finished job. Count the job, not the token.</p></li><li data-rv style="--d:120ms"><h3>Leaving a plan you cannot get back</h3><p>Old plans are often the better deal. Check what you would lose before you switch.</p></li></ul></div>
+</div></section>
 
-<section class="wrap sec tr"><h2 class="vh">Why you can trust the pick</h2><ul class="trust"><li data-rv style="--d:0ms"><h3>Every answer is dated</h3><p>If we have not checked in 90 days, the page says so.</p></li><li data-rv style="--d:60ms"><h3>Money cannot buy a pick</h3><p>Any sponsor will be labelled and kept apart from the verdict.</p></li><li data-rv style="--d:120ms"><h3>Corrections stay up</h3><p>When Uncle gets one wrong, the fix is dated and stays on the page.</p></li><li data-rv style="--d:180ms"><h3>The way out comes first</h3><p>Every pick says what it costs to leave, before you sign up.</p></li></ul></section>
+<section class="wrap ch" id="trust">
+<div class="ct" data-rv><h2>Who pays for this? Today, nobody.</h2>
+<p class="lead">There are no sponsors and no paid links on the site yet. If that changes, they will be labelled and kept apart from the verdict.</p></div>
+<div class="cv"><ul class="trust"><li data-rv style="--d:0ms"><h3>Every answer is dated</h3><p>If we have not checked in 90 days, the page says so.</p></li><li data-rv style="--d:60ms"><h3>Money cannot buy a pick</h3><p>Any sponsor will be labelled and kept apart from the verdict.</p></li><li data-rv style="--d:120ms"><h3>Corrections stay up</h3><p>When Uncle gets one wrong, the fix is dated and stays on the page.</p></li><li data-rv style="--d:180ms"><h3>The way out comes first</h3><p>Every pick says what it costs to leave, before you sign up.</p></li></ul></div>
+</section>
+
+<section class="wrap end"><div class="et" data-rv><h2>We keep up so you can decide.</h2>
+<p class="lead">Start with a question you have this week. Each answer takes a minute to read and names one pick.</p>
+<p><a class="btn" href="/guides/">Read the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div><div class="bu" data-rv><svg width="144" height="300" viewBox="0 0 240 500" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Uncle, standing with his hands in his pockets" style="flex:none;"><defs><clipPath id="uh"><rect x="62" y="34" width="76" height="90" rx="34"/></clipPath></defs><path d="M64 300H122L116 462H72Z" fill="#2A2E3A"/><path d="M118 300H176L186 462H142Z" fill="#2A2E3A"/><rect x="56" y="456" width="66" height="26" rx="13" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="136" y="456" width="66" height="26" rx="13" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><path d="M58 178H182V312a10 10 0 0 1-10 10H68a10 10 0 0 1-10-10Z" fill="#4B3BFF"/><g transform="translate(20 0)"><rect x="80" y="110" width="40" height="40" rx="8" fill="#2A2E3A"/><path d="M22 200v-22a40 40 0 0 1 40-40h76a40 40 0 0 1 40 40v22z" fill="#4B3BFF"/><path d="M80 138L100 196L120 138Z" fill="#2A2E3A"/><path d="M80 138L64 144L86 178L100 196Z" fill="#2C20AD"/><path d="M120 138L136 144L114 178L100 196Z" fill="#2C20AD"/><circle cx="72" cy="158" r="3.5" fill="#fff"/></g><path d="M120 196V322" stroke="#2C20AD" stroke-width="4"/><circle cx="120" cy="222" r="4.5" fill="#1F167D"/><path d="M52 170C34 214 40 262 70 286" stroke="#3A2BDB" stroke-width="30"/><path d="M188 170C206 214 200 262 170 286" stroke="#3A2BDB" stroke-width="30"/><path d="M58 280l34 8M182 280l-34 8" stroke="#1F167D" stroke-width="5"/><g transform="translate(120 124) scale(1.14) translate(-100 -124)"><g transform="rotate(-4 100 124)"><circle cx="62" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><circle cx="138" cy="84" r="8" fill="#fff" stroke="#0A0B0F" stroke-width="5"/><rect x="62" y="34" width="76" height="90" rx="34" fill="#fff"/><path d="M60 90C66 98 76 102 84 100C90 92 110 92 116 100C124 102 134 98 140 90V130H60Z" fill="#B9BDC8" clip-path="url(#uh)"/><rect x="62" y="34" width="76" height="90" rx="34" fill="none" stroke="#0A0B0F" stroke-width="5"/><path d="M60 70V56C58 34 68 14 90 10C114 3 145 16 142 46V70C140 58 134 51 126 48C112 45 98 44 88 35C82 42 72 46 66 53C62 58 60 64 60 70Z" fill="#B9BDC8" stroke="#0A0B0F" stroke-width="5"/><path d="M90 33C100 21 116 17 132 25M102 40C111 32 123 30 136 37" stroke="#5A6072" stroke-width="3"/><circle cx="82" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><circle cx="118" cy="76" r="14" fill="#E3E0FF" stroke="#0A0B0F" stroke-width="5"/><path d="M96 74q4-3 8 0" stroke="#0A0B0F" stroke-width="5"/><path d="M74 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M78 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M110 75h16" stroke="#0A0B0F" stroke-width="3.5"/><path d="M114 75a4 4 0 0 0 8 0z" fill="#0A0B0F"/><path d="M70 55q12-5 24 0M106 55q12-5 24 0" stroke="#0A0B0F" stroke-width="5"/><path d="M90 108q9 6 20-2" stroke="#0A0B0F" stroke-width="4.5"/></g></g></svg></div></section>
 </main>
 
 <footer class="wrap ft"><div class="fi">
@@ -292,7 +358,7 @@ dl>div{grid-template-columns:1fr;gap:2px}
 </div></dialog>
 <dialog id="md" aria-label="Menu"><div class="mdi">
 <div class="mt"><a class="logo" href="/" aria-label="SaaS Uncle home"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="16" fill="#4B3BFF"/><path d="M20 18v15a12 12 0 0 0 24 0v-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="19" r="4.5" fill="#fff"/></svg><span class="wm" style="font-size:22px;color:#0A0B0F">saasuncle</span></span></a><button class="x" data-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
-<nav aria-label="Menu"><a href="/guides/">Guides</a><a href="#changed">What changed</a><a href="#skip">Skip list</a><a href="/about/">About</a></nav>
+<nav aria-label="Menu"><a href="/guides/">Guides</a><a href="#tabs">How it works</a><a href="#changed">What changed</a><a href="/about/">About</a></nav>
 <a class="btn" href="#answers">Get the answers<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></dialog>
 <div class="vh" aria-live="polite" id="live"></div>
