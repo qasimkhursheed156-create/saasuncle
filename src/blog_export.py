@@ -1,0 +1,214 @@
+import os, re, json, html as H
+import markdown
+
+os.chdir(os.environ['SU_SRC'])
+g = {'__name__': 'site'}
+exec(open('site2.py').read(), g)
+OUT = os.environ['SU_OUT']
+SRC = os.path.join(os.environ['SU_SRC'], 'content', 'guides')
+INK = g['INK']; N = g['N']
+DATE_ISO = '2026-12-17'
+DATE_TXT = '17 December 2026'
+
+POSTS = [
+    dict(src='pro-vs-max.md', slug='claude-pro-vs-max',
+         title='Claude Pro vs Max (Dec 2026): which plan you actually need',
+         h1='Claude Pro vs Max: which plan you actually need',
+         desc='Pro, Max or Ultra? Uncle compares price, usage limits, credits and Fable 5.2 access, plus a one-week test to pick the right Claude plan.',
+         card='Pro, Max or Ultra. What each costs, what the limits feel like, and a one-week test to settle it.'),
+    dict(src='sonnet-vs-opus.md', slug='claude-sonnet-vs-opus',
+         title='Claude Sonnet vs Opus (Dec 2026): when Opus 5.5 is worth it',
+         h1='Claude Sonnet vs Opus: when the bigger model is worth it',
+         desc='Sonnet 5.5 or Opus 5.5? Prices, benchmarks, real build costs, plan limits and a simple way to pick the right Claude model for each task.',
+         card='Prices, benchmarks, real build costs and a four-question way to pick a model per task.'),
+    dict(src='cursor-vs-claude-code.md', slug='cursor-vs-claude-code',
+         title='Cursor vs Claude Code (Dec 2026): which one to pay for',
+         h1='Cursor vs Claude Code: which one to pay for',
+         desc='Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.',
+         card='Cursor is now Grok Build, and Claude costs extra there. Which one to pay for, and what to do with an old plan.'),
+]
+HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-tools/'), ('MCP servers', '/mcp-servers/'), ('Work software', '/work-software/'), ('Cancel guides', '/cancel/')]
+# reverse silo: one upward link in the second body section, anchor = the target's keyword
+UPLINK = {
+    'claude-pro-vs-max': ('## What changed this autumn', 'Still deciding which [AI assistant](/ai-assistants/) to pay for in the first place? Uncle keeps those answers on one page.'),
+    'claude-sonnet-vs-opus': ('## The four Claude models, in one line each', 'Choosing between Claude and another [AI assistant](/ai-assistants/)? Uncle keeps those answers on one page.'),
+    'cursor-vs-claude-code': ('## What happened to Cursor in 2026', 'These two are not the only options. If you are still choosing an [AI coding assistant](/ai-coding-tools/), Uncle keeps the rest of the answers on one page.'),
+}
+def uplink(md, slug):
+    h, sent = UPLINK[slug]
+    m = re.search(re.escape(h) + r'\n\n[^\n]+\n', md)
+    assert m, slug
+    return md[:m.end()] + '\n' + sent + '\n' + md[m.end():]
+DOC_LINKS = {}
+
+CSS = '''
+.prose{max-width:760px;min-width:0}
+.prose h2{margin:64px 0 18px;font-size:clamp(28px,3.2cqw,40px);font-weight:600;letter-spacing:-0.04em;line-height:1.1}
+.prose h3{margin:36px 0 12px;font-size:clamp(20px,2cqw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.25}
+.prose p,.prose li{font-size:clamp(17px,1.45cqw,19px);line-height:1.6}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 22px;padding-left:24px}
+.prose li{margin:0 0 10px}
+.prose a{color:#4B3BFF;text-decoration:underline;text-underline-offset:3px}
+.prose strong{font-weight:600}
+.prose code{font-family:'Geist Mono',ui-monospace,monospace;font-size:0.9em;background:#F3F4F6;border-radius:6px;padding:2px 6px}
+.tw{overflow-x:auto;margin:8px 0 28px;-webkit-overflow-scrolling:touch}
+.tw .t{font-size:16px;min-width:560px}
+.tw .t th,.tw .t td{padding:14px 18px;vertical-align:top}
+.prose .formula{margin:8px 0 24px;padding:20px 24px;border-radius:16px;background:#F3F4F6;font-size:clamp(17px,1.5cqw,20px);font-weight:500;line-height:1.5}
+.gl{display:grid;grid-template-columns:minmax(0,760px) 260px;gap:72px;justify-content:space-between;align-items:start}
+.toc-d{position:sticky;top:24px;padding-top:56px}
+.toc-d ol,.toc-m ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-d a,.toc-m a{display:block;padding:6px 0;font-size:16px;line-height:1.35;color:#454A5A;text-decoration:none}
+.toc-d a:hover,.toc-m a:hover{color:#0A0B0F;opacity:1}
+.toc-m{display:none;margin:24px 0 8px;border:1px solid #E6E8EC;border-radius:16px;padding:14px 18px}
+.toc-m summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+.toc-m ol{margin-top:8px}
+.prose h2{scroll-margin-top:24px}
+@container (max-width:1040px){.gl{grid-template-columns:minmax(0,1fr)}.toc-d{display:none}.toc-m{display:block}}
+.gcard{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #E6E8EC;border-radius:20px;text-decoration:none}
+.gcard:hover{opacity:1;border-color:#0A0B0F}
+'''
+
+def head(title, desc, path, ld, og_type='article'):
+    return '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://saasuncle.com%s">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:type" content="%s">
+<meta property="og:url" content="https://saasuncle.com%s">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">%s</script>
+<style>
+%s
+%s
+html{scroll-behavior:smooth}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #A69CFF;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+''' % (H.escape(title), H.escape(desc), path, H.escape(title), H.escape(desc), og_type, path,
+       json.dumps(ld, ensure_ascii=False), g['PCSS'], CSS)
+
+def links(html):
+    return html
+
+def page(title, desc, path, ld, inner, og_type='article', navkey='guides'):
+    body = inner if navkey is None else g['nav'](navkey) + inner + g['footer']()
+    return head(title, desc, path, ld, og_type) + '''<body>
+<div style="container-type: inline-size; background: #FFFFFF; color: %s; font-family: 'Geist', system-ui, sans-serif">
+%s
+</div>
+</body>
+</html>
+''' % (INK, body)
+
+def prep(md):
+    md = md.replace('\r', '')
+    md = md.split('\n## Research notes')[0]
+    lines = md.split('\n')
+    lines = lines[1:]  # drop H1, rendered separately
+    md = '\n'.join(lines).lstrip()
+    for k, v in DOC_LINKS.items():
+        md = md.replace(k, v)
+    md = re.sub(r'```latex\n.*?```', '<p class="formula">If hours waiting each month × your hourly value is more than $80, pick Max.</p>', md, flags=re.S)
+    md = re.sub(r'^\*\*(.+?\?)\*\*\\\n', r'### \1\n\n', md, flags=re.M)
+    md = md.replace('\\\n', '\n')
+    return md
+
+def render(md):
+    html = markdown.markdown(md, extensions=['tables', 'sane_lists', 'toc'])
+    html = html.replace('<table>', '<div class="tw"><table class="t">').replace('</table>', '</table></div>')
+    html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" rel="noopener" target="_blank"', html)
+    return html
+
+def faqs(md):
+    out = []
+    for m in re.finditer(r'^### ([^\n]+\?)\n\n(.+?)(?=\n\n### |\n\n## |\Z)', md, flags=re.M | re.S):
+        q = m.group(1).strip()
+        a = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', m.group(2).strip())
+        a = re.sub(r'[*_`]', '', a)
+        out.append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
+    return out
+
+def crumbs(items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': 'https://saasuncle.com' + u} for i, (n, u) in enumerate(items)]}
+
+for p in POSTS:
+    md = uplink(prep(open(os.path.join(SRC, p['src'])).read()), p['slug'])
+    bad = [c for c in ['\u2014', '\u2013', '!'] if c in md.replace('<!--', '')]
+    assert not bad, (p['slug'], bad)
+    path = '/guides/%s/' % p['slug']
+    graph = [
+        {'@type': 'Article', 'headline': p['h1'], 'description': p['desc'], 'datePublished': DATE_ISO,
+         'dateModified': DATE_ISO, 'author': {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'},
+         'publisher': {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'},
+         'mainEntityOfPage': 'https://saasuncle.com' + path},
+        crumbs([('Home', '/'), ('Guides', '/guides/'), (p['h1'], path)]),
+    ]
+    fq = faqs(md)
+    if fq:
+        graph.append({'@type': 'FAQPage', 'mainEntity': fq})
+    ld = {'@context': 'https://schema.org', '@graph': graph}
+    others = ''.join('<li><a href="/guides/%s/">%s</a></li>' % (o['slug'], H.escape(o['h1'])) for o in POSTS if o is not p)
+    body = render(md)
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, t) for i, t in heads)
+    ans = [a for a in g['ANSWERS'] if a['href'] == path][0]
+    k = body.find('<h2', 5)
+    body = body[:k] + '<div style="margin:8px 0 32px">' + g['one_more'](ans['more']) + '</div>\n' + body[k:]
+    inner = '''<main class="wrap" style="padding-top:clamp(16px,3cqw,40px);padding-bottom:clamp(56px,8cqw,120px)">
+<nav aria-label="Breadcrumb" class="cap" style="color:%s;margin-bottom:20px"><a href="/" style="text-decoration:none">Home</a> / <a href="/guides/" style="text-decoration:none">Guides</a></nav>
+<article>
+<h1 class="d2" style="max-width:920px">%s</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 8px">%s<p class="cap" style="color:%s">Prices are US web prices before tax.</p></div>
+<div class="gl">
+<div class="prose">
+<details class="toc-m"><summary>On this page</summary><ol>%s</ol></details>
+%s
+</div>
+<aside class="toc-d" aria-label="On this page"><p class="cap" style="font-weight:600;margin-bottom:10px">On this page</p><ol>%s</ol></aside>
+</div>
+</article>
+</main>
+''' % (N[600], H.escape(p['h1']), g['stamp']('Checked ' + g['CHECKED']), N[600], toc, body, toc)
+    os.makedirs(OUT + path, exist_ok=True)
+    open(OUT + path + 'index.html', 'w').write(page(p['title'], p['desc'], path, ld, inner))
+    print('wrote', path, len(fq), 'faqs')
+
+pickof = {a['href']: a['pick'] for a in g['ANSWERS']}
+cards = ''.join('''<a class="gcard" href="/guides/%s/"><span class="d3">%s</span><span class="body" style="color:%s">%s</span><span style="font-size:22px;font-weight:600;letter-spacing:-0.03em">%s</span><span class="cap mono" style="color:%s;margin-top:auto">Checked %s</span></a>''' % (
+    p['slug'], H.escape(p['h1']), N[700], H.escape(p['card']), g['hl'](pickof['/guides/%s/' % p['slug']]), N[600], g['CHECKED']) for p in POSTS)
+idx = '''<main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
+<h1 class="d2">Guides</h1>
+<p class="lead" style="color:%s;max-width:680px;margin:20px 0 48px">One question, one answer, dated. Uncle checks the prices and plans so you can decide in one read.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">%s</div>
+<h2 class="d3" style="margin:72px 0 8px">Browse by topic</h2>
+<div style="display:flex;flex-direction:column;border-bottom:1px solid #E6E8EC">%s</div>
+</main>
+''' % (N[700], cards, ''.join('<a href="%s" style="display:flex;align-items:center;min-height:56px;border-top:1px solid #E6E8EC;font-size:20px;font-weight:600;letter-spacing:-0.02em;text-decoration:none">%s</a>' % (h, t) for t, h in HUBS))
+os.makedirs(OUT + '/guides', exist_ok=True); os.makedirs(OUT + '/about', exist_ok=True)
+ld = {'@context': 'https://schema.org', '@graph': [crumbs([('Home', '/'), ('Guides', '/guides/')])]}
+open(OUT + '/guides/index.html', 'w').write(page('Guides: SaaS Uncle', 'Short, dated answers to the software questions people ask most: which plan, which model, which tool.', '/guides/', ld, idx, 'website', 'guides'))
+
+home_ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'}, {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/', 'logo': 'https://saasuncle.com/favicon.svg'}]}
+open(OUT + '/index.html', 'w').write(page('SaaS Uncle: dated answers on which plan, model or tool to pay for', 'Which plan, which model, which tool. One dated answer, the catch, the way out, and the mistake Uncle would avoid if he were you.', '/', home_ld, g['home'], 'website', None))
+open(OUT + '/about/index.html', 'w').write(page('About SaaS Uncle: how we check and how we make money', 'Why SaaS Uncle exists, who Uncle is, how every answer is checked and dated, and how we make money.', '/about/', {'@context': 'https://schema.org', '@graph': [crumbs([('Home', '/'), ('About', '/about/')])]}, g['about'], 'website', None))
+open(OUT + '/404.html', 'w').write(page('Page not found: SaaS Uncle', 'This page has moved or never existed.', '/404', {'@context': 'https://schema.org', '@graph': []}, g['nf'], 'website', None))
+urls = ['/', '/about/', '/guides/'] + [h for t, h in HUBS] + ['/guides/%s/' % p['slug'] for p in POSTS]
+open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join('  <url><loc>https://saasuncle.com%s</loc><lastmod>%s</lastmod></url>\n' % (u, DATE_ISO) for u in urls) + '</urlset>\n')
+open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow:\n\nSitemap: https://saasuncle.com/sitemap.xml\n')
+print(sorted(os.path.relpath(os.path.join(r, f), OUT) for r, _, fs in os.walk(OUT) for f in fs))
