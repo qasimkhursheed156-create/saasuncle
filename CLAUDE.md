@@ -31,15 +31,25 @@ A guide keeps these parts: the short answer with Why, The catch and The way out;
 
 ## How to change the site
 
-- Never push to `main`. Work on a branch and open a pull request. A person merges it.
+- Never push to `main`. Work on a branch and open a pull request. A person merges it. The one exception is in "Dates and the record" below.
 - One change per pull request. Title it "<Guide>: <what changed>".
 - Fill in the pull request template: what changed, the effect on the verdict (Verdict changed, Verdict holds or Watching), the source and the confidence.
 - A fact usually lives in more than one file. Use "Where things live" in `README.md`, and search the repo for the old value.
-- When a fact on a live guide changes, add a line to `CHANGES` in `src/site2.py` as well.
+- When a fact on a live guide changes, log it in the same pull request with `python src/record.py log`. Use `--kind vendor` for a change out there and `--kind page` for an edit to our page.
 - Change a pick only when the evidence changes the verdict, and say "Verdict changed" in the title.
 - Run `python src/build.py` before you open the request. It must end with "Built N pages".
 - Do not remove `noindex`, add tracking, add sponsored content or touch `src/static/CNAME` unless the owner asks.
 - Do not edit the old files in the repo root outside `src/`.
+
+## Dates and the record
+
+Every date on the site comes from `src/data/record.json`. Never type a date into a page or a template.
+
+- After a desk run that really checked its topics against the makers' own pages, record it: `python src/record.py check <desk> --n <findings logged> --found <guide>=detail|watching|verdict|failed --fixing <guide>=yes|no`.
+- `--found` is only for live guides where the run found something. Leave a guide out when nothing was new. Use `failed` when the source would not load, so the guide's date does not move.
+- `--fixing <guide>=yes` while a proposed or approved edit to that guide is still waiting. Set it to `no` in the pull request that makes the edit.
+- This one file, `src/data/record.json`, may be pushed straight to `main` after a real check. It holds times and counts only. Anything a reader can read as a claim goes through a pull request.
+- Never record a check that was not run, and never move a date to make a page look fresh.
 
 ## Internal links
 

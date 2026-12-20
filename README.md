@@ -17,6 +17,28 @@ The source for [saasuncle.com](https://saasuncle.com), a directory of dated verd
 
 Research agents check each category twice a day and open these requests. They never merge. A person does.
 
+## How dates work
+
+Every date on the site comes from one file, `src/data/record.json`. Nobody types a date into a page.
+
+- **Checked** is the last time a desk really compared the page with the makers' own pages. It moves when a desk records a check.
+- **The check strip** shows the recent checks. A tall dark mark found something. A short grey one found nothing new.
+- **What changed** is the log: changes out there, and edits to our pages. It shows on the homepage, each topic page, each guide and on `/updates/`.
+- **Search engines** are told the day a page itself last changed, never the day it was checked.
+
+To read or change the record:
+
+```
+python src/record.py show
+python src/record.py check ai-assistants --n 2 --found claude-pro-vs-max=detail --fixing claude-pro-vs-max=yes
+python src/record.py log --effect changed --guide cursor-vs-claude-code --what "..." --mean "..."
+python src/record.py feed desks
+```
+
+`feed` is `manual` until the desks can write here on their own. Set it to `desks` once they can, and the pages start showing when the next check is due.
+
+A date is only ever written after the check was really run. Never move a date to make a page look fresh.
+
 ## Editing by hand
 
 Guides are Markdown files in `src/content/guides/`. Open one on GitHub, press the pencil, make the edit, then choose "Create a new branch for this commit and start a pull request". Everything else is listed below.
