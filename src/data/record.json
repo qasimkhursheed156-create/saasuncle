@@ -8,7 +8,7 @@
   "ai-assistants": {
    "name": "AI assistants",
    "hub": "/ai-assistants/",
-   "topics": 11,
+   "topics": 16,
    "runs": [
     "23:37",
     "11:37"
@@ -172,6 +172,36 @@
   "is-claude-pro-worth-it": {
    "desk": "ai-assistants",
    "published": "2026-12-20T17:15:00Z",
+   "fixing": false
+  },
+  "chatgpt-plus-vs-claude-pro": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:40:00Z",
+   "fixing": false
+  },
+  "claude-pricing": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:40:00Z",
+   "fixing": false
+  },
+  "claude-usage-limits": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:40:00Z",
+   "fixing": false
+  },
+  "how-many-tokens-in-claude-pro": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:40:00Z",
+   "fixing": false
+  },
+  "claude-family-plan": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:40:00Z",
+   "fixing": false
+  },
+  "claude-limit-reset": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:40:00Z",
    "fixing": false
   }
  },
