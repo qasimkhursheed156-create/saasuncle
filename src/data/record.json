@@ -8,7 +8,7 @@
   "ai-assistants": {
    "name": "AI assistants",
    "hub": "/ai-assistants/",
-   "topics": 9,
+   "topics": 10,
    "runs": [
     "23:37",
     "11:37"
@@ -163,6 +163,11 @@
    "desk": "ai-coding-tools",
    "published": "2026-12-17",
    "fixing": true
+  },
+  "claude-team-plan": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:00:00Z",
+   "fixing": false
   }
  },
  "log": [
