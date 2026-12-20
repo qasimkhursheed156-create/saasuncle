@@ -19,8 +19,14 @@ def bars(cap, rows, fn=''):
 def rng(label, mn, mx, step, val):
     return '<label><span>%s</span><output></output><input type="range" min="%s" max="%s" step="%s" value="%s"></label>' % (label, mn, mx, step, val)
 
-SILO = {'is-claude-pro-worth-it': ('AI assistants', '/ai-assistants/'), 'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
+SILO = {'chatgpt-plus-vs-claude-pro': ('AI assistants', '/ai-assistants/'), 'claude-pricing': ('AI assistants', '/ai-assistants/'), 'claude-usage-limits': ('AI assistants', '/ai-assistants/'), 'how-many-tokens-in-claude-pro': ('AI assistants', '/ai-assistants/'), 'claude-family-plan': ('AI assistants', '/ai-assistants/'), 'claude-limit-reset': ('AI assistants', '/ai-assistants/'), 'is-claude-pro-worth-it': ('AI assistants', '/ai-assistants/'), 'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
 EXTRA = {
+ 'chatgpt-plus-vs-claude-pro': dict(check='how-to-try-it'),
+ 'claude-pricing': dict(),
+ 'claude-usage-limits': dict(check='how-to-try-it'),
+ 'how-many-tokens-in-claude-pro': dict(check='how-to-try-it'),
+ 'claude-family-plan': dict(check='how-to-try-it'),
+ 'claude-limit-reset': dict(check='how-to-try-it'),
  'is-claude-pro-worth-it': dict(
    after={'what-it-costs-the-business': bars('A year of Claude for one person', [('Free', 0, '$0', 0), ('Pro, yearly', 200, '$200', 0), ('Pro, monthly', 240, '$240', 1)], 'US web prices before tax. Uncle\u2019s starting point is in colour.')},
    check='how-to-try-it'),

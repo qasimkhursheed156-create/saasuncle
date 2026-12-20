@@ -107,6 +107,36 @@ ANSWERS.append(dict(q='Is Claude Pro worth it over Free?', short='Claude Free or
          catch='Pro still has a 5-hour limit and a weekly limit, and Fable costs extra.',
          out='Easy on monthly billing. The yearly plan is $200 up front.',
          more='Do not pay yearly on day one. You save $40 and give up your exit for 12 months. Prove the habit for a month first.'))
+ANSWERS.append(dict(q='ChatGPT Plus or Claude Pro?', short='ChatGPT Plus or Claude Pro?', pick='Try both, a month each', price='$20 a month each', mark='unsure', href='/guides/chatgpt-plus-vs-claude-pro/',
+         why='They cost the same and neither locks you in, so a month of each tells you more than any table.',
+         catch='Both have a 5-hour limit and a weekly limit, and neither publishes a fixed number of messages.',
+         out='Easy. Both bill monthly, so you can stop either at the end of a month.',
+         more='Do not run both for a year out of habit. Decide at the end of the second month, and cancel the one you opened less.'))
+ANSWERS.append(dict(q='Which Claude plan should I try?', short='Which Claude plan?', pick='Start on the lowest plan that fits', price='$0 to $200 a month', mark='good', href='/guides/claude-pricing/',
+         why='Every paid plan runs the same Claude. Higher plans buy more room, not a better model.',
+         catch='Every plan has usage limits, and the yearly options are paid up front.',
+         out='Easy on monthly billing. Step down or cancel at the end of any month.',
+         more='Move up one step at a time, and only after a normal week proves you need to. Skipping a step is how people end up paying for room they never use.'))
+ANSWERS.append(dict(q='How do Claude usage limits work?', short='Claude usage limits?', pick='Count a normal week first', price='Limits on every plan', mark='unsure', href='/guides/claude-usage-limits/',
+         why='Limits depend on the model, the length of the chat and the size of your files, so only your own week can tell you.',
+         catch='Anthropic publishes multiples between plans, not a fixed number of messages.',
+         out='Wait for the reset, switch on usage credits, or move up a plan for a month.',
+         more='Before paying for a bigger plan, start a new chat more often. A long chat is re-read every time you send a message, and that is what drains a limit fastest.'))
+ANSWERS.append(dict(q='How many tokens do you get with Claude Pro?', short='Tokens in Claude Pro?', pick='No fixed number', price='$20 a month', mark='unsure', href='/guides/how-many-tokens-in-claude-pro/',
+         why='Pro is sold as usage that refills every 5 hours and every week, not as a token count.',
+         catch='You cannot work out in advance how many messages or documents a session will hold.',
+         out='If you need a known number of tokens, the API bills per token and Pro does not.',
+         more='If someone quotes you an exact token figure for Pro, ask where it came from. Anthropic does not publish one, so it is an estimate from one person’s week.'))
+ANSWERS.append(dict(q='Is there a Claude family plan?', short='Claude family plan?', pick='Separate accounts', price='$0 to $20 each a month', mark='good', href='/guides/claude-family-plan/',
+         why='Anthropic lists no family plan. Separate accounts keep each person’s chats and memory apart.',
+         catch='There is no discount for a second person, and no shared billing unless you take a Team plan.',
+         out='Easy. Each account is on its own, so one person stopping changes nothing for the other.',
+         more='Do not share one login to save $20. Claude remembers across chats, so two people in one account end up with each other’s context in their answers.'))
+ANSWERS.append(dict(q='When does the Claude limit reset?', short='Claude limit reset?', pick='Check Settings > Usage', price='Every 5 hours and every week', mark='good', href='/guides/claude-limit-reset/',
+         why='Your weekly reset time is fixed to your account, so the only reliable answer is the one on your own usage screen.',
+         catch='A 5-hour refill does not refill the weekly limit. You need room in both.',
+         out='If you cannot wait, usage credits keep you working, or a bigger plan for a month.',
+         more='Put your weekly reset time in your calendar. Then you can schedule the heavy job for the day after it, not the day before.'))
 CHANGES = [(RC.day(e['date']), e['what'], e['effect'], e['mean'], RC.href(REC, e)) for e in RC.entries(REC, kind='vendor')]
 
 SKIPS = [
