@@ -101,6 +101,12 @@ ANSWERS.append(dict(q='Is the Claude Team plan right for my team?', short='Claud
          catch='At least 2 seats, card payment only, and no audit logs or SCIM.',
          out='Easy on monthly billing. A yearly plan is paid up front.',
          more='Before you buy seats for everyone, count who would use it every week. An unused seat is the most common waste on a team plan.'))
+ANSWERS.append(dict(q='Is Claude Pro worth it over Free?', short='Claude Free or Pro?', pick='Try Pro for one month', price='$20 a month', mark='good',
+         href='/guides/is-claude-pro-worth-it/',
+         why='Pro is the first plan with Claude Code, Opus and unlimited projects, and it has at least 5 times the usage of Free in each session.',
+         catch='Pro still has a 5-hour limit and a weekly limit, and Fable costs extra.',
+         out='Easy on monthly billing. The yearly plan is $200 up front.',
+         more='Do not pay yearly on day one. You save $40 and give up your exit for 12 months. Prove the habit for a month first.'))
 CHANGES = [(RC.day(e['date']), e['what'], e['effect'], e['mean'], RC.href(REC, e)) for e in RC.entries(REC, kind='vendor')]
 
 SKIPS = [

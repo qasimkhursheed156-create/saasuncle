@@ -33,10 +33,16 @@ POSTS = [
          h1='Claude Team plan: what it costs and who it suits',
          desc='Standard and Premium seats, what Team adds over separate Pro accounts, what it leaves out, and a one-month way to try it before you pay for a year.',
          card='Seat prices, what Team adds over separate Pro accounts, and a one-month way to try it.'),
+    dict(src='is-claude-pro-worth-it.md', slug='is-claude-pro-worth-it',
+         title='Is Claude Pro worth it? (Dec 2026) Free vs Pro, and how to tell',
+         h1='Is Claude Pro worth it? Free vs Pro, and how to tell',
+         desc='What Claude Pro adds over Free, what it still limits, and a one-week test to tell whether $20 a month is worth it for the way you work.',
+         card='What Pro adds over Free, what it still limits, and a one-week test before you pay $20 a month.'),
 ]
 HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-tools/'), ('MCP servers', '/mcp-servers/'), ('Work software', '/work-software/'), ('Cancel guides', '/cancel/')]
 # reverse silo: one upward link in the second body section, anchor = the target's keyword
 UPLINK = {
+    'is-claude-pro-worth-it': ('## If this is you', None),
     'claude-team-plan': ('## If this is you', None),
     'claude-pro-vs-max': ('## What changed this autumn', 'Still deciding which [AI assistant](/ai-assistants/) to pay for in the first place? Uncle keeps those answers on one page.'),
     'claude-sonnet-vs-opus': ('## The four Claude models, in one line each', 'Choosing between Claude and another [AI assistant](/ai-assistants/)? Uncle keeps those answers on one page.'),

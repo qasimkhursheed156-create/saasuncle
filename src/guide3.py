@@ -19,8 +19,11 @@ def bars(cap, rows, fn=''):
 def rng(label, mn, mx, step, val):
     return '<label><span>%s</span><output></output><input type="range" min="%s" max="%s" step="%s" value="%s"></label>' % (label, mn, mx, step, val)
 
-SILO = {'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
+SILO = {'is-claude-pro-worth-it': ('AI assistants', '/ai-assistants/'), 'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
 EXTRA = {
+ 'is-claude-pro-worth-it': dict(
+   after={'what-it-costs-the-business': bars('A year of Claude for one person', [('Free', 0, '$0', 0), ('Pro, yearly', 200, '$200', 0), ('Pro, monthly', 240, '$240', 1)], 'US web prices before tax. Uncle\u2019s starting point is in colour.')},
+   check='how-to-try-it'),
  'claude-team-plan': dict(
    after={'what-it-costs-the-business': bars('A year for 5 people', [('5 Pro, yearly', 1000, '$1,000', 0), ('5 Pro, monthly', 1200, '$1,200', 0), ('5 Standard seats, yearly', 1200, '$1,200', 1), ('5 Standard seats, monthly', 1500, '$1,500', 0)], 'US web prices before tax. Uncle\u2019s starting point is in colour.')},
    check='how-to-try-it'),
