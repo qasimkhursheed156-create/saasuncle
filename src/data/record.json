@@ -8,7 +8,7 @@
   "ai-assistants": {
    "name": "AI assistants",
    "hub": "/ai-assistants/",
-   "topics": 10,
+   "topics": 11,
    "runs": [
     "23:37",
     "11:37"
@@ -167,6 +167,11 @@
   "claude-team-plan": {
    "desk": "ai-assistants",
    "published": "2026-12-20T17:00:00Z",
+   "fixing": false
+  },
+  "is-claude-pro-worth-it": {
+   "desk": "ai-assistants",
+   "published": "2026-12-20T17:15:00Z",
    "fixing": false
   }
  },
