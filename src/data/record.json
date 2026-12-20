@@ -1,0 +1,242 @@
+{
+ "about": "The record. One file that dates every page on saasuncle.com. Change it with `python src/record.py`, never by hand in two places. All times are UTC.",
+ "feed": "manual",
+ "site": {
+  "changed": "2026-12-20"
+ },
+ "desks": {
+  "ai-assistants": {
+   "name": "AI assistants",
+   "hub": "/ai-assistants/",
+   "topics": 9,
+   "runs": [
+    "23:37",
+    "11:37"
+   ],
+   "checks": [
+    {
+     "at": "2026-12-18T23:45:00Z",
+     "n": 2,
+     "guides": {
+      "claude-pro-vs-max": "watching"
+     }
+    },
+    {
+     "at": "2026-12-19T11:45:00Z",
+     "n": 5,
+     "guides": {
+      "claude-pro-vs-max": "detail"
+     }
+    },
+    {
+     "at": "2026-12-19T23:50:00Z",
+     "n": 7,
+     "guides": {
+      "claude-pro-vs-max": "detail",
+      "claude-sonnet-vs-opus": "detail"
+     }
+    },
+    {
+     "at": "2026-12-20T11:44:00Z",
+     "n": 2
+    }
+   ]
+  },
+  "ai-coding-tools": {
+   "name": "AI coding tools",
+   "hub": "/ai-coding-tools/",
+   "topics": 10,
+   "runs": [
+    "23:49",
+    "11:49"
+   ],
+   "checks": [
+    {
+     "at": "2026-12-18T23:58:00Z",
+     "n": 5,
+     "guides": {
+      "cursor-vs-claude-code": "detail"
+     }
+    },
+    {
+     "at": "2026-12-19T12:00:00Z",
+     "n": 7,
+     "guides": {
+      "cursor-vs-claude-code": "detail"
+     }
+    },
+    {
+     "at": "2026-12-19T23:58:00Z",
+     "n": 4
+    },
+    {
+     "at": "2026-12-20T11:58:00Z",
+     "n": 5,
+     "guides": {
+      "cursor-vs-claude-code": "detail"
+     }
+    }
+   ]
+  },
+  "mcp-servers": {
+   "name": "MCP servers",
+   "hub": "/mcp-servers/",
+   "topics": 3,
+   "runs": [
+    "00:02",
+    "12:02"
+   ],
+   "checks": [
+    {
+     "at": "2026-12-19T00:08:00Z",
+     "n": 2
+    },
+    {
+     "at": "2026-12-19T12:12:00Z",
+     "n": 5
+    },
+    {
+     "at": "2026-12-20T00:08:00Z",
+     "n": 4
+    },
+    {
+     "at": "2026-12-20T12:09:00Z",
+     "n": 3
+    }
+   ]
+  },
+  "work-software": {
+   "name": "Work software",
+   "hub": "/work-software/",
+   "topics": 6,
+   "runs": [
+    "00:14",
+    "12:14"
+   ],
+   "checks": [
+    {
+     "at": "2026-12-19T00:21:00Z",
+     "n": 5
+    },
+    {
+     "at": "2026-12-20T00:20:00Z",
+     "n": 2
+    },
+    {
+     "at": "2026-12-20T12:24:00Z",
+     "n": 3
+    }
+   ]
+  },
+  "cancel": {
+   "name": "Cancel guides",
+   "hub": "/cancel/",
+   "topics": 2,
+   "runs": [
+    "00:26",
+    "12:26"
+   ],
+   "checks": [
+    {
+     "at": "2026-12-19T00:29:00Z",
+     "n": 0
+    },
+    {
+     "at": "2026-12-20T12:29:00Z",
+     "n": 0
+    }
+   ]
+  }
+ },
+ "guides": {
+  "claude-pro-vs-max": {
+   "desk": "ai-assistants",
+   "published": "2026-12-17",
+   "fixing": true
+  },
+  "claude-sonnet-vs-opus": {
+   "desk": "ai-assistants",
+   "published": "2026-12-17",
+   "fixing": true
+  },
+  "cursor-vs-claude-code": {
+   "desk": "ai-coding-tools",
+   "published": "2026-12-17",
+   "fixing": true
+  }
+ },
+ "log": [
+  {
+   "date": "2026-12-18",
+   "kind": "page",
+   "effect": "unchanged",
+   "guide": "claude-pro-vs-max",
+   "what": "Added a calculator for the $80 upgrade, a price chart and a one-week test you can tick off.",
+   "mean": "No facts changed."
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "page",
+   "effect": "unchanged",
+   "guide": "claude-sonnet-vs-opus",
+   "what": "Added two price charts, a four-question picker and a test you can tick off.",
+   "mean": "No facts changed."
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "page",
+   "effect": "unchanged",
+   "guide": "cursor-vs-claude-code",
+   "what": "Added a price chart, a slider for your own Claude use and a one-week test you can tick off.",
+   "mean": "No facts changed."
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "vendor",
+   "effect": "unchanged",
+   "guide": "cursor-vs-claude-code",
+   "what": "@Cursor mentions in Slack and GitHub became @Build.",
+   "mean": "Name only. Nothing to do."
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "vendor",
+   "effect": "changed",
+   "guide": "cursor-vs-claude-code",
+   "what": "Cursor was renamed Grok Build. On the new plans, Claude costs extra at API prices from $30 a month.",
+   "mean": "For Claude users, Claude Code is now the better buy."
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "vendor",
+   "effect": "watching",
+   "guide": "cursor-vs-claude-code",
+   "what": "OpenAI’s deadline for supplying GPT models to Cursor passed.",
+   "mean": "GPT may still show in the picker. Do not plan around it."
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "vendor",
+   "effect": "unchanged",
+   "guide": "claude-pro-vs-max",
+   "what": "Fable 5.2, Anthropic’s top model, came to Claude Pro through usage credits.",
+   "mean": "Pro is still the pick. You can try Fable and pay per use."
+  },
+  {
+   "date": "2026-10-30",
+   "kind": "vendor",
+   "effect": "unchanged",
+   "guide": "claude-pro-vs-max",
+   "what": "Claude Max 5x was renamed Max, and Max 20x was renamed Ultra.",
+   "mean": "Same prices. Guides that say Max costs $200 are out of date."
+  },
+  {
+   "date": "2026-10-12",
+   "kind": "vendor",
+   "effect": "changed",
+   "guide": "cursor-vs-claude-code",
+   "what": "The X Subscription launched. New Cursor plans stopped including Claude, GPT and Gemini in the price.",
+   "mean": "Old Cursor plans are now the better deal while they last."
+  }
+ ]
+}
