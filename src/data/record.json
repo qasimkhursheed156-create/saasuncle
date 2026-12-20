@@ -131,7 +131,7 @@
   "cancel": {
    "name": "Cancel guides",
    "hub": "/cancel/",
-   "topics": 2,
+   "topics": 3,
    "runs": [
     "00:26",
     "12:26"
@@ -202,6 +202,51 @@
   "claude-limit-reset": {
    "desk": "ai-assistants",
    "published": "2026-12-20T17:40:00Z",
+   "fixing": false
+  },
+  "mcp-vs-api": {
+   "desk": "mcp-servers",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "best-mcp-servers": {
+   "desk": "mcp-servers",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "best-claude-skills": {
+   "desk": "mcp-servers",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "notion-vs-obsidian": {
+   "desk": "work-software",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "supabase-vs-firebase": {
+   "desk": "work-software",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "gohighlevel-vs-hubspot": {
+   "desk": "work-software",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "how-to-cancel-chatgpt": {
+   "desk": "cancel",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "how-to-cancel-canva": {
+   "desk": "cancel",
+   "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "how-to-cancel-claude": {
+   "desk": "cancel",
+   "published": "2026-12-20T20:45:00Z",
    "fixing": false
   }
  },
