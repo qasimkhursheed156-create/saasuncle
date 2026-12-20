@@ -31,7 +31,7 @@ for p in PAGES:
 rail = '<a href="#all" aria-current="true">%s<span>All topics</span><b>%d</b></a>' % (ic(IC['menu']), total) + rail
 
 XCSS = '''
-.bh{padding-top:32px;padding-bottom:40px;gap:16px}.bh h1{font-size:40px;letter-spacing:-.035em;line-height:1.08}.bs{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--r2);width:100%;max-width:560px;color:var(--g600)}
+.bhh{display:flex;align-items:center;gap:16px}.br{padding-bottom:0}.bh{padding-top:32px;padding-bottom:40px;gap:16px}.bh h1{font-size:40px;letter-spacing:-.035em;line-height:1.08}.bs{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--r2);width:100%;max-width:560px;color:var(--g600)}
 .bs input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink)}.bs:focus-within{outline:3px solid #A69CFF;outline-offset:2px}
 .br{display:grid;grid-template-columns:232px minmax(0,1fr);gap:64px;align-items:start;padding-bottom:96px}
 .tr{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px}
@@ -65,7 +65,7 @@ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();q.value='';go
 q.addEventListener('input',()=>{if(q.value.trim())cur='all';paint()});addEventListener('hashchange',()=>{q.value='';go(location.hash)});go(location.hash)})();
 '''
 MAIN = '''<section class="wrap hh bh">
-<h1><span class="ln"><span>Every answer, by topic.</span></span></h1>
+<div class="bhh">%s<h1><span class="ln"><span>Every answer, by topic.</span></span></h1></div>
 <p class="lead">Pick a topic, or type the name of a tool or a plan. Each answer gives one recommendation for a stated situation, with the price, the catch and the way out.</p>
 <label class="bs">%s<input type="search" placeholder="Search %d topics" autocomplete="off" aria-label="Search topics"></label>
 </section>
@@ -75,7 +75,10 @@ MAIN = '''<section class="wrap hh bh">
 %s<p class="none2" hidden>Uncle has no answer for that yet. Try a tool or a plan name.</p>
 </div>
 </div>
-''' % (ic(IC['search']), total, rail, secs)
+<section class="wrap end"><div class="et" data-rv><h2>We keep up so you can decide.</h2>
+<p class="lead">Every answer gives one recommendation for a stated situation, with the price, the catch and the way out. Each one is dated and checked again.</p>
+<p><a class="btn" href="/updates/">See what changed%s</a></p></div><div class="bu" data-rv>%s</div></section>
+''' % (h3['face']('good', 56), ic(IC['search']), total, rail, secs, ic(IC['right']), u['g']['ufull'](300, 'good', label='Uncle, standing with his hands in his pockets'))
 ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': 'Guides', 'url': 'https://saasuncle.com/guides/', 'dateModified': RC.modified(REC, URL)},
       {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://saasuncle.com/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': 'https://saasuncle.com/guides/'}]}]}
 JS = open('hub.js').read().replace('__IDX__', json.dumps(h3['idx'], ensure_ascii=False, separators=(',', ':'))) + h3['RJS'] + XJS
