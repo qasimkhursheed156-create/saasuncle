@@ -61,7 +61,7 @@ PAGES = [
           ('Price it at next year\u2019s team size', 'Per-seat pricing looks small with 2 people and different with 10.'),
           ('Check what the free plan stops doing', 'Limits on history, automations or records often arrive after you depend on the tool.')]),
  dict(url='/cancel/', name='Cancel guides', h1='How to cancel subscriptions without the runaround.',
-  title='How to cancel subscriptions without the runaround: SaaS Uncle',
+  title='How to cancel subscriptions, step by step: SaaS Uncle',
   desc='How to cancel subscriptions for the software you no longer use. Where the button is, what you keep and what to check after. Every guide is dated.',
   lead='Signing up takes one click. Leaving takes a search. Uncle is writing the steps for each tool, with a date, so you know they still work. The first ones are on the way.',
   clusters=[

@@ -123,7 +123,7 @@ RJS = open('record.js').read().replace('__REC__', json.dumps(RC.public(REC), sep
 JS = open('home3.js').read().replace('__IDX__', json.dumps(idx, ensure_ascii=False, separators=(',', ':'))) + RJS
 
 nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '#tabs'), ('What changed', '#changed'), ('About', '/about/')])
-desc = 'SaaS Uncle is a directory of straight answers about software. One recommendation for your situation, the price, the catch and the way out. Every answer is dated and checked again.'
+desc = 'SaaS Uncle is a directory of straight answers about software. One recommendation for your situation, the price, the catch and the way out. Each answer is dated.'
 ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'}, {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/', 'logo': 'https://saasuncle.com/favicon.svg'}]}
 
 page = '''<!doctype html>
