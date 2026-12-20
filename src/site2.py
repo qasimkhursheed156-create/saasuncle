@@ -201,7 +201,7 @@ about = ''.join([
     rows([('Cool about it', 'He has watched enough software come and go to stay calm about all of it.'),
           ('Accurate', 'Every price he quotes has a source and a date. If he is not sure, he says so.'),
           ('More than you asked', 'He tells you the mistake he made, so you can skip it. That is care, not showing off.'),
-          ('Never unkind', 'He will tell you to skip a tool. He will not sneer at it, or at you for having chosen it.')], 260, N[200]),
+          ('Never unkind', 'He will say when he would skip a tool. He will not sneer at it, or at you for having chosen it.')], 260, N[200]),
     '</div></div></section>',
 
     '<section class="wrap sec" id="check" style="display:flex;flex-direction:column;gap:32px">',

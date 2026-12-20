@@ -66,7 +66,7 @@ q.addEventListener('input',()=>{if(q.value.trim())cur='all';paint()});addEventLi
 '''
 MAIN = '''<section class="wrap hh bh">
 <h1><span class="ln"><span>Every answer, by topic.</span></span></h1>
-<p class="lead">Pick a topic, or type the name of a tool or a plan. Each answer names one pick, the price, the catch and the way out.</p>
+<p class="lead">Pick a topic, or type the name of a tool or a plan. Each answer gives one recommendation for a stated situation, with the price, the catch and the way out.</p>
 <label class="bs">%s<input type="search" placeholder="Search %d topics" autocomplete="off" aria-label="Search topics"></label>
 </section>
 <div class="wrap br">

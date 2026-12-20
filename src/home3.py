@@ -93,7 +93,7 @@ trust = [
 steps = [
     ('Start with a question', 'Which plan, which model, which tool. We cover the ones that eat an evening.'),
     ('We do the reading', 'Pricing pages, changelogs, help docs, terms and what real users report. Then we check again within 30 days.'),
-    ('You get one pick', 'One answer with the price, the catch and the way out. It is dated, so you know how fresh it is.')]
+    ('You get a recommendation', 'One recommendation for your situation, with the price, the catch and the way out. It is dated, so you know how fresh it is.')]
 mock = ['Pro vs Max, a 2025 guide', 'Is Max worth it? 214 replies', 'Best AI plans, sponsored', 'Pricing', 'I tried every plan, video', 'Usage limits explained',
         'Max 20x review', 'Hit my limit again', 'Top 10 AI tools', 'Plan calculator', 'Pricing, cached copy', 'Reply 87 of 214']
 HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-tools/'), ('MCP servers', '/mcp-servers/'), ('Work software', '/work-software/'), ('Cancel guides', '/cancel/')]
@@ -123,7 +123,7 @@ RJS = open('record.js').read().replace('__REC__', json.dumps(RC.public(REC), sep
 JS = open('home3.js').read().replace('__IDX__', json.dumps(idx, ensure_ascii=False, separators=(',', ':'))) + RJS
 
 nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '#tabs'), ('What changed', '#changed'), ('About', '/about/')])
-desc = 'SaaS Uncle is a directory of straight answers about software. One pick, the price, the catch and the way out. Every answer is dated and checked again.'
+desc = 'SaaS Uncle is a directory of straight answers about software. One recommendation for your situation, the price, the catch and the way out. Every answer is dated and checked again.'
 ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'}, {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/', 'logo': 'https://saasuncle.com/favicon.svg'}]}
 
 page = '''<!doctype html>
@@ -131,11 +131,11 @@ page = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SaaS Uncle: we tell you which software to pay for</title>
+<title>SaaS Uncle: software recommendations for your situation</title>
 <meta name="description" content="%(desc)s">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://saasuncle.com/">
-<meta property="og:title" content="SaaS Uncle: we tell you which software to pay for">
+<meta property="og:title" content="SaaS Uncle: software recommendations for your situation">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saasuncle.com/">
@@ -160,8 +160,8 @@ page = '''<!doctype html>
 <main id="main">
 <section class="wrap hero">
 <div class="hl">
-<h1><span class="ln"><span>We tell you</span></span> <span class="ln"><span>which software</span></span> <span class="ln"><span>to pay for.</span></span></h1>
-<p class="lead">SaaS Uncle is a directory of straight answers about software. For questions like which plan, which model or which tool, you get one pick, the price, the catch and the way out. Every answer is dated and checked again.</p>
+<h1><span class="ln"><span>We recommend</span></span> <span class="ln"><span>software for</span></span> <span class="ln"><span>your situation.</span></span></h1>
+<p class="lead">SaaS Uncle is a directory of straight answers about software. For questions like which plan, which model or which tool, you get a recommendation based on your situation and requirements, with the price, the catch and the way out. Every answer is dated and checked again.</p>
 <div class="hc"><a class="btn" href="/guides/">See the answers%(iright)s</a>%(stamp_hero)s</div>
 %(pulse)s
 </div>
@@ -176,7 +176,7 @@ page = '''<!doctype html>
 <section class="wrap ch" id="tabs">
 <div class="ct" data-rv><h2>You open one tab to check a price. An hour later you have twelve.</h2>
 <p class="lead">Reviews, forum threads, a video, a pricing page that may be old. Everyone has an opinion and no two of them agree.</p>
-<p class="wd"><b>What Uncle does.</b> He reads all of it and gives you one pick, with the price, the catch and the way out.</p></div>
+<p class="wd"><b>What Uncle does.</b> He reads all of it and gives you one recommendation, with the price, the catch and the way out.</p></div>
 <div class="cv">
 <div class="bw" data-rv aria-hidden="true"><div class="tbs">%(mock)s</div><p class="bwn">12 tabs. 1 hour. No answer.</p></div>
 <div class="arrow" data-rv aria-hidden="true">%(idown)s</div>
@@ -222,7 +222,7 @@ page = '''<!doctype html>
 </section>
 
 <section class="wrap end"><div class="et" data-rv><h2>We keep up so you can decide.</h2>
-<p class="lead">Start with a question you have this week. Each answer takes a minute to read and names one pick.</p>
+<p class="lead">Start with a question you have this week. Each answer takes a minute to read and leaves the decision with you.</p>
 <p><a class="btn" href="/guides/">Read the answers%(iright)s</a></p></div><div class="bu" data-rv>%(ufull)s</div></section>
 </main>
 

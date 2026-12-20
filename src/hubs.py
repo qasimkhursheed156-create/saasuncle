@@ -154,7 +154,7 @@ def build(p):
 <section class="wrap how ck"><h2 data-rv>Three checks before you pay</h2><ol>%(checks)s</ol></section>
 
 <section class="wrap end"><div class="et" data-rv><h2>We keep up so you can decide.</h2>
-<p class="lead">Every answer names one pick, the price, the catch and the way out. Each one is dated and checked again.</p>
+<p class="lead">Every answer gives one recommendation for a stated situation, with the price, the catch and the way out. Each one is dated and checked again.</p>
 <p><a class="btn" href="/guides/">See all the answers%(iright)s</a></p></div><div class="bu" data-rv>%(ufull)s</div></section>
 </main>
 
