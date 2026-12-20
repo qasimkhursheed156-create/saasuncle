@@ -7,7 +7,7 @@ g, ic, IC, OUT, ANSWERS, HUBS, face, glue = h3['g'], h3['ic'], h3['IC'], h3['OUT
 be = {'__name__': 'be'}
 exec(open('blog_export.py').read().split('\nfor p in POSTS:')[0], be)
 POSTS, SRC, prep, render, faqs, crumbs, uplink = be['POSTS'], be['SRC'], be['prep'], be['render'], be['faqs'], be['crumbs'], be['uplink']
-ISO, CHECKED = h3['ISO'], h3['CHECKED']
+RC, REC = h3['RC'], h3['REC']   # every date comes from src/data/record.json
 LIVE = {a['href']: a for a in ANSWERS}
 TICK = ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 16, 2.5)
 PLUS = ic('<path d="M12 5v14M5 12h14"/>', 24)
@@ -58,6 +58,10 @@ def build(p):
     if 'formula' in ex:
         body, n = re.subn(r'<p class="formula">.*?</p>', lambda m: ex['formula'], body); assert n == 1
     pre, secs = sections(body)
+    es = RC.entries(REC, guide=slug); pub = REC['guides'][slug]['published']
+    first = '<li class="pub" data-d="%s" data-rv><time datetime="%s">%s</time><p class="what">This answer was first published.</p><p class="mean"><b class="vk k1">First verdict.</b> %s, %s</p></li>' % (pub, pub, RC.day(pub), ans['pick'], ans['price'][0].lower() + ans['price'][1:])
+    secs.append('<h2 id="history">What changed in this answer</h2><p>Every change to this page, and every change out there that touched the verdict. Newest first.</p><ol class="chg nc">%s%s%s</ol><p><a class="all" href="/updates/">See every change on the site</a></p>' % (
+        RC.log_items(REC, [e for e in es if e['date'] >= pub], link=False), first, RC.log_items(REC, [e for e in es if e['date'] < pub], link=False)))
     out = []
     for s in secs:
         i = sid(s)
@@ -96,12 +100,12 @@ def build(p):
     others = sorted([o for o in POSTS if o is not p], key=lambda o: SILO[o['slug']] != hub)
     nxt = ''.join('<a href="/guides/%s/"><span><b>%s</b><span>Uncle says: <strong>%s</strong>, %s</span></span>%s</a>' % (
         o['slug'], LIVE['/guides/%s/' % o['slug']]['q'], LIVE['/guides/%s/' % o['slug']]['pick'], LIVE['/guides/%s/' % o['slug']]['price'][0].lower() + LIVE['/guides/%s/' % o['slug']]['price'][1:], ic(IC['right'], 24)) for o in others)
-    graph = [{'@type': 'Article', 'headline': p['h1'], 'description': p['desc'], 'datePublished': ISO, 'dateModified': ISO,
+    graph = [{'@type': 'Article', 'headline': p['h1'], 'description': p['desc'], 'datePublished': REC['guides'][slug]['published'], 'dateModified': RC.changed(REC, slug),
               'author': {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'}, 'publisher': {'@type': 'Organization', 'name': 'SaaS Uncle', 'url': 'https://saasuncle.com/'},
               'mainEntityOfPage': 'https://saasuncle.com' + path},
              crumbs([('Home', '/'), (hub[0], hub[1]), (p['h1'], path)])]
     if fq: graph.append({'@type': 'FAQPage', 'mainEntity': fq})
-    nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '/#tabs'), ('What changed', '/#changed'), ('About', '/about/')])
+    nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '/#tabs'), ('What changed', '/updates/'), ('About', '/about/')])
     logo = g['lockup'](32, 22)
     page = '''<!doctype html>
 <html lang="en">
@@ -135,10 +139,11 @@ def build(p):
 </div></div><div id="pg" aria-hidden="true"></div></header>
 
 <main id="main"><article>
-<header class="wrap ah">
+<header class="wrap ah" data-guide="%(slug)s">
 <h1>%(h1)s</h1>
 <p class="lead">%(card)s</p>
-<div class="am"><span class="stamp"><time datetime="%(iso)s" data-c="1">Checked %(checked)s</time></span><span>%(mins)d min read</span><span>US web prices before tax</span></div>
+<div class="am">%(stamp)s<span>%(mins)d min read</span><span>US web prices before tax</span></div>
+%(pulse)s
 </header>
 <div class="wrap art">
 <nav class="rail" aria-label="On this page"><ol>%(toc)s</ol></nav>
@@ -155,11 +160,11 @@ def build(p):
 </main>
 
 <footer class="wrap ft"><div class="fi" style="border-top:0">
-<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div>
+<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing. The checks are automated, and a person approves every change to an answer.</p></div>
 <nav aria-label="Topics">%(topics)s</nav>
-<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a></nav>
+<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/updates/">What changed</a><a href="/#skip">Skip list</a></nav>
 <nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
-</div><p class="cr">2026 SaaS Uncle</p></footer>
+</div><p class="cr"><span>2026 SaaS Uncle</span><span>%(foot)s</span></p></footer>
 
 <button id="rb" class="off" aria-haspopup="dialog"><span>On this page</span><b>0%%</b></button>
 <dialog id="td" aria-label="On this page"><div class="tdi"><div class="mt">On this page<button class="x" data-close aria-label="Close">%(iclose)s</button></div>%(toc2)s</div></dialog>
@@ -178,7 +183,7 @@ def build(p):
 </html>
 ''' % dict(title=H.escape(p['title']), desc=H.escape(p['desc']), path=path, ld=json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False), css=CSS, js=JS,
            logo=logo, nav=nav, isearch=ic(IC['search']), imenu=ic(IC['menu'], 24), iright=ic(IC['right']), iclose=ic(IC['close'], 24), ilink=ic(IC['link'], 18),
-           h1=H.escape(p['h1']), card=H.escape(p['card']), iso=ISO, checked=CHECKED, mins=mins, toc=toc, toc2=toc2, body=body,
+           h1=H.escape(p['h1']), card=H.escape(p['card']), slug=slug, stamp=RC.stamp(REC, 'guide:' + slug), pulse=RC.pulse(REC, 'guide:' + slug), foot=RC.footline(REC), mins=mins, toc=toc, toc2=toc2, body=body,
            face=face(ans['mark'], 56), pick=ans['pick'], price=ans['price'], nxt=nxt, hubl=hub[0][0].lower() + hub[0][1:] if not hub[0].startswith('AI') else hub[0],
            topics=''.join('<a href="%s">%s</a>' % (h, t) for t, h in HUBS))
     txt = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', page, flags=re.S)
@@ -187,5 +192,5 @@ def build(p):
     print(path, len(page), mins, 'min', len(heads), 'sections')
 
 CSS = h3['CSS'] + open('guide.css').read()
-JS = open('hub.js').read().replace('__IDX__', json.dumps(h3['idx'], ensure_ascii=False, separators=(',', ':'))) + open('guide_extra.js').read()
+JS = open('hub.js').read().replace('__IDX__', json.dumps(h3['idx'], ensure_ascii=False, separators=(',', ':'))) + open('guide_extra.js').read() + h3['RJS']
 for p in POSTS: build(p)

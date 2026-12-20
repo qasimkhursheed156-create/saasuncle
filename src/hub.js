@@ -1,9 +1,5 @@
 (()=>{
 const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
-$$('time[data-c]').forEach(t=>{const n=Math.floor((Date.now()-new Date(t.dateTime+'T00:00:00Z'))/864e5),s=t.parentNode;
-  if(n<0)return;
-  if(n>=90){s.classList.add('old');t.textContent='Stale. Last checked '+t.textContent.replace('Checked ','')}
-  else{if(n>=30)s.classList.add('age');if(t.dataset.c==='0')return;const a=d.createElement('span');a.className='ago';a.textContent=n===0?'today':n===1?'yesterday':n+' days ago';s.append(a)}});
 const hd=$('#hd');let y=scrollY,tick=0;
 addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{const n=scrollY;hd.classList.toggle('sc',n>8);
   if(Math.abs(n-y)>6){hd.classList.toggle('up',n>y&&n>160);y=n}tick=0})},{passive:true});

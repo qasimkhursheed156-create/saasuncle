@@ -6,7 +6,9 @@ exec(open('site2.py').read(), g)
 I, N, A, INK = g['I'], g['N'], g['A'], g['INK']
 ANSWERS, CHANGES, SKIPS = g['ANSWERS'], g['CHANGES'], g['SKIPS']
 OUT = os.environ['SU_OUT']
-ISO = '2026-12-17'; CHECKED = '17 Dec 2026'
+RC, REC = g['RC'], g['REC']   # every date comes from src/data/record.json
+NAMES = {a['href'].strip('/').split('/')[-1]: a['short'].rstrip('?') for a in ANSWERS}
+ISO = RC.last(REC, 'site'); CHECKED = RC.day(ISO)
 
 def glue(html):
     def f(m):
@@ -43,8 +45,8 @@ def face(mood='good', sz=56):
         '<path d="%s" stroke="%s" stroke-width="5"/>' % (brows, INK), '<path d="%s" stroke="%s" stroke-width="4.5"/>' % (mouth, INK), '</g>'])
     return '<span class="face" style="width:%dpx;height:%dpx"><svg width="%d" height="%d" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s%s</svg></span>' % (sz, sz, sz, sz, g['UDEFS'], body)
 
-def stamp(cls='', ago=1):
-    return '<span class="stamp %s"><time datetime="%s" data-c="%d">Checked %s</time></span>' % (cls, ISO, ago, CHECKED)
+def stamp(cls='', ago=1, key='site'):
+    return RC.stamp(REC, key, cls, ago)
 
 slug = lambda a: a['href'].strip('/').split('/')[-1]
 tabs = ''.join('<button role="tab" id="t-%s" aria-controls="%s" aria-selected="%s" tabindex="%s">%s</button>' % (
@@ -56,15 +58,14 @@ def panel(i, a):
         '<div class="ph">%s<div><p class="q">%s</p><p class="pr"><span class="pick"><span>%s</span></span> <span class="price">%s</span></p></div></div>' % (face(a['mark']), a['q'], a['pick'], a['price']),
         '<dl>%s%s%s</dl>' % (row('Why', a['why']), row('The catch', a['catch']), row('The way out', a['out'])),
         '<p class="note"><b>One more thing from Uncle.</b> %s</p>' % a['more'],
-        '<div class="pf"><a class="go" href="%s">Read the full answer%s</a><button class="cp" data-copy="#%s" aria-label="Copy link to this answer">%s<span>Copy link</span></button>%s</div>' % (a['href'], ic(IC['right']), slug(a), ic(IC['link'], 18), stamp('', 0)),
+        '<div class="pf"><a class="go" href="%s">Read the full answer%s</a><button class="cp" data-copy="#%s" aria-label="Copy link to this answer">%s<span>Copy link</span></button>%s</div>' % (a['href'], ic(IC['right']), slug(a), ic(IC['link'], 18), stamp('', 0, 'guide:' + slug(a))),
         '</div>'])
 panels = ''.join(panel(i, a) for i, a in enumerate(ANSWERS))
 
 chip = {'changed': ('k1', 'Verdict changed'), 'unchanged': ('k2', 'Verdict holds'), 'watching': ('k3', 'Watching')}
 def isod(d):
     dd, m, y = d.split(); return '%s-%02d-%02d' % (y, ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].index(m) + 1, int(dd))
-chg = ''.join('<li id="c-%s" data-k="%s" data-rv style="--d:%dms"><time datetime="%s">%s</time><p class="what">%s</p><p class="mean"><b class="vk %s">%s.</b> %s <a class="nw" href="%s">Read why</a></p><button class="cp ico" data-copy="#c-%s" aria-label="Copy link to this change">%s</button></li>' % (
-    isod(d), k, min(i, 3) * 60, isod(d), d, what, chip[k][0], chip[k][1], mean, href, isod(d), ic(IC['link'], 18)) for i, (d, what, k, mean, href) in enumerate(CHANGES))
+chg = RC.log_items(REC, RC.entries(REC, kind='vendor'), copy='home', icon=ic(IC['link'], 18))
 skip = ''.join('<li data-rv style="--d:%dms"><h3><span class="sk">%s</span></h3><p>%s</p><a href="%s">Details<span class="vh"> on %s</span></a></li>' % (i * 60, t, why, href, t) for i, (t, why, href) in enumerate(SKIPS))
 mistakes = [
     ('Upgrading after one bad day', 'One wall in a busy week is not a pattern. Track a normal week before you pay $80 more a month.'),
@@ -87,6 +88,7 @@ HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-to
 idx = []
 for t, h in HUBS:
     idx.append([t, 'Every answer on this topic', h, 'Topic'])
+idx.append(['What changed', 'Every change, and when each topic was last checked', '/updates/', 'Topic'])
 for a in ANSWERS:
     idx.append([a['q'], 'Uncle says: ' + a['pick'], a['href'], 'Guide'])
 for a in ANSWERS:
@@ -103,7 +105,9 @@ for t, why, href in SKIPS:
 CSS = open('home3.css').read().replace('INK', INK).replace('I500', I[500]).replace('I100', I[100]).replace('I600', I[600]) \
     .replace('N50', N[50]).replace('N100', N[100]).replace('N200', N[200]).replace('N300', N[300]).replace('N400', N[400]) \
     .replace('N600', N[600]).replace('N700', N[700]).replace('A100', A[100]).replace('A800', A[800])
-JS = open('home3.js').read().replace('__IDX__', json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+CSS += open('record.css').read()
+RJS = open('record.js').read().replace('__REC__', json.dumps(RC.public(REC), separators=(',', ':')))
+JS = open('home3.js').read().replace('__IDX__', json.dumps(idx, ensure_ascii=False, separators=(',', ':'))) + RJS
 
 nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '#tabs'), ('What changed', '#changed'), ('About', '/about/')])
 desc = 'SaaS Uncle is a directory of straight answers about software. One pick, the price, the catch and the way out. Every answer is dated and checked again.'
@@ -146,6 +150,7 @@ page = '''<!doctype html>
 <h1><span class="ln"><span>We tell you</span></span> <span class="ln"><span>which software</span></span> <span class="ln"><span>to pay for.</span></span></h1>
 <p class="lead">SaaS Uncle is a directory of straight answers about software. For questions like which plan, which model or which tool, you get one pick, the price, the catch and the way out. Every answer is dated and checked again.</p>
 <div class="hc"><a class="btn" href="/guides/">See the answers%(iright)s</a>%(stamp_hero)s</div>
+%(pulse)s
 </div>
 <div class="panel" id="answers" data-swipe>
 <div class="tabs" role="tablist" aria-label="Three real answers. Pick a question.">%(tabs)s</div>
@@ -178,6 +183,7 @@ page = '''<!doctype html>
 <div class="fl" role="group" aria-label="Filter changes" data-rv><button class="fc" data-f="all" aria-pressed="true">All changes</button><button class="fc" data-f="changed" aria-pressed="false">Verdict changed</button><button class="fc" data-f="watching" aria-pressed="false">Watching</button></div>
 <ol class="chg">%(chg)s</ol>
 <button class="more" data-more hidden>Show all %(nchg)d changes</button>
+<p><a class="all" href="/updates/">See the full record</a></p>
 </div>
 </section>
 
@@ -208,11 +214,11 @@ page = '''<!doctype html>
 </main>
 
 <footer class="wrap ft"><div class="fi">
-<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div>
+<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing. The checks are automated, and a person approves every change to an answer.</p></div>
 <nav aria-label="Topics">%(topics)s</nav>
-<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="#changed">What changed</a><a href="#skip">Skip list</a></nav>
+<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/updates/">What changed</a><a href="#skip">Skip list</a></nav>
 <nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
-</div><p class="cr">2026 SaaS Uncle</p></footer>
+</div><p class="cr"><span>2026 SaaS Uncle</span><span>%(foot)s</span></p></footer>
 
 <dialog id="sd" aria-label="Search"><div class="sdi">
 <div class="sr">%(isearch)s<input id="sq" type="search" placeholder="Search answers, changes and the skip list" autocomplete="off" aria-controls="sl" aria-label="Search"><button class="x" data-close aria-label="Close search">%(iclose)s</button></div>
@@ -228,7 +234,7 @@ page = '''<!doctype html>
 <script>%(js)s</script>
 </body>
 </html>
-''' % dict(topics=''.join('<a href="%s">%s</a>' % (h, t) for t, h in HUBS), desc=desc, ld=json.dumps(ld), css=CSS, js=JS, logo=g['lockup'](32, 22), nav=nav, tabs=tabs, panels=panels, chg=chg, nchg=len(CHANGES), skip=skip,
+''' % dict(pulse=RC.pulse(REC, 'site'), foot=RC.footline(REC), topics=''.join('<a href="%s">%s</a>' % (h, t) for t, h in HUBS), desc=desc, ld=json.dumps(ld), css=CSS, js=JS, logo=g['lockup'](32, 22), nav=nav, tabs=tabs, panels=panels, chg=chg, nchg=len(CHANGES), skip=skip,
            isearch=ic(IC['search']), imenu=ic(IC['menu'], 24), iright=ic(IC['right']), iclose=ic(IC['close'], 24), stamp_hero=stamp('tilt'), face=face('good', 56), stamp_plain=stamp('', 0), idown=ic('<path d="M12 5v14M6 13l6 6 6-6"/>', 28),
            steps=''.join('<li data-rv style="--d:%dms"><h3><span class="num">%d</span>%s</h3><p>%s</p></li>' % (i * 60, i + 1, t, b) for i, (t, b) in enumerate(steps)),
            mock=''.join('<span style="--d:%dms">%s</span>' % (200 + i * 45, t) for i, t in enumerate(mock)),

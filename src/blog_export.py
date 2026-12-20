@@ -7,6 +7,8 @@ exec(open('site2.py').read(), g)
 OUT = os.environ['SU_OUT']
 SRC = os.path.join(os.environ['SU_SRC'], 'content', 'guides')
 INK = g['INK']; N = g['N']
+RC, REC = g['RC'], g['REC']   # every date comes from src/data/record.json
+RJS = open('record.js').read().replace('__REC__', json.dumps(RC.public(REC), separators=(',', ':')))
 DATE_ISO = '2026-12-17'
 DATE_TXT = '17 December 2026'
 
@@ -110,9 +112,10 @@ def page(title, desc, path, ld, inner, og_type='article', navkey='guides'):
 <div style="container-type: inline-size; background: #FFFFFF; color: %s; font-family: 'Geist', system-ui, sans-serif">
 %s
 </div>
+<script>%s</script>
 </body>
 </html>
-''' % (INK, body)
+''' % (INK, body, RJS)
 
 def prep(md):
     md = md.replace('\r', '')
@@ -189,8 +192,8 @@ for p in POSTS:
     print('wrote', path, len(fq), 'faqs')
 
 pickof = {a['href']: a['pick'] for a in g['ANSWERS']}
-cards = ''.join('''<a class="gcard" href="/guides/%s/"><span class="d3">%s</span><span class="body" style="color:%s">%s</span><span style="font-size:22px;font-weight:600;letter-spacing:-0.03em">%s</span><span class="cap mono" style="color:%s;margin-top:auto">Checked %s</span></a>''' % (
-    p['slug'], H.escape(p['h1']), N[700], H.escape(p['card']), g['hl'](pickof['/guides/%s/' % p['slug']]), N[600], g['CHECKED']) for p in POSTS)
+cards = ''.join('''<a class="gcard" href="/guides/%s/"><span class="d3">%s</span><span class="body" style="color:%s">%s</span><span style="font-size:22px;font-weight:600;letter-spacing:-0.03em">%s</span><span class="cap mono" style="color:%s;margin-top:auto"><time datetime="%s" data-c="0" data-ck="guide:%s">Checked %s</time></span></a>''' % (
+    p['slug'], H.escape(p['h1']), N[700], H.escape(p['card']), g['hl'](pickof['/guides/%s/' % p['slug']]), N[600], RC.last(REC, 'guide:' + p['slug']), p['slug'], RC.day(RC.last(REC, 'guide:' + p['slug']))) for p in POSTS)
 idx = '''<main class="wrap" style="padding-top:clamp(24px,4cqw,56px);padding-bottom:clamp(56px,8cqw,120px)">
 <h1 class="d2">Guides</h1>
 <p class="lead" style="color:%s;max-width:680px;margin:20px 0 48px">One question, one answer, dated. Uncle checks the prices and plans so you can decide in one read.</p>
@@ -207,8 +210,8 @@ home_ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'na
 open(OUT + '/index.html', 'w').write(page('SaaS Uncle: dated answers on which plan, model or tool to pay for', 'Which plan, which model, which tool. One dated answer, the catch, the way out, and the mistake Uncle would avoid if he were you.', '/', home_ld, g['home'], 'website', None))
 open(OUT + '/about/index.html', 'w').write(page('About SaaS Uncle: how we check and how we make money', 'Why SaaS Uncle exists, who Uncle is, how every answer is checked and dated, and how we make money.', '/about/', {'@context': 'https://schema.org', '@graph': [crumbs([('Home', '/'), ('About', '/about/')])]}, g['about'], 'website', None))
 open(OUT + '/404.html', 'w').write(page('Page not found: SaaS Uncle', 'This page has moved or never existed.', '/404', {'@context': 'https://schema.org', '@graph': []}, g['nf'], 'website', None))
-urls = ['/', '/about/', '/guides/'] + [h for t, h in HUBS] + ['/guides/%s/' % p['slug'] for p in POSTS]
+urls = ['/', '/about/', '/guides/', '/updates/'] + [h for t, h in HUBS] + ['/guides/%s/' % p['slug'] for p in POSTS]
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join('  <url><loc>https://saasuncle.com%s</loc><lastmod>%s</lastmod></url>\n' % (u, DATE_ISO) for u in urls) + '</urlset>\n')
+    ''.join('  <url><loc>https://saasuncle.com%s</loc><lastmod>%s</lastmod></url>\n' % (u, RC.modified(REC, u)) for u in urls) + '</urlset>\n')
 open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow:\n\nSitemap: https://saasuncle.com/sitemap.xml\n')
 print(sorted(os.path.relpath(os.path.join(r, f), OUT) for r, _, fs in os.walk(OUT) for f in fs))

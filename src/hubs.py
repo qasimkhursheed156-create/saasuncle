@@ -4,7 +4,8 @@ os.chdir(os.environ['SU_SRC'])
 h3 = {'__name__': 'home3'}
 exec(open('home3.py').read(), h3)
 g, ic, IC, OUT, ANSWERS, HUBS = h3['g'], h3['ic'], h3['IC'], h3['OUT'], h3['ANSWERS'], h3['HUBS']
-ISO = '2026-12-18'; CHECKED = '18 Dec 2026'
+RC, REC = h3['RC'], h3['REC']   # every date comes from src/data/record.json
+DESK = {d['hub']: k for k, d in REC['desks'].items()}
 LIVE = {a['href']: a for a in ANSWERS}
 G = lambda s: '/guides/%s/' % s
 
@@ -85,8 +86,8 @@ XCSS = '''
 '''
 CSS = h3['CSS'] + XCSS
 idx = h3['idx']
-JS = open('hub.js').read().replace('__IDX__', json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
-nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '/#tabs'), ('What changed', '/#changed'), ('About', '/about/')])
+JS = open('hub.js').read().replace('__IDX__', json.dumps(idx, ensure_ascii=False, separators=(',', ':'))) + h3['RJS']
+nav = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [('Guides', '/guides/'), ('How it works', '/#tabs'), ('What changed', '/updates/'), ('About', '/about/')])
 logo = g['lockup'](32, 22)
 
 def row(t, href):
@@ -103,8 +104,13 @@ def build(p):
         secs += '''<section class="wrap ch"><div class="ct" data-rv><h2>%s</h2><p class="lead">%s</p></div>
 <div class="cv"><div class="ql%s" data-rv>%s</div></div></section>
 ''' % (h2, lead, '' if live else ' pl', ''.join(row(t, h) for t, h in items))
+    es = RC.entries(REC, desk=DESK[p['url']])[:3]
+    if es:
+        secs += '''<section class="wrap ch"><div class="ct" data-rv><h2>The latest changes here.</h2><p class="lead">Each change is logged with what it does to the verdict.</p></div>
+<div class="cv"><ol class="chg nc">%s</ol><p><a class="all" href="/updates/">See the full record</a></p></div></section>
+''' % RC.log_items(REC, es, names=h3['NAMES'])
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage', 'name': p['h1'].rstrip('.'), 'description': p['desc'], 'url': 'https://saasuncle.com' + p['url'], 'dateModified': ISO},
+        {'@type': 'CollectionPage', 'name': p['h1'].rstrip('.'), 'description': p['desc'], 'url': 'https://saasuncle.com' + p['url'], 'dateModified': RC.modified(REC, p['url'])},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://saasuncle.com/'}, {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': 'https://saasuncle.com' + p['url']}]}]}
     page = '''<!doctype html>
 <html lang="en">
@@ -141,7 +147,8 @@ def build(p):
 <section class="wrap hh">
 <h1><span class="ln"><span>%(h1)s</span></span></h1>
 <p class="lead">%(lead)s</p>
-<div class="hc"><span class="stamp tilt"><time datetime="%(iso)s" data-c="1">Checked %(checked)s</time></span></div>
+<div class="hc">%(stamp)s</div>
+%(pulse)s
 </section>
 %(secs)s
 <section class="wrap how ck"><h2 data-rv>Three checks before you pay</h2><ol>%(checks)s</ol></section>
@@ -152,11 +159,11 @@ def build(p):
 </main>
 
 <footer class="wrap ft"><div class="fi">
-<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div>
+<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing. The checks are automated, and a person approves every change to an answer.</p></div>
 <nav aria-label="Topics">%(topics)s</nav>
-<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/#changed">What changed</a><a href="/#skip">Skip list</a></nav>
+<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/updates/">What changed</a><a href="/#skip">Skip list</a></nav>
 <nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
-</div><p class="cr">2026 SaaS Uncle</p></footer>
+</div><p class="cr"><span>2026 SaaS Uncle</span><span>%(foot)s</span></p></footer>
 
 <dialog id="sd" aria-label="Search"><div class="sdi">
 <div class="sr">%(isearch)s<input id="sq" type="search" placeholder="Search answers, changes and the skip list" autocomplete="off" aria-controls="sl" aria-label="Search"><button class="x" data-close aria-label="Close search">%(iclose)s</button></div>
@@ -173,7 +180,7 @@ def build(p):
 </html>
 ''' % dict(title=H.escape(p['title']), desc=H.escape(p['desc']), url=p['url'], ld=json.dumps(ld, ensure_ascii=False), css=CSS, js=JS, logo=logo, nav=nav,
            isearch=ic(IC['search']), imenu=ic(IC['menu'], 24), iright=ic(IC['right']), iclose=ic(IC['close'], 24),
-           h1=p['h1'], lead=p['lead'], iso=ISO, checked=CHECKED, secs=secs,
+           h1=p['h1'], lead=p['lead'], stamp=RC.stamp(REC, 'desk:' + DESK[p['url']], 'tilt'), pulse=RC.pulse(REC, 'desk:' + DESK[p['url']]), foot=RC.footline(REC), secs=secs,
            checks=''.join('<li data-rv style="--d:%dms"><h3><span class="num">%d</span>%s</h3><p>%s</p></li>' % (i * 60, i + 1, t, b) for i, (t, b) in enumerate(p['checks'])),
            ufull=g['ufull'](300, 'good', label='Uncle, standing with his hands in his pockets'),
            topics=''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == p['url'] else '', t) for t, h in HUBS))

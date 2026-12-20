@@ -17,11 +17,6 @@ sw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].cli
 sw.addEventListener('touchend',e=>{if(e.target.closest('.tabs'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)pick(cur+(dx<0?1:-1),1)},{passive:true});
 
-/* live freshness */
-$$('time[data-c]').forEach(t=>{const n=Math.floor((Date.now()-new Date(t.dateTime+'T00:00:00Z'))/864e5),s=t.parentNode;
-  if(n<0)return;
-  if(n>=90){s.classList.add('old');t.textContent='Stale. Last checked '+t.textContent.replace('Checked ','')}
-  else{if(n>=30)s.classList.add('age');if(t.dataset.c==='0')return;const a=d.createElement('span');a.className='ago';a.textContent=n===0?'today':n===1?'yesterday':n+' days ago';s.append(a)}});
 
 /* changelog filter */
 const rows=$$('.chg li'),more=$('[data-more]'),fcs=$$('[data-f]');let f='all',open=false;

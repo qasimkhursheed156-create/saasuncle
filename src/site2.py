@@ -2,8 +2,9 @@
 import os
 exec(open(os.path.join(os.environ['SU_SRC'], 'brand.py')).read())
 
-CHECKED = '17 Dec 2026'
-CHECKED_LONG = '17 December 2026'
+import record as RC
+REC = RC.load()   # the one source for every date on the site
+CHECKED = RC.day(RC.last(REC, 'site'))
 
 PCSS = '''body{margin:0}
 a{color:inherit}a:hover{opacity:0.72}
@@ -57,7 +58,7 @@ def nav(here=''):
         '<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap">',
         '<a href="/" aria-label="SaaS Uncle home" style="text-decoration:none;display:inline-flex;min-height:44px;align-items:center">%s</a>' % lockup(36, 28),
         '<nav class="nv" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 30px;font-size:18px;font-weight:500">%s%s%s%s</nav>' % (
-            lk('Guides', '/guides/', 'guides'), lk('What changed', '/#changed', 'changed'), lk('Skip list', '/#skip', 'skip'), lk('About', '/about/', 'about')),
+            lk('Guides', '/guides/', 'guides'), lk('What changed', '/updates/', 'changed'), lk('Skip list', '/#skip', 'skip'), lk('About', '/about/', 'about')),
         '<a class="nvcta" href="/#answers" style="display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;background:%s;color:#fff;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap">Get the answers</a>' % INK,
         '</header>'])
 
@@ -65,10 +66,10 @@ def footer():
     lk = lambda t, h: '<a href="%s" style="display:flex;align-items:center;min-height:44px;font-size:18px;text-decoration:none">%s</a>' % (h, t)
     return ''.join([
         '<footer class="wrap" style="padding-bottom:56px"><div style="border-top:3px solid %s;padding-top:36px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between">' % INK,
-        '<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px">%s<p class="body" style="color:%s;max-width:400px">We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing, and the checking is done by people.</p></div>' % (lockup(36, 28), N[700]),
-        '<nav aria-label="Answers" style="display:flex;flex-direction:column">%s%s%s</nav>' % (lk('Guides', '/guides/'), lk('What changed', '/#changed'), lk('Skip list', '/#skip')),
+        '<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px">%s<p class="body" style="color:%s;max-width:400px">We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing. The checks are automated, and a person approves every change to an answer.</p></div>' % (lockup(36, 28), N[700]),
+        '<nav aria-label="Answers" style="display:flex;flex-direction:column">%s%s%s</nav>' % (lk('Guides', '/guides/'), lk('What changed', '/updates/'), lk('Skip list', '/#skip')),
         '<nav aria-label="Company" style="display:flex;flex-direction:column">%s%s%s</nav>' % (lk('About', '/about/'), lk('How we check', '/about/#check'), lk('How we make money', '/about/#money')),
-        '</div><p class="cap mono" style="color:%s;margin-top:40px">2026 SaaS Uncle</p></footer>' % N[600]])
+        '</div><p class="cap" style="color:%s;margin-top:40px;display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between"><span class="mono">2026 SaaS Uncle</span><span>%s</span></p></footer>' % (N[600], RC.footline(REC))])
 
 # ---------------- content ----------------
 ANSWERS = [
@@ -92,14 +93,8 @@ ANSWERS = [
          more='On an old Cursor plan? Check your usage page before you touch the new plans. Switching is permanent, and the old plan cannot come back.'),
 ]
 
-CHANGES = [
-    ('7 Dec 2026', '@Cursor mentions in Slack and GitHub became @Build.', 'unchanged', 'Name only. Nothing to do.', '/guides/cursor-vs-claude-code/'),
-    ('30 Nov 2026', 'Cursor was renamed Grok Build. On the new plans, Claude costs extra at API prices from $30 a month.', 'changed', 'For Claude users, Claude Code is now the better buy.', '/guides/cursor-vs-claude-code/'),
-    ('25 Nov 2026', 'OpenAI\u2019s deadline for supplying GPT models to Cursor passed.', 'watching', 'GPT may still show in the picker. Do not plan around it.', '/guides/cursor-vs-claude-code/'),
-    ('9 Nov 2026', 'Fable 5.2, Anthropic\u2019s top model, came to Claude Pro through usage credits.', 'unchanged', 'Pro is still the pick. You can try Fable and pay per use.', '/guides/claude-pro-vs-max/'),
-    ('30 Oct 2026', 'Claude Max 5x was renamed Max, and Max 20x was renamed Ultra.', 'unchanged', 'Same prices. Guides that say Max costs $200 are out of date.', '/guides/claude-pro-vs-max/'),
-    ('12 Oct 2026', 'The X Subscription launched. New Cursor plans stopped including Claude, GPT and Gemini in the price.', 'changed', 'Old Cursor plans are now the better deal while they last.', '/guides/cursor-vs-claude-code/'),
-]
+# what changed out there now lives in the record, with every other date
+CHANGES = [(RC.day(e['date']), e['what'], e['effect'], e['mean'], RC.href(REC, e)) for e in RC.entries(REC, kind='vendor')]
 
 SKIPS = [
     ('Max 20x', 'It was renamed Ultra on 30 October. Any guide still selling it is out of date.', '/guides/claude-pro-vs-max/'),
@@ -202,7 +197,7 @@ about = ''.join([
     '<section style="background:%s"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px 72px;align-items:flex-end;padding-top:clamp(56px,8cqw,104px)">' % N[50],
     '<div style="flex:1 1 220px;display:flex;justify-content:center;align-self:flex-end">%s</div>' % fluid(ufull(440, 'good', label='Uncle, standing with his hands in his pockets')),
     '<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px;padding-bottom:clamp(56px,8cqw,104px)">',
-    head2('Meet Uncle', 'Uncle is a drawing. The checking is done by people. He is the standard we hold ourselves to: the relative who knows the field, has nothing to sell and tells you straight.'),
+    head2('Meet Uncle', 'Uncle is a drawing. The checks are automated, and a person approves every change to an answer. He is the standard we hold ourselves to: the relative who knows the field, has nothing to sell and tells you straight.'),
     rows([('Cool about it', 'He has watched enough software come and go to stay calm about all of it.'),
           ('Accurate', 'Every price he quotes has a source and a date. If he is not sure, he says so.'),
           ('More than you asked', 'He tells you the mistake he made, so you can skip it. That is care, not showing off.'),
