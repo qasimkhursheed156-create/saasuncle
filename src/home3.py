@@ -16,6 +16,7 @@ def glue(html):
         t = re.sub(r'(\$\d[\d,.]*) a (month|year)', '\\1\u00a0a\u00a0\\2', t)
         t = re.sub(r'(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|November|December)( \d{4})?', lambda d: d.group(0).replace(' ', '\u00a0'), t)
         return t
+    html = uncle(html)
     head, body = html.split('<body>', 1)
     body, tail = body.rsplit('<script>', 1)
     return head + '<body>' + re.sub(r'>[^<]+<', f, body) + '<script>' + tail
@@ -45,6 +46,18 @@ def face(mood='good', sz=56):
         '<path d="%s" stroke="%s" stroke-width="5"/>' % (brows, INK), '<path d="%s" stroke="%s" stroke-width="4.5"/>' % (mouth, INK), '</g>'])
     return '<span class="face" style="width:%dpx;height:%dpx"><svg width="%d" height="%d" viewBox="42 4 116 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s%s</svg></span>' % (sz, sz, sz, sz, g['UDEFS'], body)
 
+def sig(mood='good', sz=22):
+    return face(mood, sz).replace('class="face"', 'class="sg"', 1)
+def uncle(html):
+    """Uncle is the face of the brand, subtly: a small face wherever he speaks, with the expression of his read."""
+    html = html.replace('<span>Uncle says: ', '<span class="us">' + sig() + 'Uncle says: ')
+    for w, k, m in (('Good pick', 'k1', 'good'), ('Not sure', 'k3', 'unsure'), ('Skip it', 'k2', 'skip')):
+        html = html.replace('<b class="vk %s">%s</b>' % (k, w), '<b class="vk %s fv">%s%s</b>' % (k, sig(m, 20), w))
+    html = html.replace('<h3><span class="sk">', '<h3>' + sig('skip') + '<span class="sk">')
+    html = html.replace('<p class="none2" hidden>', '<p class="none2" hidden>' + sig('unsure'))
+    html = html.replace('<li class="none">Uncle has no answer', '<li class="none">' + sig('unsure') + 'Uncle has no answer')
+    html = html.replace('<button id="rb" class="off" aria-haspopup="dialog"><span>', '<button id="rb" class="off" aria-haspopup="dialog">' + sig() + '<span>')
+    return html
 def stamp(cls='', ago=1, key='site'):
     return RC.stamp(REC, key, cls, ago)
 

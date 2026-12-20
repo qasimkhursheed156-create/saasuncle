@@ -250,3 +250,7 @@ h2{font-size:28px;letter-spacing:-.035em}
 .end{padding-top:56px;gap:16px}.et{padding-bottom:56px}.bu{width:96px}
 #sd{margin-top:16px}.sh2{display:none}
 }
+/* Uncle's small face, wherever he speaks */
+.sg{display:inline-block;flex:none;border-radius:50%;overflow:hidden;background:var(--g50);vertical-align:-5px;margin-right:6px}
+.sg svg{display:block}.fv .sg{vertical-align:-4px}.none .sg,.none2 .sg{vertical-align:-6px;margin-right:8px}
+#rb span.sg{flex:none;background:#fff;margin-right:0;overflow:hidden}.skip h3 .sg{vertical-align:-3px}.band .sg{background:#fff}

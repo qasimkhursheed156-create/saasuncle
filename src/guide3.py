@@ -54,7 +54,7 @@ def build(p):
     body = render(md)
     body = body.replace('<div class="tw"><table class="t">', '<div class="tw" tabindex="0"><table>')
     for w, k in VK:
-        body = re.sub(r'<td>%s(\.| )' % w, r'<td><b class="vk %s">%s</b>\1' % (k, w), body)
+        body = re.sub(r'<td>%s(\.| |,)' % w, r'<td><b class="vk %s">%s</b>\1' % (k, w), body)
     if 'formula' in ex:
         body, n = re.subn(r'<p class="formula">.*?</p>', lambda m: ex['formula'], body); assert n == 1
     pre, secs = sections(body)
