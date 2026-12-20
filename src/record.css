@@ -29,3 +29,6 @@
 @keyframes tkup{from{transform:scaleY(0)}}@keyframes blip{0%,72%,100%{opacity:1}86%{opacity:.2}}
 @media (max-width:599px){.chg.nc li{grid-template-columns:minmax(0,1fr)}.chg.nc .mean{grid-column:1}.chg li.fr time::after{display:inline;margin-left:8px}
 .bd{padding:0 16px}.bd a{grid-template-columns:minmax(0,1fr)}.bd b{font-size:18px}.bd .chk{justify-content:flex-start}.bd .chk .pt{text-align:left;min-width:0}}
+
+/* the date stamp scales up for a moment as it lands; keep that from widening the page on phones */
+html,body{overflow-x:clip}

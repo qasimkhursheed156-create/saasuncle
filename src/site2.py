@@ -137,6 +137,51 @@ ANSWERS.append(dict(q='When does the Claude limit reset?', short='Claude limit r
          catch='A 5-hour refill does not refill the weekly limit. You need room in both.',
          out='If you cannot wait, usage credits keep you working, or a bigger plan for a month.',
          more='Put your weekly reset time in your calendar. Then you can schedule the heavy job for the day after it, not the day before.'))
+ANSWERS.append(dict(q='MCP or API?', short='MCP or API?', pick='Both, for different jobs', price='Free standard, paid in usage', mark='good', href='/guides/mcp-vs-api/',
+         why='An API suits a job your code already knows. MCP suits a job where a model has to choose the step.',
+         catch='Every connected tool is described to the model on each request, and that is billed as input.',
+         out='Easy. An MCP server sits on top of your systems. Disconnect it and nothing underneath changes.',
+         more='Do not wrap your whole API and call it an MCP server. Offer a few tools shaped around what people ask for.'))
+ANSWERS.append(dict(q='Which MCP servers are worth connecting?', short='Best MCP servers?', pick='Official ones, 2 or 3 at most', price='Mostly free to connect', mark='good', href='/guides/best-mcp-servers/',
+         why='The company that owns a tool fixes its own server when the product changes. A community copy depends on spare time.',
+         catch='Each server adds tool descriptions the model reads on every request, so more servers means more usage.',
+         out='Easy. Disconnect it, then revoke its access in the tool’s own security settings.',
+         more='Review connected apps once a quarter. A sign-in stays live until someone revokes it.'))
+ANSWERS.append(dict(q='Which Claude skills are worth using?', short='Best Claude skills?', pick='The built-in ones, then one you write', price='Included on every plan', mark='good', href='/guides/best-claude-skills/',
+         why='Claude loads a skill when it judges it relevant. A few sharp ones get picked correctly.',
+         catch='A skill can contain scripts. One from a stranger is code from a stranger.',
+         out='Easy. Switch it off or delete it. Your chats and files are not changed.',
+         more='Write the description as the situation it applies to. A vague description is why a good skill never runs.'))
+ANSWERS.append(dict(q='Notion or Obsidian?', short='Notion or Obsidian?', pick='Notion for a team, Obsidian for yourself', price='$0 to $20 a seat a month', mark='unsure', href='/guides/notion-vs-obsidian/',
+         why='Notion is built around sharing. Obsidian is built around owning your files.',
+         catch='Notion’s AI sits on the $20 Business plan. Obsidian’s sync across devices is a paid add-on.',
+         out='Free from Obsidian, since your notes are already files. From Notion, you export and rebuild databases.',
+         more='Write for two weeks before you design a system. More people abandon a notes app over setup than over a missing feature.'))
+ANSWERS.append(dict(q='Supabase or Firebase?', short='Supabase or Firebase?', pick='Supabase for web, Firebase for offline mobile', price='$0, then $25 a month or pay as you go', mark='unsure', href='/guides/supabase-vs-firebase/',
+         why='Related data is one query in Postgres. In Firestore the same screen can take many reads, and each is billed.',
+         catch='Supabase free projects pause after 1 week idle. Firebase’s bill has no flat ceiling.',
+         out='From Supabase, a standard Postgres export. From Firebase, a rewrite of your data model.',
+         more='Decide who writes the security rules before launch. Most leaks on either come from rules left open in development.'))
+ANSWERS.append(dict(q='GoHighLevel or HubSpot?', short='GoHighLevel or HubSpot?', pick='GoHighLevel for agencies, HubSpot for one business', price='$0 to $800 a month', mark='unsure', href='/guides/gohighlevel-vs-hubspot/',
+         why='GoHighLevel is built around one account per client. HubSpot is built around one company’s pipeline.',
+         catch='GoHighLevel adds usage charges. HubSpot’s automation sits on Professional, with a $3,000 onboarding fee.',
+         out='Contacts export from both. Workflows and sequences have to be rebuilt.',
+         more='Write your follow-up messages before you choose the software. No tool fixes a lead nobody replied to.'))
+ANSWERS.append(dict(q='How do I cancel ChatGPT?', short='Cancel ChatGPT?', pick='Settings, then Billing', price='Access runs to the period end', mark='good', href='/guides/how-to-cancel-chatgpt/',
+         why='App subscriptions are billed by Apple or Google, so the website cannot cancel them.',
+         catch='Cancel at least 24 hours before the billing date. Cancelling does not refund what you paid.',
+         out='You can subscribe again at any time. Cancelling does not delete your account.',
+         more='Export what you want to keep before the paid period ends.'))
+ANSWERS.append(dict(q='How do I cancel Canva?', short='Cancel Canva?', pick='Settings, Billing, Cancel plan', price='Or pause for up to 3 months', mark='good', href='/guides/how-to-cancel-canva/',
+         why='A Canva plan belongs to a team, so it can sit in a different team or account from the one you are in.',
+         catch='The older Canva Teams plan cannot be bought again once cancelled.',
+         out='Pause instead. Eligible plans pause for up to 3 months with no charge.',
+         more='Download final copies of client work before the paid period ends.'))
+ANSWERS.append(dict(q='How do I cancel Claude?', short='Cancel Claude?', pick='Settings, then Billing', price='Access runs to the period end', mark='good', href='/guides/how-to-cancel-claude/',
+         why='A plan bought in a phone app is billed by Apple or Google and has to be cancelled there.',
+         catch='Bought usage credits are not refunded, and only work again with a paid plan.',
+         out='You can subscribe again whenever you like.',
+         more='Spend your usage credits and limit resets before the plan ends.'))
 CHANGES = [(RC.day(e['date']), e['what'], e['effect'], e['mean'], RC.href(REC, e)) for e in RC.entries(REC, kind='vendor')]
 
 SKIPS = [

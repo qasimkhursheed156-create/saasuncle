@@ -19,8 +19,17 @@ def bars(cap, rows, fn=''):
 def rng(label, mn, mx, step, val):
     return '<label><span>%s</span><output></output><input type="range" min="%s" max="%s" step="%s" value="%s"></label>' % (label, mn, mx, step, val)
 
-SILO = {'chatgpt-plus-vs-claude-pro': ('AI assistants', '/ai-assistants/'), 'claude-pricing': ('AI assistants', '/ai-assistants/'), 'claude-usage-limits': ('AI assistants', '/ai-assistants/'), 'how-many-tokens-in-claude-pro': ('AI assistants', '/ai-assistants/'), 'claude-family-plan': ('AI assistants', '/ai-assistants/'), 'claude-limit-reset': ('AI assistants', '/ai-assistants/'), 'is-claude-pro-worth-it': ('AI assistants', '/ai-assistants/'), 'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
+SILO = {'mcp-vs-api': ('MCP servers', '/mcp-servers/'), 'best-mcp-servers': ('MCP servers', '/mcp-servers/'), 'best-claude-skills': ('MCP servers', '/mcp-servers/'), 'notion-vs-obsidian': ('Work software', '/work-software/'), 'supabase-vs-firebase': ('Work software', '/work-software/'), 'gohighlevel-vs-hubspot': ('Work software', '/work-software/'), 'how-to-cancel-chatgpt': ('Cancel guides', '/cancel/'), 'how-to-cancel-canva': ('Cancel guides', '/cancel/'), 'how-to-cancel-claude': ('Cancel guides', '/cancel/'), 'chatgpt-plus-vs-claude-pro': ('AI assistants', '/ai-assistants/'), 'claude-pricing': ('AI assistants', '/ai-assistants/'), 'claude-usage-limits': ('AI assistants', '/ai-assistants/'), 'how-many-tokens-in-claude-pro': ('AI assistants', '/ai-assistants/'), 'claude-family-plan': ('AI assistants', '/ai-assistants/'), 'claude-limit-reset': ('AI assistants', '/ai-assistants/'), 'is-claude-pro-worth-it': ('AI assistants', '/ai-assistants/'), 'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
 EXTRA = {
+ 'mcp-vs-api': dict(check='how-to-try-it'),
+ 'best-mcp-servers': dict(check='how-to-try-it'),
+ 'best-claude-skills': dict(check='how-to-try-it'),
+ 'notion-vs-obsidian': dict(check='how-to-try-it'),
+ 'supabase-vs-firebase': dict(check='how-to-try-it'),
+ 'gohighlevel-vs-hubspot': dict(check='how-to-try-it'),
+ 'how-to-cancel-chatgpt': dict(check='how-to-cancel'),
+ 'how-to-cancel-canva': dict(check='how-to-cancel'),
+ 'how-to-cancel-claude': dict(check='how-to-cancel'),
  'chatgpt-plus-vs-claude-pro': dict(check='how-to-try-it'),
  'claude-pricing': dict(),
  'claude-usage-limits': dict(check='how-to-try-it'),

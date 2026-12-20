@@ -41,7 +41,7 @@ PAGES = [
  dict(url='/mcp-servers/', name='MCP servers', h1='MCP servers: which ones are worth connecting.',
   title='MCP servers, which ones are worth connecting: SaaS Uncle',
   desc='Straight answers about MCP servers. When to use one over an API, which ones are worth connecting and what to check first. Every answer is dated.',
-  lead='There are thousands of MCP servers and most lists only count them. Uncle is writing the answers that pick. The first ones are on the way, and this page shows what is coming.',
+  lead='There are thousands of MCP servers and most lists only count them. Uncle keeps the answers that pick: which ones are worth connecting, when a plain API is the better call, and what to check before you sign in.',
   clusters=[
    ('MCP, answered', 'What it is for, when a plain API is the better call, and which servers earn a place.',
     [('MCP vs API', G('mcp-vs-api')), ('Best Claude skills', G('best-claude-skills')), ('Best MCP servers', G('best-mcp-servers'))])],
@@ -51,7 +51,7 @@ PAGES = [
  dict(url='/work-software/', name='Work software', h1='Productivity tools: which ones to pay for.',
   title='Productivity tools, which ones to pay for: SaaS Uncle',
   desc='Straight answers about productivity tools for notes, automation, backends and CRM. Head to head picks and what to use instead. Every answer is dated.',
-  lead='Notes, automation, backends and CRM. Uncle is writing the answers for the tools a small team runs on. The first ones are on the way, and this page shows what is coming.',
+  lead='Notes, automation, backends and CRM. This is where Uncle keeps the answers for the tools a small team runs on: head to head picks, what each really costs and what it takes to leave.',
   clusters=[
    ('Head to head', 'Two tools, one job. Uncle picks one and says who should pick the other.',
     [('Notion vs Obsidian', G('notion-vs-obsidian')), ('Supabase vs Firebase', G('supabase-vs-firebase')), ('GoHighLevel vs HubSpot', G('gohighlevel-vs-hubspot'))]),
@@ -63,10 +63,10 @@ PAGES = [
  dict(url='/cancel/', name='Cancel guides', h1='How to cancel subscriptions without the runaround.',
   title='How to cancel subscriptions, step by step: SaaS Uncle',
   desc='How to cancel subscriptions for the software you no longer use. Where the button is, what you keep and what to check after. Every guide is dated.',
-  lead='Signing up takes one click. Leaving takes a search. Uncle is writing the steps for each tool, with a date, so you know they still work. The first ones are on the way.',
+  lead='Signing up takes one click. Leaving takes a search. Uncle writes the steps for each tool, with a date, so you know they still work, plus what you keep and who can get a refund.',
   clusters=[
    ('AI tools', 'Where the cancel button is, what happens to your chats and when the billing stops.',
-    [('How to cancel ChatGPT subscription', G('how-to-cancel-chatgpt'))]),
+    [('How to cancel ChatGPT subscription', G('how-to-cancel-chatgpt')), ('How to cancel Claude subscription', G('how-to-cancel-claude'))]),
    ('Design tools', 'What happens to your designs, your team and your brand kit when the plan ends.',
     [('How to cancel Canva subscription', G('how-to-cancel-canva'))])],
   checks=[('Cancel where you signed up', 'A plan bought through the App Store or Google Play is cancelled there, not on the website.'),
