@@ -16,7 +16,7 @@ PAGES = [
   lead='This is where Uncle keeps every answer about ChatGPT, Claude, Perplexity and the rest. Which plan to pay for, which one wins head to head, and what to use instead.',
   clusters=[
    ('Which plan is worth paying for', 'The free plan, the standard plan or the big one. These answers settle how much to pay, and when the upgrade earns its price.',
-    [('Is ChatGPT Plus worth it', G('is-chatgpt-plus-worth-it')), ('Claude Pro vs Max', G('claude-pro-vs-max')), ('ChatGPT Plus vs Pro', G('chatgpt-plus-vs-pro')), ('Is ChatGPT Pro worth it', G('is-chatgpt-pro-worth-it')), ('ChatGPT Plus vs Claude Pro', G('chatgpt-plus-vs-claude-pro'))]),
+    [('Is ChatGPT Plus worth it', G('is-chatgpt-plus-worth-it')), ('Claude Pro vs Max', G('claude-pro-vs-max')), ('Claude Team plan', G('claude-team-plan')), ('ChatGPT Plus vs Pro', G('chatgpt-plus-vs-pro')), ('Is ChatGPT Pro worth it', G('is-chatgpt-pro-worth-it')), ('ChatGPT Plus vs Claude Pro', G('chatgpt-plus-vs-claude-pro'))]),
    ('Head to head', 'Two names, one job. Uncle picks one and says who should pick the other.',
     [('ChatGPT vs Claude', G('chatgpt-vs-claude')), ('Claude Sonnet vs Opus', G('claude-sonnet-vs-opus')), ('Perplexity vs ChatGPT', G('perplexity-vs-chatgpt'))]),
    ('What to use instead', 'For when the tool you have stopped fitting, or the price went up.',

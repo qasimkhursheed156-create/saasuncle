@@ -19,8 +19,11 @@ def bars(cap, rows, fn=''):
 def rng(label, mn, mx, step, val):
     return '<label><span>%s</span><output></output><input type="range" min="%s" max="%s" step="%s" value="%s"></label>' % (label, mn, mx, step, val)
 
-SILO = {'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
+SILO = {'claude-team-plan': ('AI assistants', '/ai-assistants/'), 'claude-pro-vs-max': ('AI assistants', '/ai-assistants/'), 'claude-sonnet-vs-opus': ('AI assistants', '/ai-assistants/'), 'cursor-vs-claude-code': ('AI coding tools', '/ai-coding-tools/')}
 EXTRA = {
+ 'claude-team-plan': dict(
+   after={'what-it-costs-the-business': bars('A year for 5 people', [('5 Pro, yearly', 1000, '$1,000', 0), ('5 Pro, monthly', 1200, '$1,200', 0), ('5 Standard seats, yearly', 1200, '$1,200', 1), ('5 Standard seats, monthly', 1500, '$1,500', 0)], 'US web prices before tax. Uncle\u2019s starting point is in colour.')},
+   check='how-to-try-it'),
  'claude-pro-vs-max': dict(
    after={'what-each-plan-costs': bars('Price a month', [('Free', 0, '$0', 0), ('Pro', 20, '$20', 1), ('Max', 100, '$100', 0), ('Ultra', 200, '$200', 0)], 'US web prices, paid monthly. Uncle\u2019s pick is in colour.')},
    formula='<div class="tool" data-tool="wait"><h3>Work out your own number</h3>%s%s%s<p class="res" aria-live="polite"></p><p class="fn">Hours a month are counted as 4 weeks. Max costs $80 a month more than Pro.</p></div>' % (
@@ -59,7 +62,7 @@ def build(p):
         body, n = re.subn(r'<p class="formula">.*?</p>', lambda m: ex['formula'], body); assert n == 1
     pre, secs = sections(body)
     es = RC.entries(REC, guide=slug); pub = REC['guides'][slug]['published']
-    first = '<li class="pub" data-d="%s" data-rv><time datetime="%s">%s</time><p class="what">This answer was first published.</p><p class="mean"><b class="vk k1">First verdict.</b> %s, %s</p></li>' % (pub, pub, RC.day(pub), ans['pick'], ans['price'][0].lower() + ans['price'][1:])
+    first = '<li class="pub" data-d="%s" data-rv><time datetime="%s">%s</time><p class="what">This answer was first published.</p><p class="mean"><b class="vk k1">First verdict.</b> %s, %s</p></li>' % (pub[:10], pub, RC.day(pub), ans['pick'], ans['price'][0].lower() + ans['price'][1:])
     secs.append('<h2 id="history">What changed in this answer</h2><p>Every change to this page, and every change out there that touched the verdict. Newest first.</p><ol class="chg nc">%s%s%s</ol><p><a class="all" href="/updates/">See every change on the site</a></p>' % (
         RC.log_items(REC, [e for e in es if e['date'] >= pub], link=False), first, RC.log_items(REC, [e for e in es if e['date'] < pub], link=False)))
     out = []

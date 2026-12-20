@@ -94,7 +94,7 @@ def checks(r, key):
     if kind == 'guide':
         g = r['guides'][k]
         out = [(c['at'], c.get('guides', {}).get(k, 'none')) for c in r['desks'][g['desk']]['checks']]
-        return [c for c in out if c[0][:10] >= g['published'] and c[1] != 'failed']
+        return [c for c in out if c[0] >= g['published'] and c[1] != 'failed']
     ids = [k] if kind == 'desk' else list(r['desks'])
     return sorted((c['at'], 'found' if c['n'] else 'none') for i in ids for c in r['desks'][i]['checks'])
 
@@ -154,7 +154,7 @@ def pulse(r, key, row=False):
     else:
         bits = ['Last check <time datetime="%s">%s</time>.' % (cs[-1][0], utc(cs[-1][0]))] if cs else []
         if kind == 'guide':
-            s = since(r, k); n = len([c for c in cs if c[0][:10] >= s])
+            s = since(r, k); n = len([c for c in cs if c[0] >= s])
             if n: bits.append('%d check%s since %s, and the verdict held%s.' % (n, '' if n == 1 else 's', day(s), '' if n == 1 else ' every time'))
             if r['guides'][k]['fixing']: bits.append('<span class="fx">A detail is being updated.</span>')
         elif kind == 'desk':
@@ -162,6 +162,7 @@ def pulse(r, key, row=False):
         else:
             bits.append('%d desks watch %d topics.' % (len(r['desks']), sum(d['topics'] for d in r['desks'].values())))
         text = ' '.join(bits)
+        if not text: return ''   # nothing to say yet, as on a guide published since the last check
     return '<%s class="chk" data-pl="%s"%s><span class="tk" aria-hidden="true">%s</span><span class="pt">%s</span></%s>' % (
         'span' if row else 'p', key, ' data-v="row"' if row else '', ticks(r, key), text, 'span' if row else 'p')
 

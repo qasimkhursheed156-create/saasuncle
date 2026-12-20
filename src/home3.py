@@ -63,7 +63,7 @@ def stamp(cls='', ago=1, key='site'):
 
 slug = lambda a: a['href'].strip('/').split('/')[-1]
 tabs = ''.join('<button role="tab" id="t-%s" aria-controls="%s" aria-selected="%s" tabindex="%s">%s</button>' % (
-    slug(a), slug(a), 'true' if i == 0 else 'false', '0' if i == 0 else '-1', a['short']) for i, a in enumerate(ANSWERS))
+    slug(a), slug(a), 'true' if i == 0 else 'false', '0' if i == 0 else '-1', a['short']) for i, a in enumerate(ANSWERS[:3]))
 def panel(i, a):
     row = lambda k, v: '<div><dt>%s</dt><dd>%s</dd></div>' % (k, v)
     return ''.join([
@@ -73,7 +73,7 @@ def panel(i, a):
         '<p class="note"><b>One more thing from Uncle.</b> %s</p>' % a['more'],
         '<div class="pf"><a class="go" href="%s">Read the full answer%s</a><button class="cp" data-copy="#%s" aria-label="Copy link to this answer">%s<span>Copy link</span></button>%s</div>' % (a['href'], ic(IC['right']), slug(a), ic(IC['link'], 18), stamp('', 0, 'guide:' + slug(a))),
         '</div>'])
-panels = ''.join(panel(i, a) for i, a in enumerate(ANSWERS))
+panels = ''.join(panel(i, a) for i, a in enumerate(ANSWERS[:3]))
 
 chip = {'changed': ('k1', 'Verdict changed'), 'unchanged': ('k2', 'Verdict holds'), 'watching': ('k3', 'Watching')}
 def isod(d):

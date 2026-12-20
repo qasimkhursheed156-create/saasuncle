@@ -28,16 +28,23 @@ POSTS = [
          h1='Cursor vs Claude Code: which one to pay for',
          desc='Cursor is now Grok Build, and Claude costs extra there. Uncle compares prices, models, workflows and tests to show which coding tool to pay for.',
          card='Cursor is now Grok Build, and Claude costs extra there. Which one to pay for, and what to do with an old plan.'),
+    dict(src='claude-team-plan.md', slug='claude-team-plan',
+         title='Claude Team plan (Dec 2026): what it costs and who it suits',
+         h1='Claude Team plan: what it costs and who it suits',
+         desc='Standard and Premium seats, what Team adds over separate Pro accounts, what it leaves out, and a one-month way to try it before you pay for a year.',
+         card='Seat prices, what Team adds over separate Pro accounts, and a one-month way to try it.'),
 ]
 HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-tools/'), ('MCP servers', '/mcp-servers/'), ('Work software', '/work-software/'), ('Cancel guides', '/cancel/')]
 # reverse silo: one upward link in the second body section, anchor = the target's keyword
 UPLINK = {
+    'claude-team-plan': ('## If this is you', None),
     'claude-pro-vs-max': ('## What changed this autumn', 'Still deciding which [AI assistant](/ai-assistants/) to pay for in the first place? Uncle keeps those answers on one page.'),
     'claude-sonnet-vs-opus': ('## The four Claude models, in one line each', 'Choosing between Claude and another [AI assistant](/ai-assistants/)? Uncle keeps those answers on one page.'),
     'cursor-vs-claude-code': ('## What happened to Cursor in 2026', 'These two are not the only options. If you are still choosing an [AI coding assistant](/ai-coding-tools/), Uncle keeps the rest of the answers on one page.'),
 }
 def uplink(md, slug):
     h, sent = UPLINK[slug]
+    if sent is None: return md   # this guide carries its own upward link
     m = re.search(re.escape(h) + r'\n\n[^\n]+\n', md)
     assert m, slug
     return md[:m.end()] + '\n' + sent + '\n' + md[m.end():]

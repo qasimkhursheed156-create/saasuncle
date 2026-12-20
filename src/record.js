@@ -9,7 +9,7 @@ const gap=t=>Math.round((new Date(new Date().toDateString())-new Date(t.toDateSt
 const when=t=>{const n=gap(t);return (n===0?'today':n===1?'yesterday':n===-1?'tomorrow':t.getDate()+' '+MON[t.getMonth()]+(t.getFullYear()!==new Date().getFullYear()?' '+t.getFullYear():''))+' at '+clock(t)};
 const inn=t=>{const m=Math.max(0,Math.round((t-Date.now())/6e4));return m<2?'any minute now':m<60?'in '+m+' min':'in '+Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
 const cks=key=>{const[k,id]=key.split(':');
-  if(k==='guide'){const g=R.guides[id];if(!g)return[];return R.desks[g.desk].checks.map(c=>[c.at,(c.guides||{})[id]||'none']).filter(c=>c[0].slice(0,10)>=g.published&&c[1]!=='failed')}
+  if(k==='guide'){const g=R.guides[id];if(!g)return[];return R.desks[g.desk].checks.map(c=>[c.at,(c.guides||{})[id]||'none']).filter(c=>c[0]>=g.published&&c[1]!=='failed')}
   return (k==='desk'?[id]:Object.keys(R.desks)).filter(i=>R.desks[i]).flatMap(i=>R.desks[i].checks.map(c=>[c.at,c.n?'found':'none'])).sort()};
 const next=key=>{if(R.feed!=='desks')return null;const[k,id]=key.split(':'),ids=k==='guide'?[R.guides[id].desk]:k==='desk'?[id]:Object.keys(R.desks),now=Date.now();let b=null;
   ids.forEach(i=>R.desks[i].runs.forEach(r=>{const[h,m]=r.split(':'),t=new Date();t.setUTCHours(+h,+m,0,0);if(t<=now)t.setUTCDate(t.getUTCDate()+1);if(!b||t<b)b=t}));return b};
@@ -27,7 +27,7 @@ const paint=()=>{
     let s;
     if(p.dataset.v==='row'){s=when(last);s=s[0].toUpperCase()+s.slice(1)}
     else{s='Last check '+when(last)+'.';
-      if(k==='guide'){const g=R.guides[id],n=c.filter(x=>x[0].slice(0,10)>=g.since).length;
+      if(k==='guide'){const g=R.guides[id],n=c.filter(x=>x[0]>=g.since).length;
         if(n)s+=' '+n+' check'+(n===1?'':'s')+' since '+dd(g.since)+', and the verdict held'+(n===1?'':' every time')+'.';
         if(g.fixing)s+=' <span class="fx">A detail is being updated.</span>'}
       else if(k==='desk')s+=' '+R.desks[id].topics+' topics watched here.';

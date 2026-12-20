@@ -73,6 +73,7 @@ def footer():
 
 # ---------------- content ----------------
 ANSWERS = [
+] + [
     dict(q='Is Claude Max worth it over Pro?', short='Claude Pro or Max?', pick='Stay on Pro', price='$20 a month', mark='good',
          href='/guides/claude-pro-vs-max/',
          why='Pro and Max run the same models and tools. Max only buys more room.',
@@ -94,6 +95,12 @@ ANSWERS = [
 ]
 
 # what changed out there now lives in the record, with every other date
+ANSWERS.append(dict(q='Is the Claude Team plan right for my team?', short='Claude Team plan?', pick='Team Standard, monthly first', price='$25 a seat a month', mark='good',
+         href='/guides/claude-team-plan/',
+         why='It is the same Claude, with one bill, one admin screen and single sign-on.',
+         catch='At least 2 seats, card payment only, and no audit logs or SCIM.',
+         out='Easy on monthly billing. A yearly plan is paid up front.',
+         more='Before you buy seats for everyone, count who would use it every week. An unused seat is the most common waste on a team plan.'))
 CHANGES = [(RC.day(e['date']), e['what'], e['effect'], e['mean'], RC.href(REC, e)) for e in RC.entries(REC, kind='vendor')]
 
 SKIPS = [
