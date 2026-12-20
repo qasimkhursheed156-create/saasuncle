@@ -29,7 +29,6 @@ $$('[data-cp]').forEach(b=>b.addEventListener('click',()=>{const u=location.orig
 '''
 CSS = h3['CSS'] + XCSS
 JS = open('hub.js').read().replace('__IDX__', json.dumps(h3['idx'], ensure_ascii=False, separators=(',', ':'))) + h3['RJS'] + XJS
-nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == URL else '', t) for t, h in [('Guides', '/guides/'), ('How it works', '/#tabs'), ('What changed', URL), ('About', '/about/')])
 logo = g['lockup'](32, 22)
 
 desks = REC['desks']
@@ -42,7 +41,7 @@ ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', 'name': 'What changed', 'description': DESC, 'url': 'https://saasuncle.com' + URL, 'dateModified': RC.modified(REC, URL)},
     {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://saasuncle.com/'}, {'@type': 'ListItem', 'position': 2, 'name': 'What changed', 'item': 'https://saasuncle.com' + URL}]}]}
 
-page = '''<!doctype html>
+SHELL = '''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -51,8 +50,7 @@ page = '''<!doctype html>
 <meta name="description" content="%(desc)s">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://saasuncle.com%(url)s">
-<link rel="alternate" type="application/atom+xml" title="SaaS Uncle: what changed" href="/updates/feed.xml">
-<meta property="og:title" content="%(title)s">
+%(head)s<meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saasuncle.com%(url)s">
@@ -64,7 +62,7 @@ page = '''<!doctype html>
 <style>%(css)s</style>
 </head>
 <body>
-<a class="skipl" href="#main">Skip to the changes</a>
+<a class="skipl" href="#main">%(skip)s</a>
 <header id="hd"><div class="wrap hd">
 <a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a>
 <nav class="nv" aria-label="Main">%(nav)s</nav>
@@ -75,7 +73,41 @@ page = '''<!doctype html>
 </div></div></header>
 
 <main id="main">
-<section class="wrap hh">
+%(main)s</main>
+
+<footer class="wrap ft"><div class="fi">
+<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing. The checks are automated, and a person approves every change to an answer.</p></div>
+<nav aria-label="Topics">%(topics)s</nav>
+<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/updates/">What changed</a><a href="/#skip">Skip list</a></nav>
+<nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
+</div><p class="cr"><span>2026 SaaS Uncle</span><span>%(foot)s</span></p></footer>
+
+<dialog id="sd" aria-label="Search"><div class="sdi">
+<div class="sr">%(isearch)s<input id="sq" type="search" placeholder="Search answers, changes and the skip list" autocomplete="off" aria-controls="sl" aria-label="Search"><button class="x" data-close aria-label="Close search">%(iclose)s</button></div>
+<ul id="sl" role="listbox" aria-label="Results"></ul>
+<p class="sh2"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+</div></dialog>
+<dialog id="md" aria-label="Menu"><div class="mdi">
+<div class="mt"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><button class="x" data-close aria-label="Close menu">%(iclose)s</button></div>
+<nav aria-label="Menu">%(nav)s</nav>
+<a class="btn" href="/#answers">Get the answers%(iright)s</a>
+</div></dialog>
+<script>%(js)s</script>
+</body>
+</html>
+'''
+
+def shell(title, desc, url, ld, css, js, main, skip, head=''):
+    """The page frame every newer page shares: header, footer, search and menu."""
+    nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == url else '', t) for t, h in [('Guides', '/guides/'), ('How it works', '/#tabs'), ('What changed', '/updates/'), ('About', '/about/')])
+    page = SHELL % dict(title=H.escape(title), desc=H.escape(desc), url=url, ld=json.dumps(ld, ensure_ascii=False), css=css, js=js, logo=logo, nav=nav, main=main, skip=skip, head=head,
+                        isearch=ic(IC['search']), imenu=ic(IC['menu'], 24), iright=ic(IC['right']), iclose=ic(IC['close'], 24), foot=RC.footline(REC),
+                        topics=''.join('<a href="%s">%s</a>' % (h, t) for t, h in HUBS))
+    txt = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', page, flags=re.S)
+    assert not any(c in txt for c in ['\u2014', '\u2013', '!']), 'banned char'
+    return h3['glue'](page)
+
+MAIN = '''<section class="wrap hh">
 <h1><span class="ln"><span>What changed.</span></span></h1>
 <p class="lead">Software changes its prices, its plans and even its name every few weeks. This is the record of what moved, what it did to each verdict, and when every topic was last checked.</p>
 <div class="hc">%(stamp)s</div>
@@ -106,40 +138,15 @@ page = '''<!doctype html>
 <section class="wrap end"><div class="et" data-rv><h2>We keep up so you can decide.</h2>
 <p class="lead">Every answer names one pick, the price, the catch and the way out. Each one is dated and checked again.</p>
 <p><a class="btn" href="/guides/">See all the answers%(iright)s</a></p></div><div class="bu" data-rv>%(ufull)s</div></section>
-</main>
-
-<footer class="wrap ft"><div class="fi">
-<div class="fa"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><p>We keep up so you can decide. Every answer is dated. Sponsored listings will always be labelled. Uncle is a drawing. The checks are automated, and a person approves every change to an answer.</p></div>
-<nav aria-label="Topics">%(topics)s</nav>
-<nav aria-label="Answers"><a href="/guides/">Guides</a><a href="/updates/" aria-current="page">What changed</a><a href="/#skip">Skip list</a></nav>
-<nav aria-label="Company"><a href="/about/">About</a><a href="/about/#check">How we check</a><a href="/about/#money">How we make money</a></nav>
-</div><p class="cr"><span>2026 SaaS Uncle</span><span>%(foot)s</span></p></footer>
-
-<dialog id="sd" aria-label="Search"><div class="sdi">
-<div class="sr">%(isearch)s<input id="sq" type="search" placeholder="Search answers, changes and the skip list" autocomplete="off" aria-controls="sl" aria-label="Search"><button class="x" data-close aria-label="Close search">%(iclose)s</button></div>
-<ul id="sl" role="listbox" aria-label="Results"></ul>
-<p class="sh2"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
-</div></dialog>
-<dialog id="md" aria-label="Menu"><div class="mdi">
-<div class="mt"><a class="logo" href="/" aria-label="SaaS Uncle home">%(logo)s</a><button class="x" data-close aria-label="Close menu">%(iclose)s</button></div>
-<nav aria-label="Menu">%(nav)s</nav>
-<a class="btn" href="/#answers">Get the answers%(iright)s</a>
-</div></dialog>
-<script>%(js)s</script>
-</body>
-</html>
-''' % dict(title=H.escape(TITLE), desc=H.escape(DESC), url=URL, ld=json.dumps(ld, ensure_ascii=False), css=CSS, js=JS, logo=logo, nav=nav,
-           isearch=ic(IC['search']), imenu=ic(IC['menu'], 24), iright=ic(IC['right']), iclose=ic(IC['close'], 24),
-           stamp=RC.stamp(REC, 'site', 'tilt'), pulse=RC.pulse(REC, 'site'), foot=RC.footline(REC), ndesks=len(desks), twice=twice, board=board,
+''' % dict(iright=ic(IC['right']),
+           stamp=RC.stamp(REC, 'site', 'tilt'), pulse=RC.pulse(REC, 'site'), ndesks=len(desks), twice=twice, board=board,
            opts=''.join('<option value="%s">%s</option>' % (k, d['name']) for k, d in desks.items()),
            log=RC.log_items(REC, REC['log'], copy='page', icon=ic(IC['link'], 18), names=h3['NAMES']),
            steps=''.join('<li data-rv style="--d:%dms"><h3><span class="num">%d</span>%s</h3><p>%s</p></li>' % (i * 60, i + 1, t, b) for i, (t, b) in enumerate(steps)),
-           ufull=g['ufull'](300, 'good', label='Uncle, standing with his hands in his pockets'),
-           topics=''.join('<a href="%s">%s</a>' % (h, t) for t, h in HUBS))
-txt = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', page, flags=re.S)
-assert not any(c in txt for c in ['\u2014', '\u2013', '!']), 'banned char'
+           ufull=g['ufull'](300, 'good', label='Uncle, standing with his hands in his pockets'))
+page = shell(TITLE, DESC, URL, ld, CSS, JS, MAIN, 'Skip to the changes', '<link rel="alternate" type="application/atom+xml" title="SaaS Uncle: what changed" href="/updates/feed.xml">\n')
 os.makedirs(OUT + URL, exist_ok=True)
-open(OUT + URL + 'index.html', 'w').write(h3['glue'](page))
+open(OUT + URL + 'index.html', 'w').write(page)
 
 # the feed, for people and tools that want the changes without visiting
 x = lambda s: H.escape(H.unescape(s), quote=False)

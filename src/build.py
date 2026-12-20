@@ -14,7 +14,7 @@ sys.path.insert(0, SRC)   # so every step can import record.py, the one source f
 
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(os.path.join(SRC, 'static'), OUT)
-for step in ('blog_export.py', 'guide3.py', 'hubs.py', 'updates.py'):
+for step in ('blog_export.py', 'guide3.py', 'hubs.py', 'updates.py', 'browse.py'):
     runpy.run_path(os.path.join(SRC, step), run_name='build')
 
 pages = [os.path.join(r, f) for r, _, fs in os.walk(OUT) for f in fs if f.endswith('.html')]
