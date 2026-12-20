@@ -38,7 +38,9 @@ A guide keeps these parts: the short answer with Why, The catch and The way out;
 - When a fact on a live guide changes, log it in the same pull request with `python src/record.py log`. Use `--kind vendor` for a change out there and `--kind page` for an edit to our page.
 - Change a pick only when the evidence changes the verdict, and say "Verdict changed" in the title.
 - Run `python src/build.py` before you open the request. It must end with "Built N pages".
-- Do not remove `noindex`, add tracking, add sponsored content or touch `src/static/CNAME` unless the owner asks.
+- The site is open to search engines (owner's decision, 21 December 2026). `src/seo.py` is the last build step and the only place that sets the robots tag, social tags and sitemap contents. The 404 page and any hub with no published guide stay `noindex` until they have one. Do not put `noindex` back on other pages unless the owner asks.
+- `src/seo.py` stops the build when an indexable page has a title over 65 characters, a description outside 70 to 160, a wrong canonical, a duplicate title or description, or a broken internal link. Fix the page, do not loosen the check.
+- Do not add tracking, add sponsored content or touch `src/static/CNAME` unless the owner asks.
 - Do not edit the old files in the repo root outside `src/`.
 
 ## Dates and the record

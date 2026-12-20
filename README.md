@@ -77,7 +77,7 @@ Settings, then Collaborators, then Add people. A collaborator can review, merge 
 
 ## House rules
 
-- Every page carries `noindex` until the owner decides to remove it.
+- Pages are open to search engines. `src/seo.py` runs last in the build and sets the robots tag, share image, social tags and sitemap. The 404 page and hubs with no published guide stay `noindex` until a guide is published under them.
 - Nothing sponsored goes on the site without a label.
 - `CLAUDE.md` holds the voice and evidence rules. They apply to people and to AI agents alike.
 
