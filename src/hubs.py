@@ -67,8 +67,8 @@ PAGES = [
   desc='How to cancel subscriptions for the software you no longer use. Where the button is, what you keep and what to check after. Every guide is dated.',
   lead='Signing up takes one click. Leaving takes a search. Uncle writes the steps for each tool, with a date, so you know they still work, plus what you keep and who can get a refund.',
   clusters=[
-   ('AI tools', 'Where the cancel button is, what happens to your chats and when the billing stops.',
-    [('How to cancel ChatGPT subscription', G('how-to-cancel-chatgpt')), ('How to cancel Claude subscription', G('how-to-cancel-claude'))]),
+   ('AI tools', 'Where the cancel button is, what happens to your chats and apps, and when the billing stops.',
+    [('How to cancel ChatGPT subscription', G('how-to-cancel-chatgpt')), ('How to cancel Claude subscription', G('how-to-cancel-claude')), ('How to cancel Base44 subscription', G('how-to-cancel-base44'))]),
    ('Design tools', 'What happens to your designs, your team and your brand kit when the plan ends.',
     [('How to cancel Canva subscription', G('how-to-cancel-canva'))])],
   checks=[('Cancel where you signed up', 'A plan bought through the App Store or Google Play is cancelled there, not on the website.'),
