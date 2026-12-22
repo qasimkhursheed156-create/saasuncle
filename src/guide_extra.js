@@ -28,7 +28,7 @@ $$('[data-tool=wait]').forEach(t=>{const [a,b,c]=$$('input',t),o=$$('output',t),
   const run=()=>{const h=a.value*b.value*4,v=h*c.value;o[0].textContent=a.value;o[1].textContent=(+b.value)+(b.value==1?' hour':' hours');o[2].textContent=money(c.value);
     res.innerHTML='You lose about <b>'+(Math.round(h*10)/10)+' hours a month</b>. That is <b>'+money(v)+'</b> of time against an $80 upgrade.<span class="pick"><span>'+(v>80?'Max is the easy call':'Stay on Pro')+'</span></span>'};
   [a,b,c].forEach(i=>i.addEventListener('input',run));run()});
-$$('[data-tool=four]').forEach(t=>{const bs=$$('.qs button',t),res=$('.res',t),R=['Sonnet 5.5 at low or medium effort','Sonnet 5.5 at high effort, or Opus 5.5 at medium','Opus 5.5'];
+$$('[data-tool=four]').forEach(t=>{const bs=$$('.qs button',t),res=$('.res',t),R=['Sonnet 5.6 at low or medium effort','Sonnet 5.6 at high effort, or Opus 5.6 at medium','Opus 5.6'];
   const run=()=>{const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;res.innerHTML='<b>'+n+' yes '+(n===1?'answer':'answers')+'.</b> Use:<span class="pick"><span>'+R[Math.min(n,2)]+'</span></span>'};
   bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');run()}));run()});
 $$('[data-tool=claude]').forEach(t=>{const a=$('input',t),o=$('output',t),res=$('.res',t);

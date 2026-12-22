@@ -8,7 +8,7 @@ One thing first. Cursor is now called Grok Build. SpaceX bought it in August, an
 
 | Option | Price | What you get | Uncle’s verdict |
 | --- | --- | --- | --- |
-| Claude Code on Claude Pro | $20 a month, or $17 a month yearly | Anthropic’s coding agent in your terminal, VS Code, JetBrains, desktop app and browser. Opus 5.5 and Sonnet 5.5 included in your plan’s limits | Good pick. The most Claude for the money |
+| Claude Code on Claude Pro | $20 a month, or $17 a month yearly | Anthropic’s coding agent in your terminal, VS Code, JetBrains, desktop app and browser. Opus 5.6 and Sonnet 5.6 included in your plan’s limits | Good pick. The most Claude for the money |
 | Old Cursor Pro, Pro+ or Ultra plan | $20, $60 or $200 a month | The editor, plus $20, $70 or $400 of Claude, Gemini or GPT use each month at API prices | Good pick if you have it. Switching away cannot be undone |
 | Grok Build Premium (new) | $30 a month | The editor, Grok and Composer models, cloud agents. Claude costs extra at API prices from the first request | Not sure. Fine if you mostly use Grok models |
 | Grok Build Plus (new) | $8 a month | The editor with Grok and Composer models only. No Claude | Skip it if you want Claude. A cheap try if you do not |
@@ -19,7 +19,7 @@ One thing first. Cursor is now called Grok Build. SpaceX bought it in August, an
 
 **The way out.** Easy. Claude Pro is monthly, so you can stop at the end of any month. Claude Code also installs as an extension inside Grok Build and VS Code, so you can keep your editor and add it.
 
-Checked against [claude.com/pricing](https://claude.com/pricing), the [Claude Code docs](https://code.claude.com/docs/en/overview), [grok.com/pricing](https://grok.com/pricing) and the [Grok Build models and pricing docs](https://docs.grok.com/build/agents-window/models-and-pricing) on 17 December 2026.
+Checked against [claude.com/pricing](https://claude.com/pricing), the [Claude Code docs](https://code.claude.com/docs/en/overview), [grok.com/pricing](https://grok.com/pricing) and the [Grok Build models and pricing docs](https://docs.grok.com/build/agents-window/models-and-pricing).
 
 ## What happened to Cursor in 2026
 
@@ -29,7 +29,7 @@ Most “Cursor vs Claude Code” pages on Google were written before this. Read 
 | --- | --- |
 | 7 Dec 2026 | @Cursor mentions in Slack, GitHub and other apps became @Build |
 | 30 Nov 2026 | Cursor was renamed Grok Build. The Cursor desktop app became the Grok Build desktop app, and the Cursor CLI merged into the grok command |
-| 25 Nov 2026 | OpenAI’s extended deadline for supplying models to Cursor passed. GPT models may still show in the picker, with no promise how long |
+| 25 Nov 2026 | OpenAI’s extended deadline for supplying models to Cursor passed. GPT models are still on the vendor’s price list as of 22 December 2026, with no end date given |
 | 12 Oct 2026 | The X Subscription launched. It bundles X, Grok and Cursor. New plans stop including Claude, GPT and Gemini use in the price |
 | 14 Aug 2026 | SpaceX closed its purchase of Cursor, reported at $60 billion |
 
@@ -54,8 +54,8 @@ The gap is narrower than it was. Claude Code now runs in VS Code, JetBrains, a d
 | --- | --- | --- |
 | Made by | Anthropic | SpaceX (SpaceXAI) |
 | What it is | Coding agent | AI code editor, a fork of VS Code, with agents |
-| Where it runs | Terminal, VS Code, JetBrains, desktop app, browser, iPhone and Android app | Desktop editor, terminal (grok), cloud agents, web, iPhone app |
-| Models | Claude only: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 | Grok 4.7, 4.6, 4.5 and Composer 2.5 included. Claude and Gemini at extra cost |
+| Where it runs | Terminal, VS Code, JetBrains, desktop app, browser, iPhone and Android app | Desktop editor, terminal (grok), cloud agents, web, iPhone app, Android app in beta |
+| Models | Claude only: Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 | Grok 4.7, 4.6, 4.5 and Composer 2.5 included. Claude, Gemini and GPT at extra cost |
 | Tab autocomplete | No | Yes, its best-known feature |
 | How you review changes | Diffs in the desktop app or your IDE, or the finished commit | Inline diffs, accepted line by line |
 | Runs on its own for long tasks | Yes, including scheduled and cloud tasks | Yes, through cloud agents on Premium and up |
@@ -76,8 +76,8 @@ There is no separate Claude Code price. It comes with every paid Claude plan and
 | Pro | $20 a month, or $200 a year | The baseline, with a 5-hour and a weekly limit |
 | Max | $100 a month | 5 times Pro, every 5 hours and every week |
 | Ultra | $200 a month | 10 times Pro every week. No 5-hour limit once verified |
-| Team | $25 a seat a month, or $20 yearly. Premium seats $125, or $100 yearly | 2 to 150 seats. Premium seats get more usage, plus $500 of pooled credits per team |
-| API | Pay per token | Opus 5.5 at $4 / $20 per million tokens, Sonnet 5.5 at $2 / $10 |
+| Team | $25 a seat a month, or $20 yearly. Premium seats $125, or $100 yearly | 2 to 150 seats. Premium seats get more usage, plus up to $500 a month of pooled API credits per team |
+| API | Pay per token | Opus 5.6 at $4 / $20 per million tokens, Sonnet 5.6 at $2 / $10 |
 
 When you hit a limit, you can wait for the reset, switch on usage credits at API rates, or upgrade. Our [Claude Pro vs Max](/guides/claude-pro-vs-max/) guide has the full detail.
 
@@ -111,7 +111,7 @@ Switching to The X Subscription is optional and permanent. Support cannot bring 
 
 This is where the two split for anyone who codes with Claude.
 
-- **In Claude Code,** Opus 5.5 and Sonnet 5.5 run inside your plan’s allowance. On Pro you pay $20 and stop when the limit hits, unless you turn on credits.
+- **In Claude Code,** Opus 5.6 and Sonnet 5.6 run inside your plan’s allowance. On Pro you pay $20 and stop when the limit hits, unless you turn on credits.
 - **In Grok Build Premium,** you pay $30 for the plan, then every Claude token at API list price.
 
 A Cursor Pro user who spent $20 a month on Claude now pays $50 on Premium: $30 for the plan and $20 for the tokens. A heavy user spends far more. One Claude Code user priced a month of their own work on the $20 Pro plan at API rates and got about $824. ([asuwa.link](https://asuwa.link/blog/is-claude-pro-a-good-deal/)) In Grok Build, that same use would be billed in full.
@@ -120,20 +120,20 @@ SpaceX itself says it plainly: if most of your use is on third-party models, the
 
 ## Models: one family or many
 
-**Claude Code** runs Claude models only. You get Opus 5.5 by default on every paid plan, Sonnet 5.5 for lighter work, Haiku 5.5 for quick jobs, and Fable 5.2 on Max and Ultra or on credits. The upside is that the tool and the model are built by the same company, and new Claude models land there first. Through company accounts it can also run on Amazon Bedrock and Google Cloud Vertex AI.
+**Claude Code** runs Claude models only. You get Opus 5.6 by default on Pro, Max, Ultra and Team since 21 December 2026, Sonnet 5.6 for lighter work, Haiku 5.5 for quick jobs, and Fable 5.2 on Max and Ultra or on credits. The upside is that the tool and the model are built by the same company, and new Claude models land there first. Through company accounts it can also run on Amazon Bedrock and Google Cloud Vertex AI.
 
 **Grok Build** gives you more names in the menu:
 
 - **Included in your plan:** Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5
-- **At extra cost on Premium and up:** Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and several Gemini models
-- **Uncertain:** GPT models. OpenAI said it would stop supplying Cursor, then extended the deadline, and that deadline has passed. Do not plan around them
+- **At extra cost on Premium and up:** Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and several Gemini models
+- **Also at extra cost, with no end date given:** GPT models. They are on the vendor’s price list at API list price as of 22 December 2026. OpenAI said it would stop supplying Cursor, and its extended deadline passed on 25 November, so do not plan around them
 
 If you want to switch models every hour, Grok Build gives you more choice. If you want Claude, Claude Code gives you more Claude for less.
 
 ## How each one finds its way around your code
 
 - **Grok Build** keeps an index of your whole workspace running all the time. It also follows the files you have open and the ones you pin. Context is ready, but it is curated.
-- **Claude Code** searches your repository when it needs to, the way an engineer would, and opens what is relevant. It reads a CLAUDE.md file at the start of every session for your conventions and commands, and it builds its own memory as it works. Opus 5.5 and Sonnet 5.5 can hold up to 1M tokens.
+- **Claude Code** searches your repository when it needs to, the way an engineer would, and opens what is relevant. It reads a CLAUDE.md file at the start of every session for your conventions and commands, and it builds its own memory as it works. Opus 5.6 and Sonnet 5.6 can hold up to 1M tokens.
 
 The practical difference: Claude Code works the same in any folder, over SSH or in CI with no setup. It spends some of its budget finding its way each session, which a good CLAUDE.md file cuts down.
 
@@ -206,7 +206,7 @@ If you signed up for Cursor to use Claude, it was a fair call at the time. The p
 | Entry seat | Team Standard: $25 a month, or $20 yearly | $30 a seat (Plus is not available to teams) |
 | Heavier seat | Team Premium: $125 a month, or $100 yearly | $100 or $200 a seat |
 | Third-party model use | Not applicable, Claude is included | API list price plus $0.25 per million tokens |
-| Shared credits | $500 pooled across the team | None stated |
+| Shared credits | Up to $500 a month of API credits, pooled across the team | None stated |
 | Admin | SSO, central billing, usage controls | SSO, central billing, usage analytics |
 
 A team of 10 on Claude Team Standard pays $200 to $250 a month for Claude Code. The same team on Grok Build pays $300 a month before any Claude usage.
@@ -232,8 +232,8 @@ Do not decide on a two-hour trial. Both tools take a few days to get used to.
 
 - **OpenAI Codex.** The closest rival to Claude Code: a terminal and cloud coding agent included with ChatGPT plans.
 - **GitHub Copilot.** Works inside VS Code, Visual Studio and JetBrains, with an agent mode and model choice.
-- **Windsurf.** Another AI editor built on VS Code, the nearest like-for-like alternative to Cursor.
-- **Gemini CLI.** Google’s terminal agent, with a free tier, if your budget is tight.
+- **Devin Desktop (Windsurf until 2 June 2026).** Another AI editor built on VS Code, the nearest like-for-like alternative to Cursor.
+- **Antigravity CLI.** Google’s terminal agent. It replaced Gemini CLI for free users on 18 June 2026. Free use has a weekly quota, and Google AI Pro raises it.
 
 Check each one’s current price before you buy. This market changes monthly.
 
@@ -263,7 +263,7 @@ Yes. Anthropic kept supplying Claude. On new plans it needs Premium ($30 a month
 No. It needs a paid Claude plan from $20 a month, or an API account where you pay per token.
 
 **Which is cheaper?**\
-For Claude models, Claude Code. $20 a month covers Opus 5.5 and Sonnet 5.5 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude.
+For Claude models, Claude Code. $20 a month covers Opus 5.6 and Sonnet 5.6 within limits. For an editor with any agent at all, Grok Build Plus at $8 a month is cheaper, but it has no Claude.
 
 **Which is better for beginners?**\
 Grok Build. You see every change in a familiar editor. Claude Code assumes you know what to ask for and can read what it did.
@@ -281,7 +281,7 @@ Yes. Install the Claude Code extension. It shows diffs in the editor and shares 
 Yes, natively through PowerShell or CMD, and through WSL. Installing Git for Windows lets it use Bash.
 
 **Can either tool use any model?**\
-Grok Build offers Grok, Composer, Claude and Gemini. GPT access is uncertain after OpenAI’s cutoff. Claude Code runs Claude models only.
+Grok Build offers Grok, Composer, Claude and Gemini. GPT models are on its price list at API list price as of 22 December 2026, with no end date given. Claude Code runs Claude models only.
 
 **What happens to my old Cursor plan?**\
 Nothing for now. SpaceX says it will move remaining users at some point with advance notice. If you switch yourself, you cannot come back.

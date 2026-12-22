@@ -52,8 +52,8 @@ EXTRA = {
        rng('Times a week the limit stops you', 0, 10, 1, 3), rng('Time lost each time', 0, 3, 0.25, 1), rng('What an hour of your work is worth', 0, 200, 5, 50)),
    check='the-one-week-test'),
  'claude-sonnet-vs-opus': dict(
-   after={'the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job': bars('Cost of the same five builds, at API prices', [('Sonnet 5.5', 118.33, '$118.33', 0), ('Opus 5.5', 107.67, '$107.67', 1)], 'Opus also finished in 370 minutes against 524. One tester, five builds.'),
-          'the-four-claude-models-in-one-line-each': bars('API price per million output tokens', [('Fable 5.2', 40, '$40', 0), ('Opus 5.5', 20, '$20', 1), ('Sonnet 5.5', 10, '$10', 0), ('Haiku 5.5', 0.5, 'From $0.50', 0)])},
+   after={'the-price-trap-cheaper-per-token-is-not-always-cheaper-per-job': bars('Cost of the same five builds, at API prices', [('Sonnet 5.5', 118.33, '$118.33', 0), ('Opus 5.5', 107.67, '$107.67', 1)], 'Opus also finished in 370 minutes against 524. One tester, five builds, on the 5.5 models.'),
+          'the-four-claude-models-in-one-line-each': bars('API price per million output tokens', [('Fable 5.2', 40, '$40', 0), ('Opus 5.6', 20, '$20', 1), ('Sonnet 5.6', 10, '$10', 0), ('Haiku 5.5', 0.5, 'From $0.50', 0)])},
    tool=('a-simple-way-to-pick-every-time', '<div class="tool" data-tool="four"><h3>Try it on the task in front of you</h3><div class="qs">%s</div><p class="res" aria-live="polite"></p></div>' % ''.join(
        '<button type="button" aria-pressed="false"><i>%s</i><span>%s</span></button>' % (TICK, q) for q in [
         'The goal is vague, or it needs a decision before any work', 'It will touch more than a handful of files or systems', 'It will run for a long time without me checking in', 'A mistake would be expensive or embarrassing'])),

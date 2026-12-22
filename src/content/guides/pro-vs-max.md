@@ -12,20 +12,22 @@ Move to Max at $100 a month only if the 5-hour limit stops you more than twice a
 | Max | $100 a month, monthly only | 5 times Pro, every 5 hours and every week | Not sure. Worth it if the 5-hour wall stops your work several times a week |
 | Ultra | $200 a month, monthly only | 10 times Pro every week. No 5-hour limit once your account is verified | Skip it, unless Max’s weekly limit runs out on you |
 
-**Why Pro.** Pro and Max run the same models and the same tools: Opus 5.5, Sonnet 5.5, Haiku 5.5, Claude Code, Research and Projects. Max buys more room. The Claude you talk to is the same.
+**Why Pro.** Pro and Max run the same models and the same tools: Opus 5.6, Sonnet 5.6, Haiku 5.5, Claude Code, Research and Projects. Max buys more room. The Claude you talk to is the same.
 
 **The catch.** Pro’s 5-hour window fills fast in long Claude Code sessions. Fable 5.2, Anthropic’s top model, costs extra on Pro.
 
 **The way out.** Easy. Max and Ultra bill monthly, so you can step back down at the end of any month. Pro can bill monthly too. If you cancel, the plan runs to the end of the period you paid for.
 
-Checked against [claude.com/pricing](https://claude.com/pricing) and Anthropic’s help center on 17 December 2026. Prices are US web prices before tax. App store prices can differ.
+Checked against [claude.com/pricing](https://claude.com/pricing) and Anthropic’s help center. Prices are US web prices before tax. App store prices can differ.
 
 ## What changed this autumn
 
-Three changes since September decide this question. Many guides were written before them, so check the date on anything you read.
+A few changes since September decide this question. Many guides were written before them, so check the date on anything you read.
 
 | Date | What changed | What it means for you |
 | --- | --- | --- |
+| 21 Dec 2026 | Opus 5.6 and Sonnet 5.6 reached every paid plan, at the same API prices as the 5.5 models | Pro and Max still run the same models. No reason to upgrade |
+| 21 Dec 2026 | Claude 3D Builds launched in beta on Pro, Max and Ultra | Max and Ultra get nothing extra here |
 | 9 Nov 2026 | Fable 5.2 became available on Pro through usage credits | Pro users can try Anthropic’s top model, but pay per use |
 | 30 Oct 2026 | Max 5x was renamed Max. Max 20x was renamed Ultra. Verified Ultra accounts lost the 5-hour limit | Prices stayed at $100 and $200. Any guide that says “Max costs $100 or $200” is out of date |
 | 22 Sep 2026 | Opus 5.5 reached Pro and Max at no extra cost | The strongest everyday model is on the $20 plan. One big reason to upgrade went away |
@@ -47,11 +49,12 @@ If you chose Max 20x earlier this year, that was a fair call at the time. You ar
 
 Most of what people pay for is already in Pro. Both plans include:
 
-- Opus 5.5, Sonnet 5.5 and Haiku 5.5
+- Opus 5.6, Sonnet 5.6 and Haiku 5.5
 - Claude Code in the terminal, the desktop app, the web and your editor
 - Research, Projects and handing off or scheduling tasks
-- Claude in Chrome and Claude for Microsoft 365
-- Claude Data, Sheets and Whiteboards (beta) and Claude Science
+- Claude in Chrome, Claude for Microsoft 365 and Claude Duet. Duet shares your plan’s limits and is not yet offered where the plan is billed in the UK, Switzerland or the EEA
+- Claude Data, Sheets, Whiteboards and Claude Science
+- Claude 3D Builds (beta), which designs 3D models you can export for printing. On Pro, Max and Ultra since 21 December 2026
 - Usage credits, so you can keep working past a limit
 
 So the question is only about room. How often does the limit stop you, and what does the wait cost you?
@@ -88,7 +91,7 @@ Every paid plan has two meters. You can see both under Settings > Usage.
 
 A few rules decide how fast the meters fill:
 
-- **One pool for everything.** Claude on the web, the desktop app, the phone app, Claude Code and Cowork all draw from the same allowance.
+- **One pool for everything.** Claude on the web, the desktop app, the phone app, Claude Code and Cowork all draw from the same allowance. Home screen widgets do too. They are in beta on Pro, Max and Ultra since 14 December 2026, and each answer a widget gets from Claude counts even with the app closed, up to 30 a day per widget on each device.
 - **There is no fixed message count.** Anthropic says usage depends on message length, file length, conversation length, the model and the feature you use. Older guides quote about 45 short messages per 5 hours on Pro. Anthropic does not publish a number now, so treat that figure as a rough memory.
 - **Long chats cost more.** Every new message rereads the whole conversation. A 200-message thread costs far more per reply than a fresh chat.
 - **Bigger models cost more.** Opus fills the meter faster than Sonnet. Fable fills it faster still.
@@ -100,7 +103,7 @@ This is why “5 times Pro” cannot be turned into a message count. It means fi
 
 You do not have to stop or upgrade. Pro, Max and Ultra can all switch on usage credits and keep working at pay-as-you-go rates.
 
-- **Turn them on** in Settings > Usage. If you subscribed through the iPhone or Android app, set them up on the web.
+- **Turn them on** in Settings > Usage. If you subscribed through the iPhone or Android app, you can buy credits and set a spend limit in the app where in-app purchases are available.
 - **You pay standard API rates,** charged separately from your subscription.
 - **Set a monthly spending cap** so a busy week cannot surprise you. Auto-reload is available on the web.
 - **Buy bundles to save up to 30%.** Individual plans can buy up to $2,000 of discounted bundles a month.
@@ -116,8 +119,8 @@ Credits are charged at these rates, per million tokens:
 | Model | Input | Output |
 | --- | --- | --- |
 | Fable 5.2 | $8 | $40 |
-| Opus 5.5 | $4 | $20 |
-| Sonnet 5.5 | $2 | $10 |
+| Opus 5.6 | $4 | $20 |
+| Sonnet 5.6 | $2 | $10 |
 | Haiku 5.5 (prompts up to 100K tokens) | $0.10 | $0.50 |
 
 The API credits that come with Max and Ultra cannot be used to pay for these.
@@ -126,7 +129,7 @@ The API credits that come with Max and Ultra cannot be used to pay for these.
 
 Max costs $80 a month more than monthly Pro, and about $83 more than yearly Pro. That gap is the whole decision. There are two ways to measure it.
 
-**Measure it in credits.** A long Opus 5.5 session that reads 200,000 tokens and writes 30,000 costs about $1.40 on credits ($0.80 in, $0.60 out). You would need about 57 sessions like that a month to spend $80. If your overflow is smaller, Pro plus credits is cheaper. If you would blow past $80 every month, Max is cheaper.
+**Measure it in credits.** A long Opus 5.6 session that reads 200,000 tokens and writes 30,000 costs about $1.40 on credits ($0.80 in, $0.60 out). You would need about 57 sessions like that a month to spend $80. If your overflow is smaller, Pro plus credits is cheaper. If you would blow past $80 every month, Max is cheaper.
 
 **Measure it in time.** Count the hours you sit waiting for the 5-hour reset each month, and multiply by what an hour of your work is worth.
 
@@ -141,6 +144,8 @@ A freelance developer who bills $50 an hour, hits the limit 3 times a week and w
 ## The one-week test
 
 Do not upgrade on a feeling. Watch one normal week first.
+
+The holidays are not a normal week. Until 3 January 2027 at 4pm PT, usage on Pro, Max and Ultra counts half as much against the 5-hour and weekly limits, if your Claude account was created before 21 December 2026 at 10am PT. Fable on Pro still runs on usage credits, which the offer does not cover. Run this test after 3 January, because until then your limits stretch twice as far.
 
 1. Open Settings > Usage on Monday and note when your weekly limit resets.
 2. Each time you hit a limit, write down the day, the time, which meter stopped you, and what you were doing.
@@ -166,7 +171,7 @@ Try these for a week before you upgrade. They cost nothing.
 
 - **Start a fresh chat for each new task.** Long threads are the biggest drain.
 - **Put reference files in a Project.** Upload them once instead of attaching them again in every chat. Project files still count when Claude reads them, so keep them lean.
-- **Use Sonnet 5.5 for routine work.** It costs half as much as Opus per token, so it stretches your limit. Save Opus for hard problems.
+- **Use Sonnet 5.6 for routine work.** It costs half as much as Opus per token, so it stretches your limit. Save Opus for hard problems.
 - **Lower the effort setting for simple tasks.** More thinking uses more of the meter.
 - **Batch small questions into one message.**
 - **Turn off connectors you are not using** so they do not fill the context.
@@ -198,7 +203,7 @@ Free is better than most people expect. It includes:
 
 Pro adds:
 
-- **Opus 5.5,** the stronger model for hard reasoning and long tasks
+- **Opus 5.6,** the stronger model for hard reasoning and long tasks
 - **Claude Code,** Anthropic’s coding agent
 - **Research,** for longer reports with sources
 - **Unlimited Projects**
@@ -276,7 +281,7 @@ For most people, yes. Pro has the same models and tools. Max is worth the extra 
 
 ### Is Claude Pro worth it in 2026?
 
-Yes, if you use Claude daily or want Opus 5.5 or Claude Code. Since September, Opus 5.5 is on Pro at no extra cost, which makes the $20 plan better value than it was.
+Yes, if you use Claude daily or want Opus 5.6 or Claude Code. Opus 5.6 is on Pro at no extra cost, which makes the $20 plan better value than it was before September.
 
 ### Does Claude Max run faster than Claude Pro?
 
@@ -296,15 +301,15 @@ Both cost $20 a month. Claude Pro can be paid yearly for $17 a month, ChatGPT Pl
 
 ### Is Claude Pro really better than Free?
 
-Pro gives you Opus 5.5, Claude Code, Research, unlimited Projects and more usage per session. The models on Free, Sonnet and Haiku, are the same quality on both plans.
+Pro gives you Opus 5.6, Claude Code, Research, unlimited Projects and more usage per session. The models on Free, Sonnet and Haiku, are the same quality on both plans.
 
 ### Does Claude Pro include Claude Code?
 
 Yes. Claude Code is on Pro, Max and Ultra, and it shares the same limits as chat. It is not on Free.
 
-### Does Claude Pro include Opus 5.5?
+### Does Claude Pro include Opus 5.6?
 
-Yes, at no extra cost since 22 September 2026.
+Yes, at no extra cost since 21 December 2026. Opus 5.5 is still available too.
 
 ### Is there a free trial of Claude Pro?
 

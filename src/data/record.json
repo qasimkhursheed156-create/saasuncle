@@ -1,6 +1,6 @@
 {
  "about": "The record. One file that dates every page on saasuncle.com. Change it with `python src/record.py`, never by hand in two places. All times are UTC.",
- "feed": "manual",
+ "feed": "desks",
  "site": {
   "changed": "2026-12-20"
  },
@@ -39,6 +39,50 @@
     {
      "at": "2026-12-20T11:44:00Z",
      "n": 2
+    },
+    {
+     "at": "2026-12-21T11:45:00Z",
+     "n": 1,
+     "guides": {
+      "claude-sonnet-vs-opus": "detail",
+      "claude-team-plan": "failed",
+      "is-claude-pro-worth-it": "failed",
+      "claude-pricing": "failed",
+      "claude-usage-limits": "failed",
+      "how-many-tokens-in-claude-pro": "failed",
+      "claude-family-plan": "failed",
+      "claude-limit-reset": "failed"
+     }
+    },
+    {
+     "at": "2026-12-21T23:47:00Z",
+     "n": 7,
+     "guides": {
+      "claude-pro-vs-max": "detail",
+      "claude-sonnet-vs-opus": "detail",
+      "claude-team-plan": "failed",
+      "is-claude-pro-worth-it": "failed",
+      "claude-pricing": "failed",
+      "claude-usage-limits": "failed",
+      "how-many-tokens-in-claude-pro": "failed",
+      "claude-family-plan": "failed",
+      "claude-limit-reset": "failed"
+     }
+    },
+    {
+     "at": "2026-12-22T11:48:00Z",
+     "n": 4,
+     "guides": {
+      "claude-pro-vs-max": "detail",
+      "claude-sonnet-vs-opus": "detail",
+      "claude-team-plan": "failed",
+      "is-claude-pro-worth-it": "failed",
+      "claude-pricing": "failed",
+      "claude-usage-limits": "failed",
+      "how-many-tokens-in-claude-pro": "failed",
+      "claude-family-plan": "failed",
+      "claude-limit-reset": "failed"
+     }
     }
    ]
   },
@@ -75,6 +119,20 @@
      "guides": {
       "cursor-vs-claude-code": "detail"
      }
+    },
+    {
+     "at": "2026-12-21T23:56:00Z",
+     "n": 4,
+     "guides": {
+      "cursor-vs-claude-code": "detail"
+     }
+    },
+    {
+     "at": "2026-12-22T11:57:00Z",
+     "n": 1,
+     "guides": {
+      "cursor-vs-claude-code": "detail"
+     }
     }
    ]
   },
@@ -102,6 +160,27 @@
     {
      "at": "2026-12-20T12:09:00Z",
      "n": 3
+    },
+    {
+     "at": "2026-12-21T12:08:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
+    },
+    {
+     "at": "2026-12-22T00:08:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "watching"
+     }
+    },
+    {
+     "at": "2026-12-22T12:10:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -125,6 +204,27 @@
     {
      "at": "2026-12-20T12:24:00Z",
      "n": 3
+    },
+    {
+     "at": "2026-12-21T12:20:00Z",
+     "n": 3,
+     "guides": {
+      "gohighlevel-vs-hubspot": "detail"
+     }
+    },
+    {
+     "at": "2026-12-22T00:19:00Z",
+     "n": 2,
+     "guides": {
+      "notion-vs-obsidian": "watching"
+     }
+    },
+    {
+     "at": "2026-12-22T12:20:00Z",
+     "n": 1,
+     "guides": {
+      "gohighlevel-vs-hubspot": "detail"
+     }
     }
    ]
   },
@@ -144,6 +244,13 @@
     {
      "at": "2026-12-20T12:29:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-22T12:28:00Z",
+     "n": 0,
+     "guides": {
+      "how-to-cancel-claude": "failed"
+     }
     }
    ]
   }
@@ -152,17 +259,17 @@
   "claude-pro-vs-max": {
    "desk": "ai-assistants",
    "published": "2026-12-17",
-   "fixing": true
+   "fixing": false
   },
   "claude-sonnet-vs-opus": {
    "desk": "ai-assistants",
    "published": "2026-12-17",
-   "fixing": true
+   "fixing": false
   },
   "cursor-vs-claude-code": {
    "desk": "ai-coding-tools",
    "published": "2026-12-17",
-   "fixing": true
+   "fixing": false
   },
   "claude-team-plan": {
    "desk": "ai-assistants",
@@ -271,6 +378,33 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-22",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Updated the models to Opus 5.6 and Sonnet 5.6, and added Claude Duet, 3D Builds, widgets and the holiday usage offer.",
+   "mean": "Pro is still the pick. Run the one-week test after 3 January, when limits are back to normal.",
+   "added": "2026-12-22",
+   "guide": "claude-pro-vs-max"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Moved the guide to Opus 5.6 and Sonnet 5.6, with Anthropic’s new benchmark scores and specs.",
+   "mean": "Opus is still the default. Prices did not change.",
+   "added": "2026-12-22",
+   "guide": "claude-sonnet-vs-opus"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Updated the Claude models to 5.6, GPT access in Grok Build, its Android beta, Team credits and two renamed rivals.",
+   "mean": "Claude Code is still the pick for Claude users.",
+   "added": "2026-12-22",
+   "guide": "cursor-vs-claude-code"
+  },
   {
    "date": "2026-12-18",
    "kind": "page",

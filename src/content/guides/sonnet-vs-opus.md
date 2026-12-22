@@ -2,9 +2,9 @@
 
 ## The short answer
 
-Uncle says: start with Opus 5.5 for anything hard or long, and use Sonnet 5.5 for clear, everyday tasks. On a paid plan you already have both, so you choose per task.
+Uncle says: start with Opus 5.6 for anything hard or long, and use Sonnet 5.6 for clear, everyday tasks. On a paid plan you already have both, so you choose per task.
 
-|  | Opus 5.5 | Sonnet 5.5 |
+|  | Opus 5.6 | Sonnet 5.6 |
 | --- | --- | --- |
 | Best for | Long agentic coding, messy problems, high-stakes work | Clear tasks, bug fixes, documents, slides, high volume |
 | API price per million tokens | $4 in, $20 out | $2 in, $10 out |
@@ -20,7 +20,7 @@ Uncle says: start with Opus 5.5 for anything hard or long, and use Sonnet 5.5 fo
 
 **The way out.** Free and instant. You can switch models in the menu next to the send button, or with /model in Claude Code, and the conversation carries on.
 
-Checked against Anthropic’s [model overview](https://platform.claude.com/docs/en/models/overview), [pricing page](https://claude.com/pricing) and launch posts on 17 December 2026.
+Checked against Anthropic’s [model overview](https://platform.claude.com/docs/en/models/overview), [pricing page](https://claude.com/pricing) and [launch post](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6).
 
 ## The four Claude models, in one line each
 
@@ -29,16 +29,19 @@ Anthropic sells four current models. Sonnet and Opus sit in the middle.
 | Model | What Anthropic built it for | API price per million tokens (in / out) |
 | --- | --- | --- |
 | Fable 5.2 | The hardest reasoning and the longest agent jobs | $8 / $40 |
-| Opus 5.5 | Long-running agentic coding and knowledge work | $4 / $20 |
-| Sonnet 5.5 | The best mix of speed and intelligence | $2 / $10 |
+| Opus 5.6 | Long-running agentic coding and knowledge work | $4 / $20 |
+| Sonnet 5.6 | The best mix of speed and intelligence | $2 / $10 |
 | Haiku 5.5 | High-volume, fast jobs such as sorting, extraction and routing | From $0.10 / $0.50 |
+
+Doing AI research? Anthropic says that since Fable 5.2 it trains its public models not to move far beyond Opus 5.5 at pretraining methods, AI architectures and kernels. For that work, test Opus 5.5 before you pay for Fable.
 
 ## What changed this autumn
 
-Most comparisons on page 1 still describe Opus 4.6, Opus 5 or Sonnet 4.6. The pair you get today is newer, and the gap between them is smaller.
+Most comparisons on page 1 still describe Opus 4.6, Opus 5 or Sonnet 4.6. The pair you get today is newer, and the price gap between them is smaller.
 
 | Date | What changed |
 | --- | --- |
+| 21 Dec 2026 | Opus 5.6 and Sonnet 5.6 replaced the 5.5 models at the same prices. Opus 5.5 and Sonnet 5.5 are still available |
 | 9 Nov 2026 | Fable 5.2 arrived above Opus at $8 / $40 |
 | 7 Oct 2026 | Haiku 5.5 arrived for high-volume work |
 | 28 Sep 2026 | Sonnet 5.5 arrived. Anthropic says it is over 30% faster than Sonnet 5 and costs up to 30% less per task, at the same $2 / $10 |
@@ -48,43 +51,42 @@ If you settled on Sonnet earlier this year because Opus was too dear, that was a
 
 ## How they compare, spec by spec
 
-|  | Opus 5.5 | Sonnet 5.5 |
+|  | Opus 5.6 | Sonnet 5.6 |
 | --- | --- | --- |
-| API ID | claude-opus-5-5 | claude-sonnet-5-5 |
+| API ID | claude-opus-5-6 | claude-sonnet-5-6 |
 | Input price per million tokens | $4 | $2 |
 | Output price per million tokens | $20 | $10 |
 | Cache reads per million tokens | $0.20 | $0.10 |
 | Batch price (50% off) | $2 / $10 | $1 / $5 |
-| Fast mode | $8 / $40, up to 2.5 times faster output | Not offered |
+| Fast mode | $8 / $40, up to 2.5 times faster output. Opus 5.6 has it on Google Cloud only as of 22 December 2026, and Anthropic says its own platform is coming soon. Opus 5.5 has it on the Claude API | Not offered |
 | Speed | Moderate | Fast |
 | Context window | 1M tokens | 1M tokens |
 | Max output | 128K tokens | 128K tokens |
-| Thinking | Adaptive, always on | Adaptive, can be turned down |
+| Thinking | Adaptive, always on | Adaptive, always on |
 | Default effort in the Claude apps and Claude Code | Medium | Medium |
-| Default effort on the API | Medium | High |
-| Reliable knowledge cutoff | June 2026 | June 2026 |
+| Default effort on the API | Medium | Medium |
+| Reliable knowledge cutoff | October 2026 | October 2026 |
 | Plans | Pro, Max, Ultra, Team, Enterprise | Every plan, including Free |
 
 Both read text and images, use tools and work in many languages. The window and the output limit are the same, so long documents are no reason to pick one over the other.
 
 ## The benchmarks
 
-These are Anthropic’s own published scores. They are close, and Sonnet wins one.
+These are Anthropic’s own published scores from 21 December 2026. Opus 5.6 leads on all of them.
 
-| Benchmark | What it tests | Opus 5.5 | Sonnet 5.5 |
+| Benchmark | What it tests | Opus 5.6 | Sonnet 5.6 |
 | --- | --- | --- | --- |
-| Terminal-Bench 4.0 | Agent coding in a terminal | 66.4% | 70.6% |
-| FrontierCode 1.1 | Code changes ready to merge | 54.4% | 52.1% |
-| CursorBench 4.0 | Agent coding in an editor | 57.8% | 55.5% |
-| GDPval-AA v2.1 | Real office and knowledge work (Elo) | 1846 | 1844 |
-| Humanity’s Last Exam, with tools | Very hard questions | 67.7% | 64.5% |
-| OSWorld 2.1 | Using a computer | 81.8% | 80.1% |
+| Terminal-Bench 4.1 | Agent coding in a terminal | 73.0% | 67.9% |
+| FrontierCode 2.0 | Code changes ready to merge | 57.6% | 52.1% |
+| Terminal-Bench-Science 0.1 | Scientific research by an agent | 79.3% | 74.9% |
+| Harvey LAB 2.0 | Legal work (Elo) | 2219 | 2109 |
+| AutomationBench 1.5 | Business workflows | 63.0% | 50.0% |
 
-Two things to know before you read too much into this. Opus was mostly tested at max effort, and Sonnet’s best FrontierCode score came at xhigh, not max. And Anthropic still says Opus is “clearly stronger” on complex, open-ended work. Benchmarks are short, clean tasks. The gap shows up on long, messy ones.
+One thing to know before you read too much into this. Each score is at the model’s highest effort where Anthropic reported it, and at xhigh for FrontierCode, so expect less at the default setting. Benchmarks are short, clean tasks. The gap shows up on long, messy ones.
 
-An outside view agrees. Artificial Analysis put Opus 5.5 at 58 on its Intelligence Index and Sonnet 5.5 at 56, first and second when Sonnet launched in September. It also measured Sonnet 5.5 at max effort using more output tokens per task than any model it had tested.
+An outside index points the same way. Anthropic lists version 5.1 of the Artificial Analysis Intelligence Index at 65 for Opus 5.6 and 59 for Sonnet 5.6. In September, Artificial Analysis also measured Sonnet 5.5 at max effort using more output tokens per task than any model it had tested.
 
-## Where Opus 5.5 is worth it
+## Where Opus 5.6 is worth it
 
 Pay for Opus when one wrong step early would spoil everything after it.
 
@@ -95,19 +97,21 @@ Pay for Opus when one wrong step early would spoil everything after it.
 - **High-stakes review.** Contracts, board reports, security-sensitive code, anything you would hate to get wrong.
 - **Dense visuals and open research.** Reading busy charts, diagrams and screenshots, and pulling a view together from sources that disagree.
 
-## Where Sonnet 5.5 is the better call
+Some requests go to an older model. In biology, cybersecurity and cryptography, Opus 5.6 and Sonnet 5.6 pass some requests to an earlier model, such as Opus 5.5 or Sonnet 5.5. Opus 5.6 does the same for research on LLM pretraining. If that is your work, expect the older model’s answers.
+
+## Where Sonnet 5.6 is the better call
 
 Use Sonnet when you already know what the finished thing looks like.
 
 - **Everyday coding.** A function, a test, an endpoint, a bug with a clear repro.
-- **Documents, slides and spreadsheets.** Anthropic built Sonnet 5.5 for polished everyday office work.
+- **Documents, slides and spreadsheets.** Anthropic built Sonnet 5.6 for everyday coding and professional work.
 - **High volume.** Support replies, data extraction, summaries, routine automation.
 - **Anything interactive.** It answers faster, which matters when you are waiting.
 - **Long documents on a budget.** It reads the same 1M tokens at half the price.
 
 ## Writing: which one sounds better?
 
-Both 5.5 models write more clearly than the generation before, with the main point up front. One tester ran six office jobs twice on each model. Both got every job right. Sonnet kept closer to word limits: on a 100-word meeting summary Sonnet wrote 102 and 103 words, Opus wrote 118. A full set of jobs cost $0.19 on Sonnet and $0.40 on Opus. ([AI for Mortals](https://www.aiformortals.co/blog/claude-sonnet-vs-opus))
+Both 5.5 models write more clearly than the generation before, with the main point up front. One tester ran six office jobs twice on each 5.5 model, before the 5.6 models came out on 21 December 2026. Both got every job right. Sonnet kept closer to word limits: on a 100-word meeting summary Sonnet wrote 102 and 103 words, Opus wrote 118. A full set of jobs cost $0.19 on Sonnet and $0.40 on Opus. ([AI for Mortals](https://www.aiformortals.co/blog/claude-sonnet-vs-opus))
 
 For drafting, rewriting and summaries, Sonnet is enough. For a nuanced synthesis or a hard edit of a long piece, Opus earns its price.
 
@@ -115,7 +119,7 @@ For drafting, rewriting and summaries, Sonnet is enough. For a nuanced synthesis
 
 Opus costs twice as much per token. It often costs less per finished task, because it takes fewer turns and fewer tokens to get there. Anthropic’s own guide says this, and one public test shows it.
 
-The same tester built five projects with no follow-up prompts, once on each model, at high effort, and priced every run at API rates:
+The same tester built five projects with no follow-up prompts, once on each model, at high effort, and priced every run at API rates. These are 5.5 results, from before 21 December 2026:
 
 | Build | Sonnet 5.5 | Opus 5.5 |
 | --- | --- | --- |
@@ -135,7 +139,7 @@ One person’s five builds prove nothing on their own. They do show the rule: on
 On Pro, Max and Ultra, both models draw from the same usage meter. Opus fills it faster per message, and Fable faster still.
 
 - **Free** gives you Sonnet and Haiku. Opus needs a paid plan.
-- **Pro, Max, Ultra and Team** start you on Opus 5.5 in Claude and in Claude Code.
+- **Pro, Max, Ultra and Team** start you on Opus 5.6 in Claude and in Claude Code.
 - **If you keep hitting limits,** lower the effort setting first. Then move routine work to Sonnet. Anthropic suggests the same order.
 - **Long chats cost more on either model,** because each reply rereads the conversation.
 
@@ -147,12 +151,12 @@ Effort tells Claude how hard to work. Higher effort means longer thinking, more 
 
 - Both models offer low, medium, high, xhigh and max.
 - In the Claude apps and Claude Code, both start on medium.
-- Sonnet at max effort writes more tokens per task than any model Artificial Analysis has measured, so it can cost more than Opus at medium. Keep Sonnet on low, medium or high.
+- In September, Sonnet 5.5 at max effort wrote more tokens per task than any model Artificial Analysis had measured, so Sonnet at max can cost more than Opus at medium. Keep Sonnet on low, medium or high.
 - Change one thing at a time. If an answer falls short, raise effort before you switch model, so you know which one helped.
 
 ## Switching models in Claude Code
 
-Claude Code starts on Opus 5.5 on every paid plan. You can change it at any time, and the conversation keeps its history.
+Claude Code starts on Opus 5.6 on every paid plan. You can change it at any time, and the conversation keeps its history.
 
 | What you want | How |
 | --- | --- |
@@ -177,9 +181,9 @@ Ask four questions about the task. Each yes points toward Opus.
 
 | Yes answers | Use |
 | --- | --- |
-| 0 | Sonnet 5.5 at low or medium effort |
-| 1 | Sonnet 5.5 at high effort, or Opus 5.5 at medium |
-| 2 or more | Opus 5.5 |
+| 0 | Sonnet 5.6 at low or medium effort |
+| 1 | Sonnet 5.6 at high effort, or Opus 5.6 at medium |
+| 2 or more | Opus 5.6 |
 | Opus at xhigh still falls short | Fable 5.2 |
 
 When Sonnet stalls on a task, hand it to Opus with the plan so far and the error. Do not start again from scratch.
@@ -197,7 +201,7 @@ Rerun it when a new model comes out. The answer changes more often than people t
 
 ## Where Haiku and Fable fit
 
-- **Haiku 5.5** is the fastest and cheapest, from $0.10 per million input tokens. Use it for short, high-volume jobs such as sorting tickets or pulling fields out of forms. Anthropic’s scores put it well behind Sonnet on hard work: 39.2% against 70.6% on Terminal-Bench.
+- **Haiku 5.5** is the fastest and cheapest, from $0.10 per million input tokens. Use it for short, high-volume jobs such as sorting tickets or pulling fields out of forms. Anthropic’s scores put it well behind Sonnet on hard work: 39.2% against 70.6% for Sonnet 5.5 on Terminal-Bench 4.0.
 - **Fable 5.2** sits above Opus at twice the price. Anthropic suggests it only when Opus at higher effort still falls short. It is included on Max and Ultra up to half your weekly limit, and costs credits on Pro.
 
 ## What users say
@@ -215,11 +219,11 @@ Opinion is split, and both camps have a point. On Reddit’s r/claude, some user
 
 ### Is Claude Opus better than Sonnet?
 
-For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.5 is close enough and costs half as much per token. On Anthropic’s benchmarks the two are within a few points, and Sonnet wins on Terminal-Bench 4.0.
+For long, complex or vague work, yes. For clear, everyday tasks, Sonnet 5.6 is close enough and costs half as much per token. On the benchmarks Anthropic published on 21 December 2026, Opus 5.6 leads on all of them.
 
 ### Is Claude Opus slower than Sonnet?
 
-Yes. Anthropic rates Sonnet 5.5 as fast and Opus 5.5 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. On the API and in Claude Code, Opus also has a fast mode at twice the price.
+Yes. Anthropic rates Sonnet 5.6 as fast and Opus 5.6 as moderate. Opus can still finish a long job sooner, because it often needs fewer turns. Opus also has a fast mode at twice the price, on the Claude API with Opus 5.5 and on Google Cloud with Opus 5.6.
 
 ### How much more expensive is Opus than Sonnet?
 
@@ -231,11 +235,11 @@ Yes. Fable 5.2 is Anthropic’s top model, at $8 / $40 per million tokens. Anthr
 
 ### Is Opus 4.5 the best coding model?
 
-No. Opus 4.5 is a legacy model from 2025. The current Opus is 5.5, and Fable 5.2 sits above it.
+No. Opus 4.5 is a legacy model from 2025. Anthropic deprecated it on 23 November 2026 and plans to retire it from the Claude API on 22 January 2027. Anthropic says to move to Opus 5.6. That is the current Opus, and Fable 5.2 sits above it.
 
 ### Which Claude model is best for coding?
 
-Opus 5.5 for long agent runs, big refactors and hard bugs. Sonnet 5.5 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code.
+Opus 5.6 for long agent runs, big refactors and hard bugs. Sonnet 5.6 for everyday tickets, tests and fixes. In Claude Code, opusplan gives you Opus for planning and Sonnet for writing the code.
 
 ### Can I use Claude Opus for free?
 
@@ -248,6 +252,8 @@ Not always. On long jobs Sonnet can use more, because it takes more turns. In on
 ### Can businesses use Opus and Sonnet together?
 
 Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta.
+
+On the API, Opus 5.6 requires data retention by default. If your organization has zero data retention and is not eligible to keep it with Opus 5.6, requests return an error until you turn retention on. Anthropic points those organizations to Opus 5.5.
 
 ### Do Opus and Sonnet have the same context window?
 
