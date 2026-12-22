@@ -45,7 +45,7 @@
   "ai-coding-tools": {
    "name": "AI coding tools",
    "hub": "/ai-coding-tools/",
-   "topics": 10,
+   "topics": 11,
    "runs": [
     "23:49",
     "11:49"
@@ -247,6 +247,11 @@
   "how-to-cancel-claude": {
    "desk": "cancel",
    "published": "2026-12-20T20:45:00Z",
+   "fixing": false
+  },
+  "base44-review": {
+   "desk": "ai-coding-tools",
+   "published": "2026-12-22T17:24:00Z",
    "fixing": false
   }
  },

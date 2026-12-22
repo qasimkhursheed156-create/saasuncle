@@ -182,6 +182,11 @@ ANSWERS.append(dict(q='How do I cancel Claude?', short='Cancel Claude?', pick='S
          catch='Bought usage credits are not refunded, and only work again with a paid plan.',
          out='You can subscribe again whenever you like.',
          more='Spend your usage credits and limit resets before the plan ends.'))
+ANSWERS.append(dict(q='Is Base44 worth it?', short='Base44, worth it?', pick='Try it for a first version', price='$0, then from $16 a month billed yearly', mark='unsure', href='/guides/base44-review/',
+         why='People who published their builds describe a usable first version in about 10 minutes.',
+         catch='Repairs use credits too, and some features looked finished when they were not.',
+         out='Code and data export, but the database, login and integrations have to be rebuilt.',
+         more='When the AI says a feature is done, use it once as a customer would before anyone pays you.'))
 CHANGES = [(RC.day(e['date']), e['what'], e['effect'], e['mean'], RC.href(REC, e)) for e in RC.entries(REC, kind='vendor')]
 
 SKIPS = [

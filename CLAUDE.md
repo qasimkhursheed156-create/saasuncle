@@ -26,6 +26,8 @@ A guide keeps these parts: the short answer with Why, The catch and The way out;
 
 - Never state a current price, plan, limit, product name or date from memory. Fetch the vendor's own page first.
 - The vendor's own pages decide the facts. News, forums and social posts are leads until the vendor confirms them.
+- Reviews may also use what users report. Label it as a report, link the source, give its date, and keep it apart from confirmed facts. Say so if the source is paid by the companies it covers. Do not collect from Trustpilot, G2, Capterra or Reddit without their permission. A link to them is fine.
+- We do not test tools ourselves. Never say or imply that we did.
 - Every change names its source and the date it was checked.
 - Prices are US web prices before tax unless the page says otherwise.
 
