@@ -113,10 +113,16 @@ POSTS = [
          h1='How to cancel your Claude subscription',
          desc='Where to cancel Claude Pro, Max or Team, when billing stops, what happens to usage credits and limit resets, and who can get a refund.',
          card='Where to cancel, what happens to your credits, and who can get a refund.'),
+    dict(src='base44-review.md', slug='base44-review',
+         title='Base44 review (Dec 2026): what users report and what it costs',
+         h1='Base44 review: quick to build, hard to move',
+         desc='What people who built with Base44 report, what each plan costs, how credits run out, whether it is safe and what it takes to leave. Sourced and dated.',
+         card='What people who built with it report, what each plan costs, and what it takes to leave.'),
 ]
 HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-tools/'), ('MCP servers', '/mcp-servers/'), ('Work software', '/work-software/'), ('Cancel guides', '/cancel/')]
 # reverse silo: one upward link in the second body section, anchor = the target's keyword
 UPLINK = {
+    'base44-review': ('## If this is you', None),
     'mcp-vs-api': ('## If this is you', None),
     'best-mcp-servers': ('## If this is you', None),
     'best-claude-skills': ('## If this is you', None),

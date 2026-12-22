@@ -31,6 +31,8 @@ PAGES = [
   clusters=[
    ('What it really costs', 'The plan price is the start. These answers add up what you pay once the models and the usage are counted.',
     [('Claude Code pricing', G('claude-code-pricing')), ('Cursor pricing', G('cursor-pricing')), ('Codex pricing', G('codex-pricing'))]),
+   ('App builders, reviewed', 'You describe the app and the tool builds it. What users report, what it costs and what it takes to leave.',
+    [('Base44 review', G('base44-review'))]),
    ('Head to head', 'Two tools, one codebase. Uncle picks one and says who should pick the other.',
     [('Cursor vs Claude Code', G('cursor-vs-claude-code')), ('Claude Code vs Codex', G('claude-code-vs-codex')), ('Gemini CLI vs Claude Code', G('gemini-cli-vs-claude-code'))]),
    ('What to use instead', 'For when the tool you have changed its plans, its price or its name.',
