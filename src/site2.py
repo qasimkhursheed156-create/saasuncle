@@ -197,6 +197,11 @@ ANSWERS.append(dict(q='How do I cancel Claude?', short='Cancel Claude?', pick='S
          catch='Bought usage credits are not refunded, and only work again with a paid plan.',
          out='You can subscribe again whenever you like.',
          more='Spend your usage credits and limit resets before the plan ends.'))
+ANSWERS.append(dict(q='How do I cancel Base44?', short='Cancel Base44?', pick='Workspace settings, Plan & Subscriptions', price='Access runs to the period end', mark='good', href='/guides/how-to-cancel-base44/',
+         why='A Base44 plan belongs to a workspace, and only the workspace owner can cancel it.',
+         catch='The Free plan keeps 5 apps published and has no custom domain, so live apps can go offline.',
+         out='Select Keep my plan at any time before the plan ends.',
+         more='Cancel early. The terms let Base44 try the renewal charge up to 3 weeks ahead, and the plan still runs to the end.'))
 ANSWERS.append(dict(q='Is Base44 worth it?', short='Base44, worth it?', pick='Try it for a first version', price='$0, then from $16 a month billed yearly', mark='unsure', href='/guides/base44-review/',
          why='People who published their builds describe a usable first version in about 10 minutes.',
          catch='Repairs use credits too, and some features looked finished when they were not.',

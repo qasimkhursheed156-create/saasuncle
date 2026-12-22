@@ -231,7 +231,7 @@
   "cancel": {
    "name": "Cancel guides",
    "hub": "/cancel/",
-   "topics": 3,
+   "topics": 4,
    "runs": [
     "00:26",
     "12:26"
@@ -374,6 +374,11 @@
   "claude-code-vs-codex": {
    "desk": "ai-coding-tools",
    "published": "2026-12-22T17:35:00Z",
+   "fixing": false
+  },
+  "how-to-cancel-base44": {
+   "desk": "cancel",
+   "published": "2026-12-22T17:49:00Z",
    "fixing": false
   }
  },
