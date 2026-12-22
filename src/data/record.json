@@ -253,6 +253,21 @@
    "desk": "ai-coding-tools",
    "published": "2026-12-22T17:24:00Z",
    "fixing": false
+  },
+  "claude-code-pricing": {
+   "desk": "ai-coding-tools",
+   "published": "2026-12-22T17:35:00Z",
+   "fixing": false
+  },
+  "cursor-pricing": {
+   "desk": "ai-coding-tools",
+   "published": "2026-12-22T17:35:00Z",
+   "fixing": false
+  },
+  "claude-code-vs-codex": {
+   "desk": "ai-coding-tools",
+   "published": "2026-12-22T17:35:00Z",
+   "fixing": false
   }
  },
  "log": [

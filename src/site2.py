@@ -152,6 +152,21 @@ ANSWERS.append(dict(q='Which Claude skills are worth using?', short='Best Claude
          catch='A skill can contain scripts. One from a stranger is code from a stranger.',
          out='Easy. Switch it off or delete it. Your chats and files are not changed.',
          more='Write the description as the situation it applies to. A vague description is why a good skill never runs.'))
+ANSWERS.append(dict(q='What does Claude Code cost?', short='Claude Code pricing?', pick='Claude Pro, then Max only if a week proves it', price='$20 a month', mark='good', href='/guides/claude-code-pricing/',
+         why='Claude Code has no price of its own. It comes with every paid Claude plan, on the same usage as chat.',
+         catch='Coding uses the limits faster than chat, because the whole session is sent with every request.',
+         out='Easy on monthly billing. Max and Ultra are monthly only.',
+         more='Clear the session between unrelated jobs. It costs nothing and stretches a plan further than an upgrade.'))
+ANSWERS.append(dict(q='What does Cursor cost now?', short='Cursor pricing?', pick='Keep an old plan. New: Plus, then Premium', price='$8 to $30 a month', mark='unsure', href='/guides/cursor-pricing/',
+         why='The new Grok Build plans include Grok and Composer models. Claude, GPT and Gemini cost extra.',
+         catch='The usage pool is shared with Grok chat, and Claude is billed per token on top.',
+         out='Easy to cancel. An old Cursor plan cannot be bought again once you leave it.',
+         more='Screenshot your current plan before you touch billing, so you know exactly what you would give up.'))
+ANSWERS.append(dict(q='Claude Code or Codex?', short='Claude Code or Codex?', pick='The one you already pay for, then a week of the other', price='$20 a month each', mark='unsure', href='/guides/claude-code-vs-codex/',
+         why='Both start at $20 and both include chat. The plan you already have is a free trial of its agent.',
+         catch='Neither gives usage in hours. Your own week of work is the only measure.',
+         out='Easy for both. Keep project rules in an AGENTS.md file either one can read.',
+         more='Write your project instructions once, in a plain file. It outlives every agent you will pay for.'))
 ANSWERS.append(dict(q='Notion or Obsidian?', short='Notion or Obsidian?', pick='Notion for a team, Obsidian for yourself', price='$0 to $20 a seat a month', mark='unsure', href='/guides/notion-vs-obsidian/',
          why='Notion is built around sharing. Obsidian is built around owning your files.',
          catch='Notion’s AI sits on the $20 Business plan. Obsidian’s sync across devices is a paid add-on.',

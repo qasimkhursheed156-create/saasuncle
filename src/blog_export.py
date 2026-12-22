@@ -118,10 +118,28 @@ POSTS = [
          h1='Base44 review: quick to build, hard to move',
          desc='What people who built with Base44 report, what each plan costs, how credits run out, whether it is safe and what it takes to leave. Sourced and dated.',
          card='What people who built with it report, what each plan costs, and what it takes to leave.'),
+    dict(src='claude-code-pricing.md', slug='claude-code-pricing',
+         title='Claude Code pricing (Dec 2026): what it really costs',
+         h1='Claude Code pricing: what it really costs to code with Claude',
+         desc='Claude Code comes with every paid Claude plan. What each plan gives you, what developers really spend, when Max pays off and how to cap the bill.',
+         card='No separate price. Which Claude plan to code on, what developers spend and how to cap it.'),
+    dict(src='cursor-pricing.md', slug='cursor-pricing',
+         title='Cursor pricing (Dec 2026): what Grok Build costs now',
+         h1='Cursor pricing: what Grok Build costs now',
+         desc='Cursor is now Grok Build. The new plans from $8 a month, why Claude costs extra on them, and why an old Cursor plan is worth keeping.',
+         card='The new plans from $8, why Claude now costs extra, and why to keep an old Cursor plan.'),
+    dict(src='claude-code-vs-codex.md', slug='claude-code-vs-codex',
+         title='Claude Code vs Codex (Dec 2026): which agent to try first',
+         h1='Claude Code vs Codex: which coding agent to try first',
+         desc='Both start at $20 a month. Where each runs, how the limits work, what a team pays and a one-week test on your own tickets to decide between them.',
+         card='Both start at $20. Where each runs, how limits work, and a one-week test to decide.'),
 ]
 HUBS = [('AI assistants', '/ai-assistants/'), ('AI coding tools', '/ai-coding-tools/'), ('MCP servers', '/mcp-servers/'), ('Work software', '/work-software/'), ('Cancel guides', '/cancel/')]
 # reverse silo: one upward link in the second body section, anchor = the target's keyword
 UPLINK = {
+    'claude-code-pricing': ('## If this is you', None),
+    'cursor-pricing': ('## If this is you', None),
+    'claude-code-vs-codex': ('## If this is you', None),
     'base44-review': ('## If this is you', None),
     'mcp-vs-api': ('## If this is you', None),
     'best-mcp-servers': ('## If this is you', None),
