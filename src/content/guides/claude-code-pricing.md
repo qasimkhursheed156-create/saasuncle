@@ -48,7 +48,7 @@ All from Anthropic's own pages, checked 22 December 2026.
 
 ## What developers actually spend
 
-Anthropic publishes one useful number. Across enterprise deployments, Claude Code averages about $13 per developer per active day and $150 to $250 per developer per month at API rates, and 90% of users stay under $30 per active day.
+Anthropic publishes one useful number. Across enterprise deployments, Anthropic says Claude Code averages about $13 per developer per active day and $150 to $250 per developer per month, and 90% of users stay under $30 per active day.
 
 Read that the right way round. It is what the same work would cost on pay-per-token billing. On a subscription you pay the flat price and the limits do the rationing. That is why Pro at $20 looks generous next to $150 a month: you are trading a bill for an occasional wait.
 
@@ -80,7 +80,7 @@ Read that the right way round. It is what the same work would cost on pay-per-to
 | 1 developer on Max | $1,200 |
 | 5 developers on Team Standard, yearly | $1,200 |
 | 5 developers, 4 Standard and 1 Premium, yearly | $2,160 |
-| 1 developer on the API at Anthropic's $150 to $250 a month average | $1,800 to $3,000 |
+| 1 developer on the API at Anthropic's $150 to $250 a month enterprise average | $1,800 to $3,000 |
 
 The cost of leaving is low. Your code, your CLAUDE.md files and your git history stay yours. What you lose is the habits and the skills you built around it, so keep your project instructions in plain files any agent can read.
 
@@ -112,7 +112,7 @@ Yes. Pro includes Claude Code, and it shares Pro's 5-hour and weekly limits with
 
 ### Is it cheaper to use Claude Code with an API key?
 
-For light use, possibly. Anthropic's own figure is about $13 per developer per active day on the API, so a daily user usually pays less on a subscription.
+For light use, possibly. Anthropic's own figure, an average across enterprise deployments, is about $13 per developer per active day, so a daily user usually pays less on a subscription.
 
 ### What happens when I hit the Claude Code limit?
 

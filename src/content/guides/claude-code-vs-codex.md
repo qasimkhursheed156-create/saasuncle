@@ -56,7 +56,7 @@ Weighing more than these two? Uncle keeps every answer about [AI coding tools](/
 
 **"Will cloud tasks eat my allowance?"** On Codex, OpenAI says cloud tasks may use more of the allowance than local messages. On Claude Code, long sessions and subagents are what drain it. Both reward short, specific tasks.
 
-**"Can I use an API key instead?"** Both allow it. On Codex an API key gives you no cloud features such as GitHub code review or Slack. On Claude Code, Anthropic's own figure is about $13 per developer per active day at API rates, which is more than a subscription for daily use.
+**"Can I use an API key instead?"** Both allow it. On Codex an API key gives you no cloud features such as GitHub code review or Slack. On Claude Code, Anthropic's own figure, an average across enterprise deployments, is about $13 per developer per active day, which is more than a subscription for daily use.
 
 **"What if prices change?"** They will. Both pages say so, and OpenAI already lists overage rates rising on some models from 1 March 2027. That is why this page carries a date.
 

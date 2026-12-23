@@ -96,6 +96,15 @@
       "how-many-tokens-in-claude-pro": "detail",
       "claude-team-plan": "detail"
      }
+    },
+    {
+     "at": "2026-12-23T11:45:00Z",
+     "n": 2,
+     "guides": {
+      "claude-team-plan": "watching",
+      "claude-pro-vs-max": "failed",
+      "claude-sonnet-vs-opus": "failed"
+     }
     }
    ]
   },
@@ -153,6 +162,14 @@
      "guides": {
       "claude-code-pricing": "watching"
      }
+    },
+    {
+     "at": "2026-12-23T11:57:00Z",
+     "n": 1,
+     "guides": {
+      "claude-code-pricing": "detail",
+      "base44-review": "failed"
+     }
     }
    ]
   },
@@ -208,6 +225,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-23T12:07:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -260,6 +284,13 @@
       "notion-vs-obsidian": "detail",
       "supabase-vs-firebase": "detail"
      }
+    },
+    {
+     "at": "2026-12-23T12:24:00Z",
+     "n": 4,
+     "guides": {
+      "supabase-vs-firebase": "watching"
+     }
     }
    ]
   },
@@ -293,6 +324,10 @@
      "guides": {
       "how-to-cancel-claude": "detail"
      }
+    },
+    {
+     "at": "2026-12-23T12:30:00Z",
+     "n": 0
     }
    ]
   }
@@ -523,6 +558,33 @@
    "mean": "Opus is still the default. This only affects Enterprise.",
    "added": "2026-12-23",
    "guide": "claude-sonnet-vs-opus"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added Everything to the MCP project’s reference servers. The project lists 7, not 6.",
+   "mean": "The short list is the same. These are still examples, not tools to rely on.",
+   "added": "2026-12-23",
+   "guide": "best-mcp-servers"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Made clear that Anthropic’s $13 a day and $150 to $250 a month are averages across enterprise deployments.",
+   "mean": "The numbers and the pick are the same. Your own cost may differ.",
+   "added": "2026-12-23",
+   "guide": "claude-code-pricing"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Made clear that Anthropic’s $13 a day figure is an average across enterprise deployments.",
+   "mean": "The number and the pick are the same. Your own cost may differ.",
+   "added": "2026-12-23",
+   "guide": "claude-code-vs-codex"
   },
   {
    "date": "2026-12-22",

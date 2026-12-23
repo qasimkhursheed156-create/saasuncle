@@ -55,7 +55,7 @@ These are the hosted addresses each maker publishes, as listed on 15 November 20
 ## What changed that can catch you out
 
 - **13 early servers were retired.** The MCP project moved its original GitHub, GitLab, PostgreSQL, Puppeteer, Redis, Sentry, Slack and SQLite servers to an archive. Many old guides still point to them. Use the maker’s own server.
-- **The project’s remaining servers are examples.** Filesystem, Fetch, Git, Memory, Sequential Thinking and Time are kept as reference code. The project describes them as educational, not production-ready.
+- **The project’s remaining servers are examples.** Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking and Time are kept as reference code. The project describes them as educational, not production-ready.
 - **Addresses moved.** Atlassian moved to a v2 address. Cloudflare retired its old `/sse` addresses.
 - **Stripe is tightening keys.** [Stripe’s documentation](https://docs.stripe.com/mcp.md) says that from 11 January 2027 its server stops accepting full-access secret keys, and restricted keys that are not agent keys. Sign in with OAuth or an agent key.
 - **The specification changed in July 2026.** A server that has not been updated since may stop working with newer assistants.
