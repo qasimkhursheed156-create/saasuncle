@@ -26,6 +26,7 @@ A few changes since September decide this question. Many guides were written bef
 
 | Date | What changed | What it means for you |
 | --- | --- | --- |
+| 22 Dec 2026 | Projects can message each other, in beta on Pro, Max and Ultra | Max and Ultra get nothing extra here |
 | 21 Dec 2026 | Opus 5.6 and Sonnet 5.6 reached every paid plan, at the same API prices as the 5.5 models | Pro and Max still run the same models. No reason to upgrade |
 | 21 Dec 2026 | Claude 3D Builds launched in beta on Pro, Max and Ultra | Max and Ultra get nothing extra here |
 | 9 Nov 2026 | Fable 5.2 became available on Pro through usage credits | Pro users can try Anthropic’s top model, but pay per use |
@@ -55,6 +56,7 @@ Most of what people pay for is already in Pro. Both plans include:
 - Claude in Chrome, Claude for Microsoft 365 and Claude Duet. Duet shares your plan’s limits and is not yet offered where the plan is billed in the UK, Switzerland or the EEA
 - Claude Data, Sheets, Whiteboards and Claude Science
 - Claude 3D Builds (beta), which designs 3D models you can export for printing. On Pro, Max and Ultra since 21 December 2026
+- [Messaging between projects](https://claude.com/changelog/projects-can-message-each-other) (beta), which lets one project message your other projects once you allow it. On Pro, Max and Ultra since 22 December 2026
 - Usage credits, so you can keep working past a limit
 
 So the question is only about room. How often does the limit stop you, and what does the wait cost you?

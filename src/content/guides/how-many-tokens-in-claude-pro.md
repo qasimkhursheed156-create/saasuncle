@@ -17,7 +17,7 @@ Pro is sold as usage. It refills every 5 hours and every week, and Anthropic say
 
 **The catch.** You cannot plan a session by arithmetic. A long document or a long coding run may use far more than you expect.
 
-**The way out.** If your work needs a known number of tokens, the API bills per token: $2 in and $10 out per million for Sonnet 5.5, and $4 in and $20 out for Opus 5.5. Pro does not work that way.
+**The way out.** If your work needs a known number of tokens, the API bills per token: $2 in and $10 out per million for Sonnet 5.6, and $4 in and $20 out for Opus 5.6. Pro does not work that way.
 
 Checked against [claude.com/pricing](https://claude.com/pricing) and Anthropic’s help center on 20 December 2026. Prices are US web prices before tax.
 

@@ -55,7 +55,7 @@ For a Team plan: an Owner or Primary Owner goes to Organization settings, then B
 - **Personal Finance closes.** You cannot open it after the plan ends, and your banks stay linked. Unlink them first if you are not coming back.
 - **Claude Duet closes.** Scheduled tasks pause. Your data is kept in case you return. To delete it, do that before the plan ends.
 
-After the plan ends you are on the Free plan, which has smaller usage limits, no Claude Code and no Opus. Anthropic’s cancel page does not say what happens to existing chats and projects. The Free plan allows up to 5 projects, so Uncle would save anything important from the others first.
+After the plan ends you are on the Free plan, which has smaller usage limits, no Claude Code and no Opus. Anthropic’s [pricing page](https://claude.com/pricing) says cancelling does not delete your data. Your chats, projects and files stay with your account. The Free plan allows up to 5 projects, and that page does not say what happens to projects beyond 5, so Uncle would save anything important first.
 
 ## Refunds
 

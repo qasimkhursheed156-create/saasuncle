@@ -83,6 +83,19 @@
       "claude-family-plan": "failed",
       "claude-limit-reset": "failed"
      }
+    },
+    {
+     "at": "2026-12-22T23:45:00Z",
+     "n": 9,
+     "guides": {
+      "claude-pro-vs-max": "detail",
+      "claude-sonnet-vs-opus": "detail",
+      "chatgpt-plus-vs-claude-pro": "detail",
+      "claude-limit-reset": "detail",
+      "claude-usage-limits": "detail",
+      "how-many-tokens-in-claude-pro": "detail",
+      "claude-team-plan": "detail"
+     }
     }
    ]
   },
@@ -133,6 +146,13 @@
      "guides": {
       "cursor-vs-claude-code": "detail"
      }
+    },
+    {
+     "at": "2026-12-22T23:57:00Z",
+     "n": 2,
+     "guides": {
+      "claude-code-pricing": "watching"
+     }
     }
    ]
   },
@@ -181,6 +201,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-23T00:09:00Z",
+     "n": 3,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -225,6 +252,14 @@
      "guides": {
       "gohighlevel-vs-hubspot": "detail"
      }
+    },
+    {
+     "at": "2026-12-23T00:21:00Z",
+     "n": 3,
+     "guides": {
+      "notion-vs-obsidian": "detail",
+      "supabase-vs-firebase": "detail"
+     }
     }
    ]
   },
@@ -250,6 +285,13 @@
      "n": 0,
      "guides": {
       "how-to-cancel-claude": "failed"
+     }
+    },
+    {
+     "at": "2026-12-23T00:32:00Z",
+     "n": 1,
+     "guides": {
+      "how-to-cancel-claude": "detail"
      }
     }
    ]
@@ -383,6 +425,105 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added Anthropic’s answer on your data: cancelling does not delete chats, projects or files.",
+   "mean": "The steps to cancel are the same.",
+   "added": "2026-12-23",
+   "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Corrected the Notion Free row: the block limit applies to a workspace with 1 person too.",
+   "mean": "The pick stands. Obsidian’s app has no such limit.",
+   "added": "2026-12-23",
+   "guide": "notion-vs-obsidian"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Confirmed Firebase SQL Connect with Google and added the spend caps Firebase has in preview for 4 services.",
+   "mean": "Firestore has no spend cap, so the catch stands.",
+   "added": "2026-12-23",
+   "guide": "supabase-vs-firebase"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added Stripe’s date for ending full-access keys, 11 January 2027, and Context7’s separate address for OAuth.",
+   "mean": "The short list is the same. Check which key your Stripe connection uses.",
+   "added": "2026-12-23",
+   "guide": "best-mcp-servers"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Corrected the voice row: Anthropic lists voice mode on every Claude plan.",
+   "mean": "Trying both is still the pick. Images and live video are on ChatGPT Plus.",
+   "added": "2026-12-23",
+   "guide": "chatgpt-plus-vs-claude-pro"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added that an unused limit reset expires, and is lost when a cancellation or downgrade takes effect.",
+   "mean": "Check the expiry date in Settings before you save one.",
+   "added": "2026-12-23",
+   "guide": "claude-limit-reset"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the holiday usage offer and the shared daily and weekly limits on some Team plans.",
+   "mean": "Count your normal week after 3 January.",
+   "added": "2026-12-23",
+   "guide": "claude-usage-limits"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Moved the API prices to Sonnet 5.6 and Opus 5.6.",
+   "mean": "The prices are the same as before.",
+   "added": "2026-12-23",
+   "guide": "how-many-tokens-in-claude-pro"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added how Fable works on Team: usage credits on Standard seats, included on Premium up to half the weekly limit.",
+   "mean": "Standard seats are still where most teams should start.",
+   "added": "2026-12-23",
+   "guide": "claude-team-plan"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added messaging between projects, in beta on Pro, Max and Ultra since 22 December.",
+   "mean": "Pro is still the pick. Max gets nothing extra here.",
+   "added": "2026-12-23",
+   "guide": "claude-pro-vs-max"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added that Opus 5.6 and Sonnet 5.6 are off on Enterprise until an owner turns them on.",
+   "mean": "Opus is still the default. This only affects Enterprise.",
+   "added": "2026-12-23",
+   "guide": "claude-sonnet-vs-opus"
+  },
   {
    "date": "2026-12-22",
    "kind": "page",

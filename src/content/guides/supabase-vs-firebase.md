@@ -12,7 +12,7 @@ Both give you a database, sign-in and file storage without running servers. The 
 | Free plan | 500 MB database, 50,000 monthly users, 2 projects | 1 GiB stored, 50,000 reads a day, 50,000 monthly users |
 | First paid step | Pro, from $25 a month | Blaze, pay for what you use |
 | How the bill grows | With compute, storage and data transfer | With every read, write and delete |
-| Spend cap | On by default on Pro | Not listed on Firebase’s pricing page |
+| Spend cap | On by default on Pro | In preview for [4 services](https://firebase.google.com/docs/projects/billing/spend-caps), Cloud Functions among them. None for Firestore |
 | Mobile and offline | Possible, with more work | A core strength |
 | Leaving | Standard Postgres export | A rewrite of your data model |
 | Uncle’s verdict | Good pick. For web apps with related data and a need for predictable bills | Good pick. For mobile-first apps that sync and work offline |
@@ -63,7 +63,7 @@ Cloud Functions and Cloud Storage need Blaze. So most real apps are on Blaze fro
 
 **Is Supabase reliable enough?** It is a managed Postgres database with daily backups on Pro. Uncle would not run a paying product on the Free plan, because there are no automatic backups and idle projects pause.
 
-**Does Firebase have SQL now?** Google added a Postgres-backed option to Firebase, called Data Connect. Third-party trackers report it was renamed and made generally available in 2026. Uncle has not checked that against Google’s own page, so treat it as a lead to verify.
+**Does Firebase have SQL now?** Yes. Google added a Postgres-backed option to Firebase, [generally available since 9 April 2025](https://firebase.blog/posts/2025/04/dataconnect-general-availability/). It was called Data Connect and has been [Firebase SQL Connect since 29 April 2026](https://firebase.blog/posts/2026/04/whats-new-sql-connect/).
 
 **Which is easier for a beginner?** Firebase is quicker on the first day. Supabase is easier on day 400, when you need a report that joins five kinds of record.
 

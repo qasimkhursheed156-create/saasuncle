@@ -40,7 +40,7 @@ This page is part of Uncle’s answers on [work software](/work-software/), the 
 
 | Plan | Price | What changes |
 | --- | --- | --- |
-| Free | $0 | 5 MB file uploads, 7 days of page history. Blocks are limited for teams |
+| Free | $0 | 5 MB file uploads, 7 days of page history. [Blocks are limited](https://www.notion.com/help/understanding-block-usage), for 1 person too |
 | Plus | $10 a seat a month | 5 GB uploads, 30 days of history |
 | Business | $20 a seat a month | 90 days of history, plus AI credits for each seat |
 | Enterprise | Custom | Single sign-on, audit log, more control |

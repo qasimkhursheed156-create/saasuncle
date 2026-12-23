@@ -10,7 +10,7 @@ Paid Claude plans have two limits and they refill on different clocks. The sessi
 | --- | --- | --- |
 | 5-hour session limit | Every 5 hours | Good pick. Plan short breaks around it |
 | Weekly limit | Once a week, at your account’s fixed time | Good pick. Put it in your calendar |
-| A limit reset from Anthropic | When you choose to use it | Not sure. Keep it for a deadline |
+| A limit reset from Anthropic | When you choose to use it, before it expires | Not sure. Keep it for a deadline, and check its expiry date in Settings > Usage |
 
 **Why check your own screen.** The weekly time differs from account to account. A time you read in a forum is someone else’s.
 
@@ -35,6 +35,8 @@ Anthropic sometimes gives eligible plans a limit reset. When you use one, it put
 - **A five-hour reset** refills your session limit.
 - **A weekly reset** refills your weekly limit.
 - **A Fable limit reset** gives back the weekly usage you spent on Fable models.
+
+[An unused reset expires](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset) on the day and time shown on the offer, and you lose it once a cancellation or a move to a smaller plan takes effect. The [holiday 2026 reset](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) is one example: paid plans started before 21 December 2026 at 10am PT got 1 reset, to use by 24 December at 11:59pm PT.
 
 Your weekly limit still refills on its usual day and time afterwards. These are given occasionally, so Uncle would not plan a working week around having one.
 

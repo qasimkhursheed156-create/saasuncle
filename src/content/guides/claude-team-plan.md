@@ -14,7 +14,7 @@ Say you run a 5-person team where everyone uses Claude most days. Five Standard 
 
 **Why Team.** The work is the same Claude your people already use. What changes is the running of it: one card, one admin screen, single sign-on, and your content is not used for training by default.
 
-**The catch.** Team needs at least 2 seats and takes card payment only. It has no audit logs, no SCIM and no invoicing. Each seat belongs to one named person, so a seat cannot be shared.
+**The catch.** Team needs at least 2 seats and takes card payment only. It has no audit logs, no SCIM and no invoicing. Each seat belongs to one named person, so a seat cannot be shared. Fable, Anthropic’s top model, is not included on a Standard seat, where it [runs on usage credits](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan). A Premium seat includes it, up to half the weekly limit.
 
 **The way out.** Easy on monthly billing. Remove seats or cancel and the plan runs to the end of the period you paid for. On yearly billing you have paid for the year up front, so start monthly.
 
@@ -38,6 +38,7 @@ Still deciding which [AI assistant](/ai-assistants/) the team should pay for at 
 | Billed yearly | $20 a seat a month | $100 a seat a month |
 | Usage in each session | 1.25 times Pro | 6.25 times Pro |
 | API credits added to the shared pool | $20 a month | $100 a month |
+| Fable | Usage credits only | Included, up to half the weekly limit |
 
 A team is 2 to 150 seats. Seats can be added part way through a term. The API credits from every seat go into one pool, capped at $500 a month. Past 150 seats you move to Enterprise.
 

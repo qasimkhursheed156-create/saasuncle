@@ -66,7 +66,7 @@ If you settled on Sonnet earlier this year because Opus was too dear, that was a
 | Default effort in the Claude apps and Claude Code | Medium | Medium |
 | Default effort on the API | Medium | Medium |
 | Reliable knowledge cutoff | October 2026 | October 2026 |
-| Plans | Pro, Max, Ultra, Team, Enterprise | Every plan, including Free |
+| Plans | Pro, Max, Ultra and Team. On Enterprise once an owner turns it on | Every plan, including Free. On Enterprise once an owner turns it on |
 
 Both read text and images, use tools and work in many languages. The window and the output limit are the same, so long documents are no reason to pick one over the other.
 
@@ -251,7 +251,7 @@ Not always. On long jobs Sonnet can use more, because it takes more turns. In on
 
 ### Can businesses use Opus and Sonnet together?
 
-Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta.
+Yes, and most should. Route clear, high-volume work to Sonnet and send the hard or high-stakes cases to Opus. On Enterprise, both 5.6 models are [off until an owner turns them on](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6) in Organization settings > Models. On the API, Sonnet can also consult Opus through the advisor tool, which is in beta.
 
 On the API, Opus 5.6 requires data retention by default. If your organization has zero data retention and is not eligible to keep it with Opus 5.6, requests return an error until you turn retention on. Anthropic points those organizations to Opus 5.5.
 

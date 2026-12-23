@@ -25,7 +25,7 @@ This page is one part of Uncle’s guide to [Claude pricing](/guides/claude-pric
 
 - **You write and edit for a living.** Uncle would try Claude Pro first, then give ChatGPT Plus the same brief.
 - **You build software.** Both include a coding agent: Claude Code on Pro, Codex on Plus. Try each on the same small task in your own project.
-- **You need images or voice.** ChatGPT Plus lists image creation and voice with live video. Anthropic’s pricing page lists neither for Claude.
+- **You need images or voice.** ChatGPT Plus lists image creation and voice with live video. Anthropic’s pricing page lists voice mode on every Claude plan. It does not list live video or image creation.
 - **You run a small team.** That is a different question. See the [Claude Team plan](/guides/claude-team-plan/).
 
 ## What each plan includes
@@ -36,7 +36,7 @@ This page is one part of Uncle’s guide to [Claude pricing](/guides/claude-pric
 | Usage limits | 5-hour and weekly | 5-hour and weekly, shared with Codex |
 | Coding agent | Claude Code | Codex |
 | Image creation | Not listed | Yes |
-| Voice | Not listed | Voice with live video |
+| Voice | Voice mode | Voice with live video |
 | Research | Included | Expanded deep research |
 | Past the limit | Usage credits | ChatGPT credits |
 

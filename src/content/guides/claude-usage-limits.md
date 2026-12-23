@@ -13,6 +13,8 @@ Paid plans have two limits. A session limit refills every 5 hours. A weekly limi
 | Max | Yes, 5 times Pro | Yes, 5 times Pro | Not sure. Try for a month if Pro stops you often |
 | Ultra | None once your account is verified | Yes, 10 times Pro | Skip it, unless Max still runs out |
 
+The holidays are not a normal week. Until 3 January 2027 at 4pm PT, usage on Pro, Max, Ultra and Team [counts half as much](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) against the 5-hour and weekly limits, if your account was created before 21 December 2026 at 10am PT. Count your week after 3 January.
+
 **Why count first.** How fast you reach a limit depends on the model you use, how long your chats are and how large your files are. Two people on the same plan can have very different weeks.
 
 **The catch.** Anthropic gives multiples between plans, not message counts. Nobody can tell you in advance how many messages you get.
@@ -39,7 +41,7 @@ This page is one part of Uncle’s guide to [Claude pricing](/guides/claude-pric
 
 ## Team seats
 
-A Standard seat on Team has 1.25 times the Pro allowance in each session. A Premium seat has 6.25 times. Both have a weekly limit. Uncle covers the trade in the [Claude Team plan](/guides/claude-team-plan/) guide.
+A Standard seat on Team has 1.25 times the Pro allowance in each session. A Premium seat has 6.25 times. Both have a weekly limit, and some Team plans have shared daily and weekly limits on the team’s total usage. Uncle covers the trade in the [Claude Team plan](/guides/claude-team-plan/) guide.
 
 ## How to try it
 
@@ -59,7 +61,7 @@ A Standard seat on Team has 1.25 times the Pro allowance in each session. A Prem
 
 ### Does Claude have a daily limit?
 
-Not a daily one. Paid plans have a limit that refills every 5 hours and a weekly limit.
+Not for one person. Paid plans have a limit that refills every 5 hours and a weekly limit. Some Team plans also have [shared daily and weekly limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) on the whole team’s usage.
 
 ### What happens when I hit the Claude usage limit?
 
