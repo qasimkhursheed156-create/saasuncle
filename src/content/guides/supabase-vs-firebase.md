@@ -53,7 +53,7 @@ Past the Pro quotas, extra monthly users cost $0.00325 each. The spend cap is on
 | Spark | $0 | Firestore with 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes a day. Sign-in for 50,000 monthly users. No Cloud Functions and no Cloud Storage |
 | Blaze | Pay as you go | The same free amounts, then Google Cloud rates. Cloud Functions with 2 million calls a month free, then $0.40 a million |
 
-Cloud Functions and Cloud Storage need Blaze. So most real apps are on Blaze from early on, even while the bill is close to $0.
+Cloud Functions and Cloud Storage need Blaze. So most real apps are on Blaze from early on, even while the bill is close to $0. On Blaze, Remote Config is billed past 100,000 fetches a day, from $0.06 per 10,000. Blaze projects that used it before 1 September 2026 are billed from 1 February 2027.
 
 ## The concerns people actually have
 

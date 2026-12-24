@@ -85,7 +85,7 @@ ANSWERS = [
          why='Opus handles vague asks and long, multi-step jobs better and often needs fewer turns.',
          catch='It costs twice as much per token and fills your plan\u2019s usage faster.',
          out='Free and instant. Switch models from the menu, or with /model in Claude Code.',
-         more='Cheaper per token is not cheaper per job. In one five-build test, Opus finished for $107.67 against Sonnet\u2019s $118.33, and 154 minutes sooner.'),
+         more='Cheaper per token is not cheaper per job. In one five-build test on the 5.5 models, run before 21 December 2026, Opus finished for $107.67 against Sonnet\u2019s $118.33, and 154 minutes sooner.'),
     dict(q='Cursor or Claude Code for coding?', short='Cursor or Claude Code?', pick='Claude Code', price='On Claude Pro, $20 a month', mark='good',
          href='/guides/cursor-vs-claude-code/',
          why='Your $20 covers Claude\u2019s best coding models. Cursor, now Grok Build, charges extra for Claude on top of $30.',

@@ -87,7 +87,7 @@ On the web or desktop, go to Settings, then Billing, then Cancel. On a phone, us
 
 ### Do I get a refund when I cancel Claude?
 
-Usually not. Cancelling stops the next charge. Residents of the EU and UK may get a prorated refund within 14 days of purchase.
+Usually not. Cancelling stops the next charge. Residents of the European Economic Area and the UK may get a prorated refund within 14 days of purchase.
 
 ### What happens to my usage credits if I cancel?
 

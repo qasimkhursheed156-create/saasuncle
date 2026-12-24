@@ -52,7 +52,7 @@ The gap is narrower than it was. Claude Code now runs in VS Code, JetBrains, a d
 
 |  | Claude Code | Grok Build (formerly Cursor) |
 | --- | --- | --- |
-| Made by | Anthropic | SpaceX (SpaceXAI) |
+| Made by | Anthropic | SpaceX (SpaceXSI) |
 | What it is | Coding agent | AI code editor, a fork of VS Code, with agents |
 | Where it runs | Terminal, VS Code, JetBrains, desktop app, browser, iPhone and Android app | Desktop editor, terminal (grok), cloud agents, web, iPhone app, Android app in beta |
 | Models | Claude only: Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 | Grok 4.7, 4.6, 4.5 and Composer 2.5 included. Claude, Gemini and GPT at extra cost |
