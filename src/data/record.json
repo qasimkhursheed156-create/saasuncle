@@ -113,6 +113,10 @@
       "claude-sonnet-vs-opus": "detail",
       "claude-limit-reset": "watching"
      }
+    },
+    {
+     "at": "2026-12-24T11:42:00Z",
+     "n": 0
     }
    ]
   },
@@ -185,6 +189,13 @@
      "guides": {
       "cursor-vs-claude-code": "detail"
      }
+    },
+    {
+     "at": "2026-12-24T11:56:00Z",
+     "n": 3,
+     "guides": {
+      "cursor-pricing": "detail"
+     }
     }
    ]
   },
@@ -254,6 +265,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-24T12:08:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "watching"
+     }
     }
    ]
   },
@@ -320,6 +338,10 @@
      "guides": {
       "supabase-vs-firebase": "detail"
      }
+    },
+    {
+     "at": "2026-12-24T12:20:00Z",
+     "n": 1
     }
    ]
   },
@@ -365,6 +387,13 @@
       "how-to-cancel-claude": "detail",
       "how-to-cancel-canva": "failed",
       "how-to-cancel-base44": "failed"
+     }
+    },
+    {
+     "at": "2026-12-24T12:30:00Z",
+     "n": 0,
+     "guides": {
+      "how-to-cancel-canva": "failed"
      }
     }
    ]
@@ -533,6 +562,15 @@
    "mean": "The steps to cancel are the same.",
    "added": "2026-12-24",
    "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added yearly prices for the new plans: Plus $80, Premium $300, Super $1,000 and Ultra $2,000 a year.",
+   "mean": "The pick stands. Teams seats are still billed monthly only.",
+   "added": "2026-12-24",
+   "guide": "cursor-pricing"
   },
   {
    "date": "2026-12-23",

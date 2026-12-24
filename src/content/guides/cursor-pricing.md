@@ -12,10 +12,10 @@ One thing first. Cursor is now called Grok Build. SpaceX bought it, and the name
 | --- | --- | --- | --- |
 | Old Cursor Pro, Pro+ or Ultra | Your existing price | Two monthly pools: included models and other models | Good pick if you have it. Keep it |
 | Free | $0 | Limited agent requests. No cloud agents | Fine for a look around |
-| Plus | $8 a month | Agent included. Grok and Composer models only | Good pick to try it cheaply |
-| Premium | $30 a month | 4 times Plus, cloud agents, code hosting, AI code review | Good pick for daily use on Grok models |
-| Super | $100 a month | 15 times Plus | Not sure. Only once Premium runs out often |
-| Ultra | $200 a month | 50 times Plus | Skip it, unless Super still runs out |
+| Plus | $8 a month, or $80 a year | Agent included. Grok and Composer models only | Good pick to try it cheaply |
+| Premium | $30 a month, or $300 a year | 4 times Plus, cloud agents, code hosting, AI code review | Good pick for daily use on Grok models |
+| Super | $100 a month, or $1,000 a year | 15 times Plus | Not sure. Only once Premium runs out often |
+| Ultra | $200 a month, or $2,000 a year | 50 times Plus | Skip it, unless Super still runs out |
 
 **Why it splits this way.** The new plans bundle Grok Build with Grok chat and X in one shared weekly usage pool. Grok 4.7, 4.6, 4.5 and Composer 2.5 come out of that pool. Claude, Gemini, GPT and Muse models don't. On Premium and above they are paid at API list price from prepaid credit. On Free and Plus you cannot use them at all.
 
@@ -23,7 +23,7 @@ One thing first. Cursor is now called Grok Build. SpaceX bought it, and the name
 
 **The way out.** Easy to cancel. Hard to come back: the help docs say the legacy plans continue for existing customers, and nothing on the page says a new customer can join one. Treat leaving an old plan as one-way.
 
-Checked against [grok.com/pricing](https://grok.com/pricing) and the Grok Build [models and pricing docs](https://docs.grok.com/build/agents-window/models-and-pricing), last updated 23 November 2026, on 22 December 2026. Prices are US web prices before tax.
+Checked against [grok.com/pricing](https://grok.com/pricing) and the Grok Build [models and pricing docs](https://docs.grok.com/build/agents-window/models-and-pricing), last updated 23 November 2026, on 22 December 2026. Yearly prices are from the [subscription pricing docs](https://docs.grok.com/x-subscription/pricing), last updated 16 December 2026, on 24 December 2026. Teams seats are billed monthly only. Prices are US web prices before tax.
 
 ## If this is you
 
@@ -68,9 +68,9 @@ From Grok Build's own pages, checked 22 December 2026.
 
 | Setup | Cost for the year |
 | --- | --- |
-| 1 developer on Plus | $96 |
-| 1 developer on Premium | $360 |
-| 1 developer on Super | $1,200 |
+| 1 developer on Plus | $96 paid monthly, or $80 paid yearly |
+| 1 developer on Premium | $360 paid monthly, or $300 paid yearly |
+| 1 developer on Super | $1,200 paid monthly, or $1,000 paid yearly |
 | 1 developer on Premium plus about $50 a month of Claude tokens | $960 |
 
 That last row is an illustration, not a quote. Claude tokens depend entirely on how you work, so set the monthly overage cap before the first invoice does the teaching.
