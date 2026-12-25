@@ -52,7 +52,8 @@ On Android, for a plan bought in the app: open the Google Play Store, tap your p
 | --- | --- |
 | Apps | Up to 5 stay published. Any others go offline |
 | Custom domain | Stops working |
-| Credits | 100 integration credits a month, plus 25 message credits in your personal workspace |
+| Credits | 100 integration credits a month, plus 25 message credits a month in your personal workspace, at most 5 a day |
+| Superagent | Keeps working, but its phone number, if it has one, is released. Base44’s page does not say if you can get the same number back |
 | Workflows | Need Builder or higher |
 | ZIP export and GitHub | Need Builder or higher |
 

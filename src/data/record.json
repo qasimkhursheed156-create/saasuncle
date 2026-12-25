@@ -117,6 +117,13 @@
     {
      "at": "2026-12-24T11:42:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-24T23:45:00Z",
+     "n": 4,
+     "guides": {
+      "chatgpt-plus-vs-claude-pro": "detail"
+     }
     }
    ]
   },
@@ -196,6 +203,10 @@
      "guides": {
       "cursor-pricing": "detail"
      }
+    },
+    {
+     "at": "2026-12-24T23:58:00Z",
+     "n": 3
     }
    ]
   },
@@ -272,6 +283,10 @@
      "guides": {
       "best-mcp-servers": "watching"
      }
+    },
+    {
+     "at": "2026-12-25T00:07:00Z",
+     "n": 0
     }
    ]
   },
@@ -342,6 +357,10 @@
     {
      "at": "2026-12-24T12:20:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-25T00:21:00Z",
+     "n": 1
     }
    ]
   },
@@ -393,6 +412,15 @@
      "at": "2026-12-24T12:30:00Z",
      "n": 0,
      "guides": {
+      "how-to-cancel-canva": "failed"
+     }
+    },
+    {
+     "at": "2026-12-25T00:31:00Z",
+     "n": 3,
+     "guides": {
+      "how-to-cancel-chatgpt": "detail",
+      "how-to-cancel-base44": "detail",
       "how-to-cancel-canva": "failed"
      }
     }
@@ -527,6 +555,33 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-25",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added that text chats on Instant do not count toward ChatGPT Plus limits. Reasoning, voice and images do.",
+   "mean": "Trying both is still the pick. Light chat goes further on Plus.",
+   "added": "2026-12-25",
+   "guide": "chatgpt-plus-vs-claude-pro"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the Free plan’s cap of 5 message credits a day, and that a Superagent’s phone number is released when you cancel.",
+   "mean": "The steps to cancel are the same. Tell anyone who uses that number first.",
+   "added": "2026-12-25",
+   "guide": "how-to-cancel-base44"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Pointed the source link to OpenAI’s current article on cancelling.",
+   "mean": "The steps to cancel are the same.",
+   "added": "2026-12-25",
+   "guide": "how-to-cancel-chatgpt"
+  },
   {
    "date": "2026-12-24",
    "kind": "page",

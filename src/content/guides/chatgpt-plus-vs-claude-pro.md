@@ -13,7 +13,7 @@ Which to try first depends on your week. Say you mostly write, plan and work thr
 
 **Why try both.** The price is the same and the exit is free, so the cheapest way to know is one month of each on your real work.
 
-**The catch.** Both plans have a 5-hour limit and a weekly limit, and neither maker publishes a fixed number of messages. Heavy days will hit a wall on either.
+**The catch.** Both plans have a 5-hour limit and a weekly limit, and neither maker publishes a fixed number of messages. On ChatGPT Plus, text chats on Instant do not count toward the limits. Reasoning, voice and images do. Heavy days will hit a wall on either.
 
 **The way out.** Easy. Both bill monthly. Only Claude Pro offers a yearly plan, at $200 up front, so leave that until you have chosen.
 
@@ -70,7 +70,7 @@ Yes, $20 a month each. Claude Pro also has a yearly plan at $200.
 
 ### Do both have usage limits?
 
-Yes. Both have a 5-hour limit and a weekly limit, and both sell credits to keep going past them.
+Yes. Both have a 5-hour limit and a weekly limit, and both sell credits to keep going past them. On ChatGPT Plus, text chats on Instant do not count toward those limits.
 
 ### Can I use both?
 

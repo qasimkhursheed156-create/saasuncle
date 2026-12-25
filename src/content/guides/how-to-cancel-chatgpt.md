@@ -19,7 +19,7 @@ Cancelling stops the next renewal. You keep the paid plan until the end of the p
 
 **The way out.** You can subscribe again at any time. Cancelling a plan does not delete your account.
 
-Checked against OpenAI’s help pages on [cancelling a ChatGPT subscription](https://help.openai.com/en/articles/7232927) and on [refunds](https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription) on 20 December 2026.
+Checked against OpenAI’s help pages on [cancelling a ChatGPT subscription](https://help.openai.com/articles/7905690) and on [refunds](https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription) on 20 December 2026.
 
 ## If this is you
 
