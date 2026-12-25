@@ -36,7 +36,7 @@ Anthropic sometimes gives eligible plans a limit reset. When you use one, it put
 - **A weekly reset** refills your weekly limit.
 - **A Fable limit reset** gives back the weekly usage you spent on Fable models.
 
-[An unused reset expires](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset) on the day and time shown on the offer, and you lose it once a cancellation or a move to a smaller plan takes effect. The [holiday 2026 reset](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) is one example: paid plans started before 21 December 2026 at 10am PT got 1 reset, to use by 24 December at 11:59pm PT.
+[An unused reset expires](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset) on the day and time shown on the offer, and you lose it once a cancellation or a move to a smaller plan takes effect. The [holiday 2026 reset](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) was one example. Paid plans started before 21 December 2026 at 10am PT got 1 reset, and it expired on 24 December at 11:59pm PT.
 
 Your weekly limit still refills on its usual day and time afterwards. These are given occasionally, so Uncle would not plan a working week around having one.
 

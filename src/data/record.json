@@ -124,6 +124,14 @@
      "guides": {
       "chatgpt-plus-vs-claude-pro": "detail"
      }
+    },
+    {
+     "at": "2026-12-25T11:43:00Z",
+     "n": 3,
+     "guides": {
+      "claude-limit-reset": "detail",
+      "is-claude-pro-worth-it": "watching"
+     }
     }
    ]
   },
@@ -207,6 +215,13 @@
     {
      "at": "2026-12-24T23:58:00Z",
      "n": 3
+    },
+    {
+     "at": "2026-12-25T11:56:00Z",
+     "n": 1,
+     "guides": {
+      "claude-code-vs-codex": "detail"
+     }
     }
    ]
   },
@@ -287,6 +302,13 @@
     {
      "at": "2026-12-25T00:07:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-25T12:06:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "watching"
+     }
     }
    ]
   },
@@ -361,6 +383,10 @@
     {
      "at": "2026-12-25T00:21:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-25T12:19:00Z",
+     "n": 0
     }
    ]
   },
@@ -421,6 +447,13 @@
      "guides": {
       "how-to-cancel-chatgpt": "detail",
       "how-to-cancel-base44": "detail",
+      "how-to-cancel-canva": "failed"
+     }
+    },
+    {
+     "at": "2026-12-25T12:31:00Z",
+     "n": 0,
+     "guides": {
       "how-to-cancel-canva": "failed"
      }
     }
@@ -581,6 +614,24 @@
    "mean": "The steps to cancel are the same.",
    "added": "2026-12-25",
    "guide": "how-to-cancel-chatgpt"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Corrected the ChatGPT Business minimum: a new workspace starts with 1 paid seat, not 2 users.",
+   "mean": "The pick stands. The price is still $25 a seat a month, or $20 yearly.",
+   "added": "2026-12-25",
+   "guide": "claude-code-vs-codex"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Marked Anthropic’s holiday 2026 reset as expired. It ended on 24 December 2026 at 11:59pm PT.",
+   "mean": "The way resets work is the same. An unused holiday reset is gone.",
+   "added": "2026-12-25",
+   "guide": "claude-limit-reset"
   },
   {
    "date": "2026-12-24",

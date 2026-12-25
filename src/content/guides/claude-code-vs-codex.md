@@ -13,7 +13,7 @@ If you pay for neither, Uncle would lean, to the best of his knowledge, toward C
 | Codex on ChatGPT Go | $8 a month | Light coding tasks only | Not sure. A cheap look, not a daily tool |
 | Claude Max or Ultra | $100 or $200 a month | 5 or 10 times Pro | Only after Pro stops you several times a week |
 | ChatGPT Pro | $100, $200 or $500 a month | No 5-hour Codex limit at the moment | Only after Plus stops you several times a week |
-| Team seats | Claude Team from $25 a seat a month, or $20 yearly. ChatGPT Business $25 monthly, or $20 yearly, 2 or more users | Admin, shared billing | Good pick for 3 or more developers |
+| Team seats | Claude Team from $25 a seat a month, or $20 yearly. ChatGPT Business $25 a seat monthly, or $20 yearly, from 1 seat | Admin, shared billing | Good pick for 3 or more developers |
 
 **Why decide by what you already pay for.** Both entry plans are $20 and both include chat. Paying twice to code is the mistake. The plan you already have is a free trial of its agent.
 
