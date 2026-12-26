@@ -132,6 +132,10 @@
       "claude-limit-reset": "detail",
       "is-claude-pro-worth-it": "watching"
      }
+    },
+    {
+     "at": "2026-12-25T23:43:00Z",
+     "n": 0
     }
    ]
   },
@@ -222,6 +226,10 @@
      "guides": {
       "claude-code-vs-codex": "detail"
      }
+    },
+    {
+     "at": "2026-12-25T23:58:00Z",
+     "n": 2
     }
    ]
   },
@@ -309,6 +317,13 @@
      "guides": {
       "best-mcp-servers": "watching"
      }
+    },
+    {
+     "at": "2026-12-26T00:07:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -387,6 +402,10 @@
     {
      "at": "2026-12-25T12:19:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-26T00:21:00Z",
+     "n": 1
     }
    ]
   },
@@ -455,6 +474,14 @@
      "n": 0,
      "guides": {
       "how-to-cancel-canva": "failed"
+     }
+    },
+    {
+     "at": "2026-12-26T00:34:00Z",
+     "n": 5,
+     "guides": {
+      "how-to-cancel-claude": "detail",
+      "how-to-cancel-canva": "detail"
      }
     }
    ]
@@ -554,7 +581,7 @@
   "how-to-cancel-canva": {
    "desk": "cancel",
    "published": "2026-12-20T20:45:00Z",
-   "fixing": false
+   "fixing": true
   },
   "how-to-cancel-claude": {
    "desk": "cancel",
@@ -588,6 +615,24 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-26",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Updated the refund steps: a web refund also cancels the plan, an Apple refund does not, and Android purchases now have their own line.",
+   "mean": "The steps to cancel are the same. On iPhone, cancel as well as asking for the refund.",
+   "added": "2026-12-26",
+   "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added which plans can be paused: monthly plans, and annual plans with less than 2 months to renewal. Not plans bought through the App Store.",
+   "mean": "Pausing is still the way out if you only need Canva for part of the year.",
+   "added": "2026-12-26",
+   "guide": "how-to-cancel-canva"
+  },
   {
    "date": "2026-12-25",
    "kind": "page",

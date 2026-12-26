@@ -13,7 +13,7 @@ The cancellation takes effect at the end of your current billing period. You kee
 | Android app | Side menu, Billing, Manage subscriptions, then Google Play |
 | A Team plan | Organization settings, Billing, by an owner |
 
-**Why it trips people up.** A plan bought in a phone app is billed by Apple or Google. It has to be cancelled there, and a refund has to be asked for there.
+**Why it trips people up.** A plan bought in a phone app is billed by Apple or Google. It has to be cancelled there. For a plan bought on an iPhone, you ask Apple for the refund too.
 
 **The catch.** Cancel at least 24 hours before your next billing date. Usage credits you bought are not refunded when you cancel. They stay on the account, and they only work again with an active paid plan.
 
@@ -62,9 +62,10 @@ After the plan ends you are on the Free plan, which has smaller usage limits, no
 Anthropic says payments are non-refundable except where its terms or the law say otherwise.
 
 - **European Economic Area and UK.** You may get a refund within 14 days of purchase, prorated for what you have used.
-- **Web and desktop purchases.** Ask in the app: click your name, choose Get help, send a message and choose the refund request option. It checks your eligibility.
+- **Web and desktop purchases.** Ask in the app: click your name, select Help, then Get help, send a message and choose Claude Refund Request. It checks your eligibility.
 - **iPhone purchases.** Apple decides. Ask at reportaproblem.apple.com.
-- **Asking for a refund is separate from cancelling.** Do both if you want both.
+- **Android purchases.** Anthropic’s support team checks your eligibility before helping with a refund. If the plan has already ended, have your Google Play email or order number ready.
+- **Does a refund cancel the plan?** On the web, an eligible refund request cancels and refunds the plan in the same support chat. On iPhone, asking Apple for a refund does not cancel the plan, so cancel as well.
 
 ## Before you cancel
 

@@ -17,9 +17,9 @@ Your designs are not deleted. You keep the paid features until the end of the pe
 
 **The catch.** If you are on the older Canva Teams plan and cancel it, you cannot sign up for Teams again. Canva no longer sells it. Coming back would mean Canva Pro for one person or Canva Business for a team.
 
-**The way out.** You can pause instead. Eligible plans can be paused for up to 3 months with no charge, and the plan restarts by itself at the same price.
+**The way out.** You can pause instead. Monthly plans, and annual plans with less than 2 months to renewal, can be paused for up to 3 months with no charge, and the plan restarts by itself at the same price. The pause starts when your current billing period ends. Plans bought through the App Store cannot be paused.
 
-Checked against Canva’s help pages on [cancelling a Canva plan](https://www.canva.com/help/cancel-canva-plan/) and on Canva Teams on 20 December 2026.
+Checked against Canva’s help pages on [cancelling a Canva plan](https://www.canva.com/help/cancel-canva-plan/), on [pausing a plan](https://www.canva.com/help/pause-annual-canva-plan/) and on Canva Teams on 20 December 2026.
 
 ## If this is you
 
@@ -88,7 +88,7 @@ No. Your account and designs stay available on Canva Free.
 
 ### Can I pause Canva Pro instead of cancelling?
 
-Yes. Eligible Pro, Teams and Business plans can be paused for up to 3 months with no charge.
+Yes, on a monthly plan, or on an annual plan with less than 2 months to renewal. The pause lasts up to 3 months with no charge. Plans bought through the App Store cannot be paused.
 
 ### How do I cancel Canva on my phone?
 

@@ -190,7 +190,7 @@ ANSWERS.append(dict(q='How do I cancel ChatGPT?', short='Cancel ChatGPT?', pick=
 ANSWERS.append(dict(q='How do I cancel Canva?', short='Cancel Canva?', pick='Settings, Billing, Cancel plan', price='Or pause for up to 3 months', mark='good', href='/guides/how-to-cancel-canva/',
          why='A Canva plan belongs to a team, so it can sit in a different team or account from the one you are in.',
          catch='The older Canva Teams plan cannot be bought again once cancelled.',
-         out='Pause instead. Eligible plans pause for up to 3 months with no charge.',
+         out='Pause instead. Monthly plans, and annual plans close to renewal, pause for up to 3 months with no charge.',
          more='Download final copies of client work before the paid period ends.'))
 ANSWERS.append(dict(q='How do I cancel Claude?', short='Cancel Claude?', pick='Settings, then Billing', price='Access runs to the period end', mark='good', href='/guides/how-to-cancel-claude/',
          why='A plan bought in a phone app is billed by Apple or Google and has to be cancelled there.',
