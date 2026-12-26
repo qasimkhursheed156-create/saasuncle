@@ -136,6 +136,10 @@
     {
      "at": "2026-12-25T23:43:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-26T11:46:00Z",
+     "n": 0
     }
    ]
   },
@@ -230,6 +234,10 @@
     {
      "at": "2026-12-25T23:58:00Z",
      "n": 2
+    },
+    {
+     "at": "2026-12-26T12:01:00Z",
+     "n": 1
     }
    ]
   },
@@ -324,6 +332,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-26T12:10:00Z",
+     "n": 2,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -406,6 +421,13 @@
     {
      "at": "2026-12-26T00:21:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-26T12:20:00Z",
+     "n": 1,
+     "guides": {
+      "gohighlevel-vs-hubspot": "watching"
+     }
     }
    ]
   },
@@ -479,6 +501,14 @@
     {
      "at": "2026-12-26T00:34:00Z",
      "n": 5,
+     "guides": {
+      "how-to-cancel-claude": "detail",
+      "how-to-cancel-canva": "detail"
+     }
+    },
+    {
+     "at": "2026-12-26T12:33:00Z",
+     "n": 2,
      "guides": {
       "how-to-cancel-claude": "detail",
       "how-to-cancel-canva": "detail"
@@ -630,6 +660,24 @@
    "effect": "unchanged",
    "what": "Added which plans can be paused: monthly plans, and annual plans with less than 2 months to renewal. Not plans bought through the App Store.",
    "mean": "Pausing is still the way out if you only need Canva for part of the year.",
+   "added": "2026-12-26",
+   "guide": "how-to-cancel-canva"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what happens when you cancel a gifted plan: you keep it until the gift’s end date.",
+   "mean": "The steps to cancel are the same. An older paid plan does not restart after a gift.",
+   "added": "2026-12-26",
+   "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added Canva’s refund rule: most subscriptions are not refundable, but Canva reviews every request.",
+   "mean": "The steps to cancel are the same. If you paid through Apple, ask Apple.",
    "added": "2026-12-26",
    "guide": "how-to-cancel-canva"
   },

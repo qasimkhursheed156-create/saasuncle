@@ -19,7 +19,7 @@ Your designs are not deleted. You keep the paid features until the end of the pe
 
 **The way out.** You can pause instead. Monthly plans, and annual plans with less than 2 months to renewal, can be paused for up to 3 months with no charge, and the plan restarts by itself at the same price. The pause starts when your current billing period ends. Plans bought through the App Store cannot be paused.
 
-Checked against Canva’s help pages on [cancelling a Canva plan](https://www.canva.com/help/cancel-canva-plan/), on [pausing a plan](https://www.canva.com/help/pause-annual-canva-plan/) and on Canva Teams on 20 December 2026.
+Checked against Canva’s help pages on [cancelling a Canva plan](https://www.canva.com/help/cancel-canva-plan/), on [pausing a plan](https://www.canva.com/help/pause-annual-canva-plan/), on [refunds](https://www.canva.com/help/subscription-refunds-variantb/) and on Canva Teams on 20 December 2026.
 
 ## If this is you
 
@@ -96,4 +96,4 @@ If you subscribed in the app, cancel in your Apple or Google Play subscriptions.
 
 ### Can I get a refund from Canva?
 
-Canva’s cancel page does not cover refunds. It points to a separate refunds article, so check that for your case.
+Usually not. Canva says subscriptions are in most cases not refundable, but it reviews every request and sometimes helps. If you subscribed through Apple, ask Apple for the refund. Cancelling stops future charges, and you keep paid features until the billing period ends.

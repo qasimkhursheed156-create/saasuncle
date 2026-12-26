@@ -49,6 +49,7 @@ For a Team plan: an Owner or Primary Owner goes to Organization settings, then B
 ## What you keep and what stops
 
 - **The paid plan runs to the end of the billing period.**
+- **A gifted plan runs to the gift’s end date.** If you cancel it, your account moves to the Free plan on that date. If you resubscribe before then, the gift still ends on that date, and the paid plan you had before it does not restart.
 - **Bought usage credits stay on the account** and cannot be used until a paid plan is active again.
 - **Monthly API credits stop.** The credits included with Max, Ultra and Team are not purchased, so they are not refunded. Ones you already have work until they expire at the end of the cycle.
 - **Limit resets may not survive.** Use any you have before the plan ends. Anthropic does not guarantee they will be there if you come back.
