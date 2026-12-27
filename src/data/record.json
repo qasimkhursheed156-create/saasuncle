@@ -140,6 +140,10 @@
     {
      "at": "2026-12-26T11:46:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-26T23:45:00Z",
+     "n": 0
     }
    ]
   },
@@ -238,6 +242,10 @@
     {
      "at": "2026-12-26T12:01:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-26T23:56:00Z",
+     "n": 0
     }
    ]
   },
@@ -339,6 +347,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-27T00:10:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "watching"
+     }
     }
    ]
   },
@@ -428,6 +443,13 @@
      "guides": {
       "gohighlevel-vs-hubspot": "watching"
      }
+    },
+    {
+     "at": "2026-12-27T00:20:00Z",
+     "n": 2,
+     "guides": {
+      "gohighlevel-vs-hubspot": "watching"
+     }
     }
    ]
   },
@@ -512,6 +534,13 @@
      "guides": {
       "how-to-cancel-claude": "detail",
       "how-to-cancel-canva": "detail"
+     }
+    },
+    {
+     "at": "2026-12-27T00:33:00Z",
+     "n": 1,
+     "guides": {
+      "how-to-cancel-base44": "detail"
      }
     }
    ]
@@ -645,6 +674,15 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-27",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added how to reach the workspace name in a phone browser: tap the menu icon at the top left first.",
+   "mean": "The steps to cancel are the same. This helps if you cannot see the workspace name on your phone.",
+   "added": "2026-12-27",
+   "guide": "how-to-cancel-base44"
+  },
   {
    "date": "2026-12-26",
    "kind": "page",

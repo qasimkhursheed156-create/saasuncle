@@ -35,7 +35,7 @@ This page is one of Uncle’s [cancel guides](/cancel/).
 On the web, for a plan bought on base44.com. The steps are the same in a phone browser:
 
 1. Sign in as the workspace owner and open the workspace that holds the plan.
-2. Select the workspace name at the bottom left.
+2. Select the workspace name at the bottom left. In a phone browser, tap the menu icon at the top left first to reach it.
 3. Select Workspace settings.
 4. Under General, select Plan & Subscriptions.
 5. If you had scheduled a downgrade, select Cancel Change first.
