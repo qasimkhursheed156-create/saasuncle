@@ -19,7 +19,7 @@ One thing first. Cursor is now called Grok Build. SpaceX bought it in August, an
 
 **The way out.** Easy. Claude Pro is monthly, so you can stop at the end of any month. Claude Code also installs as an extension inside Grok Build and VS Code, so you can keep your editor and add it.
 
-Checked against [claude.com/pricing](https://claude.com/pricing), the [Claude Code docs](https://code.claude.com/docs/en/overview), [grok.com/pricing](https://grok.com/pricing) and the [Grok Build models and pricing docs](https://docs.grok.com/build/agents-window/models-and-pricing).
+Checked against [claude.com/pricing](https://claude.com/pricing), the [Claude Code docs](https://code.claude.com/docs/en/overview), [grok.com/pricing](https://grok.com/pricing), the [Grok Build models and pricing docs](https://docs.grok.com/build/agents-window/models-and-pricing) and the maker’s post on the rename, [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build).
 
 ## What happened to Cursor in 2026
 

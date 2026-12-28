@@ -148,6 +148,10 @@
     {
      "at": "2026-12-27T11:47:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-27T23:45:00Z",
+     "n": 1
     }
    ]
   },
@@ -254,6 +258,13 @@
     {
      "at": "2026-12-27T12:00:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-27T23:57:00Z",
+     "n": 3,
+     "guides": {
+      "cursor-vs-claude-code": "detail"
+     }
     }
    ]
   },
@@ -369,6 +380,10 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-28T00:07:00Z",
+     "n": 0
     }
    ]
   },
@@ -469,6 +484,13 @@
     {
      "at": "2026-12-27T12:21:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-28T00:23:00Z",
+     "n": 2,
+     "guides": {
+      "notion-vs-obsidian": "watching"
+     }
     }
    ]
   },
@@ -568,6 +590,13 @@
      "guides": {
       "how-to-cancel-canva": "detail",
       "how-to-cancel-base44": "failed"
+     }
+    },
+    {
+     "at": "2026-12-28T00:31:00Z",
+     "n": 0,
+     "guides": {
+      "how-to-cancel-canva": "failed"
      }
     }
    ]
@@ -701,6 +730,15 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-28",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the maker's own post on Cursor becoming Grok Build to the sources.",
+   "mean": "The dates on the page were already right. You can now read them at the source.",
+   "added": "2026-12-28",
+   "guide": "cursor-vs-claude-code"
+  },
   {
    "date": "2026-12-27",
    "kind": "page",
