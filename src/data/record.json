@@ -152,6 +152,13 @@
     {
      "at": "2026-12-27T23:45:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-28T11:45:00Z",
+     "n": 1,
+     "guides": {
+      "claude-pro-vs-max": "watching"
+     }
     }
    ]
   },
@@ -265,6 +272,10 @@
      "guides": {
       "cursor-vs-claude-code": "detail"
      }
+    },
+    {
+     "at": "2026-12-28T11:58:00Z",
+     "n": 0
     }
    ]
   },
@@ -384,6 +395,13 @@
     {
      "at": "2026-12-28T00:07:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-28T12:09:00Z",
+     "n": 2,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -491,6 +509,10 @@
      "guides": {
       "notion-vs-obsidian": "watching"
      }
+    },
+    {
+     "at": "2026-12-28T12:21:00Z",
+     "n": 1
     }
    ]
   },
@@ -597,6 +619,14 @@
      "n": 0,
      "guides": {
       "how-to-cancel-canva": "failed"
+     }
+    },
+    {
+     "at": "2026-12-28T12:33:00Z",
+     "n": 2,
+     "guides": {
+      "how-to-cancel-canva": "detail",
+      "how-to-cancel-claude": "detail"
      }
     }
    ]
@@ -738,6 +768,24 @@
    "mean": "The dates on the page were already right. You can now read them at the source.",
    "added": "2026-12-28",
    "guide": "cursor-vs-claude-code"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added Linear to the makers that have retired their old /sse address.",
+   "mean": "The picks stand, and the Linear address on the page is right. If yours ends in /sse, change it.",
+   "added": "2026-12-28",
+   "guide": "best-mcp-servers"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what happens when you move from your own Claude plan to a Team plan: a plan bought directly from Anthropic is cancelled and part refunded for you.",
+   "mean": "The steps to cancel are the same. If you subscribed through the App Store, cancel with Apple first.",
+   "added": "2026-12-28",
+   "guide": "how-to-cancel-claude"
   },
   {
    "date": "2026-12-27",

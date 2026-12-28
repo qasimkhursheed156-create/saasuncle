@@ -28,6 +28,7 @@ This page is one of Uncle’s [cancel guides](/cancel/). If you are deciding whe
 - **Say you are on Max at $100 a month and it is more than you use.** Uncle would step down to Pro at $20 a month before cancelling outright. See [Claude Pro vs Max](/guides/claude-pro-vs-max/).
 - **Say you bought usage credits last week.** Use them before the plan ends. They are not refunded, and they cannot be spent on the free plan.
 - **Say you run a Team plan with 6 people.** Only an Owner or Primary Owner can cancel. After you cancel, you can no longer remove members yourself, so set the seat count first.
+- **Say you are moving from your own plan to a Team plan.** If you bought Pro, Max or Ultra directly from Anthropic and upgrade in place, there is nothing to cancel first. Your own plan is cancelled automatically, and you get a prorated refund for the unused time. If you bought through Google Play, check there that the old plan has ended. If you subscribed through the App Store, you cannot upgrade in place. Cancel that plan with Apple first, and ask Apple for any refund.
 - **Say you subscribed on your iPhone.** Cancel in the app’s Billing screen. For a refund, Apple decides, not Anthropic.
 
 ## How to cancel
