@@ -50,7 +50,7 @@ For ChatGPT Business: sign in, open Workspace settings, select Billing, select M
 
 - **Paid features run to the end of the paid period.** For a web subscription, the cancellation takes effect the day after your next billing date.
 - **Your account stays.** Cancelling stops renewals. It does not delete the account.
-- **Deleting your account is a different thing.** It cancels a plan billed by ChatGPT. It does not cancel one billed through the App Store. Cancel with Apple first.
+- **Deleting your account is a different thing.** It cancels a plan billed by ChatGPT. It does not cancel one billed through the App Store, so cancel with Apple first. If you subscribed through Google Play, check that subscription and cancel it there before you delete the account.
 - **Uninstalling the app does nothing to billing.** The subscription keeps renewing.
 
 OpenAI’s cancel page does not spell out what happens to saved chats and custom GPTs on the free plan. To be safe, Uncle would export his data from ChatGPT’s settings before the paid period ends.
@@ -95,4 +95,4 @@ The plan was probably bought through the App Store or Google Play, or you are si
 
 ### Does deleting my ChatGPT account cancel the subscription?
 
-It cancels a plan billed directly by ChatGPT. It does not cancel an App Store subscription, which has to be cancelled with Apple.
+It cancels a plan billed directly by ChatGPT. It does not cancel an App Store subscription, which has to be cancelled with Apple. If you subscribed through Google Play, check that subscription and cancel it there first.

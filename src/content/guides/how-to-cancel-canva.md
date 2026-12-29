@@ -41,6 +41,8 @@ On the web, for a plan bought on canva.com:
 5. Under your plan, select Cancel plan.
 6. Follow the prompts to confirm. Canva sends a confirmation email.
 
+To pause instead, follow the same steps as far as Cancel plan. Then select Continue cancelation, select I want to pause my subscription, select Continue cancelation again, and select Pause for 3 months to confirm.
+
 On an iPhone or iPad, for a plan bought in the app: open the Settings app, tap your name, tap Subscriptions, tap Canva, then tap Cancel Subscription.
 
 On Android, for a plan bought in the app: cancel in your Google Play subscriptions. If Canva is not listed, you may be signed in to a different Google account.

@@ -163,6 +163,10 @@
     {
      "at": "2026-12-28T23:46:00Z",
      "n": 4
+    },
+    {
+     "at": "2026-12-29T11:44:00Z",
+     "n": 0
     }
    ]
   },
@@ -287,6 +291,10 @@
      "guides": {
       "cursor-pricing": "watching"
      }
+    },
+    {
+     "at": "2026-12-29T11:58:00Z",
+     "n": 1
     }
    ]
   },
@@ -417,6 +425,13 @@
     {
      "at": "2026-12-29T00:08:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-29T12:10:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "watching"
+     }
     }
    ]
   },
@@ -535,6 +550,10 @@
      "guides": {
       "gohighlevel-vs-hubspot": "detail"
      }
+    },
+    {
+     "at": "2026-12-29T12:21:00Z",
+     "n": 0
     }
    ]
   },
@@ -657,6 +676,14 @@
      "guides": {
       "how-to-cancel-claude": "detail",
       "how-to-cancel-chatgpt": "watching"
+     }
+    },
+    {
+     "at": "2026-12-29T12:34:00Z",
+     "n": 2,
+     "guides": {
+      "how-to-cancel-chatgpt": "detail",
+      "how-to-cancel-canva": "detail"
      }
     }
    ]
@@ -798,6 +825,24 @@
    "mean": "The steps to cancel are the same. Credits are still not refunded when you cancel.",
    "added": "2026-12-29",
    "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added Google Play to the note on deleting your account: check that subscription and cancel it there before you delete the account.",
+   "mean": "The steps to cancel are the same. Deleting your account is still not the way to stop a store subscription.",
+   "added": "2026-12-29",
+   "guide": "how-to-cancel-chatgpt"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the steps to pause a Canva plan. The pause sits inside the cancel flow on the Billing page.",
+   "mean": "Pausing is still the way out if you only need Canva for part of the year. The page now shows where to find it.",
+   "added": "2026-12-29",
+   "guide": "how-to-cancel-canva"
   },
   {
    "date": "2026-12-28",
