@@ -194,7 +194,7 @@ ANSWERS.append(dict(q='How do I cancel Canva?', short='Cancel Canva?', pick='Set
          more='Download final copies of client work before the paid period ends.'))
 ANSWERS.append(dict(q='How do I cancel Claude?', short='Cancel Claude?', pick='Settings, then Billing', price='Access runs to the period end', mark='good', href='/guides/how-to-cancel-claude/',
          why='A plan bought in a phone app is billed by Apple or Google and has to be cancelled there.',
-         catch='Bought usage credits are not refunded, and only work again with a paid plan.',
+         catch='Bought usage credits are not refunded when you cancel, and only work again with a paid plan.',
          out='You can subscribe again whenever you like.',
          more='Spend your usage credits and limit resets before the plan ends.'))
 ANSWERS.append(dict(q='How do I cancel Base44?', short='Cancel Base44?', pick='Workspace settings, Plan & Subscriptions', price='Access runs to the period end', mark='good', href='/guides/how-to-cancel-base44/',

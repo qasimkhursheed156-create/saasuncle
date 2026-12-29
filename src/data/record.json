@@ -159,6 +159,10 @@
      "guides": {
       "claude-pro-vs-max": "watching"
      }
+    },
+    {
+     "at": "2026-12-28T23:46:00Z",
+     "n": 4
     }
    ]
   },
@@ -276,6 +280,13 @@
     {
      "at": "2026-12-28T11:58:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-29T00:01:00Z",
+     "n": 5,
+     "guides": {
+      "cursor-pricing": "watching"
+     }
     }
    ]
   },
@@ -402,6 +413,10 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-29T00:08:00Z",
+     "n": 0
     }
    ]
   },
@@ -513,6 +528,13 @@
     {
      "at": "2026-12-28T12:21:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-29T00:20:00Z",
+     "n": 3,
+     "guides": {
+      "gohighlevel-vs-hubspot": "detail"
+     }
     }
    ]
   },
@@ -627,6 +649,14 @@
      "guides": {
       "how-to-cancel-canva": "detail",
       "how-to-cancel-claude": "detail"
+     }
+    },
+    {
+     "at": "2026-12-29T00:34:00Z",
+     "n": 2,
+     "guides": {
+      "how-to-cancel-claude": "detail",
+      "how-to-cancel-chatgpt": "watching"
      }
     }
    ]
@@ -760,6 +790,15 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-29",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the exception on usage credits: unused credits bought directly from Anthropic are refunded if you upgrade in place to a Team plan. Also added how a Google Play plan is refunded in that move.",
+   "mean": "The steps to cancel are the same. Credits are still not refunded when you cancel.",
+   "added": "2026-12-29",
+   "guide": "how-to-cancel-claude"
+  },
   {
    "date": "2026-12-28",
    "kind": "page",

@@ -26,9 +26,9 @@ Checked against Anthropic’s help pages on [cancelling a paid Claude plan](http
 This page is one of Uncle’s [cancel guides](/cancel/). If you are deciding whether to stay, [Is Claude Pro worth it](/guides/is-claude-pro-worth-it/) may save you the trouble.
 
 - **Say you are on Max at $100 a month and it is more than you use.** Uncle would step down to Pro at $20 a month before cancelling outright. See [Claude Pro vs Max](/guides/claude-pro-vs-max/).
-- **Say you bought usage credits last week.** Use them before the plan ends. They are not refunded, and they cannot be spent on the free plan.
+- **Say you bought usage credits last week.** Use them before the plan ends. They are not refunded when you cancel, and they cannot be spent on the free plan. One exception helps if you are moving, not leaving: upgrade in place to a Team plan, and unused credits you bought directly from Anthropic are refunded.
 - **Say you run a Team plan with 6 people.** Only an Owner or Primary Owner can cancel. After you cancel, you can no longer remove members yourself, so set the seat count first.
-- **Say you are moving from your own plan to a Team plan.** If you bought Pro, Max or Ultra directly from Anthropic and upgrade in place, there is nothing to cancel first. Your own plan is cancelled automatically, and you get a prorated refund for the unused time. If you bought through Google Play, check there that the old plan has ended. If you subscribed through the App Store, you cannot upgrade in place. Cancel that plan with Apple first, and ask Apple for any refund.
+- **Say you are moving from your own plan to a Team plan.** If you bought Pro, Max or Ultra directly from Anthropic and upgrade in place, there is nothing to cancel first. Your own plan is cancelled automatically, and you get a prorated refund for the unused time. If you bought through Google Play, Anthropic asks Google Play to cancel the plan and refund your unused time, which usually takes 1 to 2 weeks. Check there that the old plan has ended, and cancel it there if it is still active. If you subscribed through the App Store, you cannot upgrade in place. Cancel that plan with Apple first, and ask Apple for any refund.
 - **Say you subscribed on your iPhone.** Cancel in the app’s Billing screen. For a refund, Apple decides, not Anthropic.
 
 ## How to cancel
@@ -94,7 +94,7 @@ Usually not. Cancelling stops the next charge. Residents of the European Economi
 
 ### What happens to my usage credits if I cancel?
 
-They stay on your account and are not refunded. You can only use them with an active paid plan.
+They stay on your account and are not refunded. You can only use them with an active paid plan. If you upgrade in place to a Team plan instead of cancelling, unused credits you bought directly from Anthropic are refunded.
 
 ### Can I cancel a Claude Team plan as a member?
 
