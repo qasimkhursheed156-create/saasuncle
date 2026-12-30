@@ -167,6 +167,10 @@
     {
      "at": "2026-12-29T11:44:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-29T23:46:00Z",
+     "n": 1
     }
    ]
   },
@@ -294,6 +298,10 @@
     },
     {
      "at": "2026-12-29T11:58:00Z",
+     "n": 1
+    },
+    {
+     "at": "2026-12-29T23:58:00Z",
      "n": 1
     }
    ]
@@ -432,6 +440,13 @@
      "guides": {
       "best-mcp-servers": "watching"
      }
+    },
+    {
+     "at": "2026-12-30T00:08:00Z",
+     "n": 2,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -554,6 +569,13 @@
     {
      "at": "2026-12-29T12:21:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-30T00:22:00Z",
+     "n": 1,
+     "guides": {
+      "gohighlevel-vs-hubspot": "detail"
+     }
     }
    ]
   },
@@ -684,6 +706,13 @@
      "guides": {
       "how-to-cancel-chatgpt": "detail",
       "how-to-cancel-canva": "detail"
+     }
+    },
+    {
+     "at": "2026-12-30T00:32:00Z",
+     "n": 2,
+     "guides": {
+      "how-to-cancel-claude": "detail"
      }
     }
    ]
@@ -817,6 +846,24 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-30",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Made clear which AI costs extra on GoHighLevel: AI Assistants for your own agency team are included within fair-use limits, and AI agents are billed by use.",
+   "mean": "The picks are the same. Agents that handle calls and chats, and most AI in client sub-accounts, still cost extra.",
+   "added": "2026-12-30",
+   "guide": "gohighlevel-vs-hubspot"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what happens to a refund if you have disputed the charge with your bank: Anthropic cannot process it while the dispute is open.",
+   "mean": "The steps to cancel are the same. Settle or withdraw the dispute before you ask Anthropic for a refund.",
+   "added": "2026-12-30",
+   "guide": "how-to-cancel-claude"
+  },
   {
    "date": "2026-12-29",
    "kind": "page",

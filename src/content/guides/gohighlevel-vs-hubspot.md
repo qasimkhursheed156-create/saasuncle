@@ -44,7 +44,7 @@ This page is part of Uncle’s answers on [work software](/work-software/), the 
 | Founder, also called Pro | $497 a month | SaaS mode, so you can resell it under your own brand |
 | Enterprise | Custom | A white-label mobile app, HIPAA compliance, dedicated support |
 
-Every plan has a 14-day trial. Billing starts by itself when the trial ends, and usage fees can apply during the trial. Texts, emails, phone calls and AI features are billed by use on top of the plan.
+Every plan has a 14-day trial. Billing starts by itself when the trial ends, and usage fees can apply during the trial. Texts, emails, phone calls and AI agents are billed by use on top of the plan. AI Assistants for your own agency team are included, within fair-use limits. Client sub-accounts get some AI Assistants free and pay for the rest.
 
 **HubSpot**
 

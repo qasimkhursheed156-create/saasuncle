@@ -68,6 +68,7 @@ Anthropic says payments are non-refundable except where its terms or the law say
 - **iPhone purchases.** Apple decides. Ask at reportaproblem.apple.com.
 - **Android purchases.** Anthropic’s support team checks your eligibility before helping with a refund. If the plan has already ended, have your Google Play email or order number ready.
 - **Does a refund cancel the plan?** On the web, an eligible refund request cancels and refunds the plan in the same support chat. On iPhone, asking Apple for a refund does not cancel the plan, so cancel as well.
+- **Disputed the charge with your bank.** Anthropic cannot process a refund while a bank dispute is open. Either see the dispute through with your bank, or withdraw it and then ask Anthropic for the refund.
 
 ## Before you cancel
 
