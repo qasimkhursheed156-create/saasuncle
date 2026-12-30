@@ -171,6 +171,10 @@
     {
      "at": "2026-12-29T23:46:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-30T11:43:00Z",
+     "n": 0
     }
    ]
   },
@@ -303,6 +307,10 @@
     {
      "at": "2026-12-29T23:58:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-30T11:57:00Z",
+     "n": 0
     }
    ]
   },
@@ -447,6 +455,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-30T12:09:00Z",
+     "n": 4,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -576,6 +591,10 @@
      "guides": {
       "gohighlevel-vs-hubspot": "detail"
      }
+    },
+    {
+     "at": "2026-12-30T12:20:00Z",
+     "n": 2
     }
    ]
   },
@@ -714,6 +733,13 @@
      "guides": {
       "how-to-cancel-claude": "detail"
      }
+    },
+    {
+     "at": "2026-12-30T12:33:00Z",
+     "n": 1,
+     "guides": {
+      "how-to-cancel-claude": "detail"
+     }
     }
    ]
   }
@@ -812,7 +838,7 @@
   "how-to-cancel-canva": {
    "desk": "cancel",
    "published": "2026-12-20T20:45:00Z",
-   "fixing": true
+   "fixing": false
   },
   "how-to-cancel-claude": {
    "desk": "cancel",
@@ -863,6 +889,24 @@
    "mean": "The steps to cancel are the same. Settle or withdraw the dispute before you ask Anthropic for a refund.",
    "added": "2026-12-30",
    "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added more cases where unused usage credits bought directly from Anthropic are refunded: moving your personal account to an organization, closing it with Start fresh, or a domain claim deadline.",
+   "mean": "The steps to cancel are the same. Credits are still not refunded when you cancel.",
+   "added": "2026-12-30",
+   "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added when to cancel a free trial: at least 1 day before it ends, on UTC time. Also added that a paused plan restarts at the same price, with an email reminder first.",
+   "mean": "The steps to cancel are the same. If you pause, note the restart date so the charge is no surprise.",
+   "added": "2026-12-30",
+   "guide": "how-to-cancel-canva"
   },
   {
    "date": "2026-12-29",

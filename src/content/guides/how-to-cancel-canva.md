@@ -17,7 +17,9 @@ Your designs are not deleted. You keep the paid features until the end of the pe
 
 **The catch.** If you are on the older Canva Teams plan and cancel it, you cannot sign up for Teams again. Canva no longer sells it. Coming back would mean Canva Pro for one person or Canva Business for a team.
 
-**The way out.** You can pause instead. Monthly plans, and annual plans with less than 2 months to renewal, can be paused for up to 3 months with no charge. The pause starts when your current billing period ends. Paid features are paused too, and you can resume at any time. The plan restarts by itself after 3 months. Plans bought through the App Store cannot be paused.
+**The way out.** You can pause instead. Monthly plans, and annual plans with less than 2 months to renewal, can be paused for up to 3 months with no charge. The pause starts when your current billing period ends. Paid features are paused too, and you can resume at any time. The plan restarts by itself after 3 months at the same price, and Canva emails you a reminder first. Plans bought through the App Store cannot be paused.
+
+**On a free trial.** Cancel at least 1 day before it ends to avoid the first charge. Canva bills on UTC time, so check the date in your own time zone.
 
 Checked against Canva’s help pages on [cancelling a Canva plan](https://www.canva.com/help/cancel-canva-plan/), on [pausing a plan](https://www.canva.com/help/pause-annual-canva-plan/), on [refunds](https://www.canva.com/help/subscription-refunds-variantb/) and on Canva Teams on 20 December 2026.
 
@@ -90,7 +92,7 @@ No. Your account and designs stay available on Canva Free.
 
 ### Can I pause Canva Pro instead of cancelling?
 
-Yes, on a monthly plan, or on an annual plan with less than 2 months to renewal. The pause lasts up to 3 months with no charge. Paid features are paused too, and you can resume at any time. Plans bought through the App Store cannot be paused.
+Yes, on a monthly plan, or on an annual plan with less than 2 months to renewal. The pause lasts up to 3 months with no charge. Paid features are paused too, and you can resume at any time. If you do nothing, the plan restarts at the same price when the pause ends, and Canva emails you a reminder first. Plans bought through the App Store cannot be paused.
 
 ### How do I cancel Canva on my phone?
 
