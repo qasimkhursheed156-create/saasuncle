@@ -179,6 +179,10 @@
     {
      "at": "2026-12-30T23:46:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-31T11:44:00Z",
+     "n": 0
     }
    ]
   },
@@ -319,6 +323,10 @@
     {
      "at": "2026-12-31T00:00:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-31T11:58:00Z",
+     "n": 1
     }
    ]
   },
@@ -477,6 +485,10 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2026-12-31T12:08:00Z",
+     "n": 0
     }
    ]
   },
@@ -617,6 +629,10 @@
      "guides": {
       "supabase-vs-firebase": "detail"
      }
+    },
+    {
+     "at": "2026-12-31T12:22:00Z",
+     "n": 0
     }
    ]
   },
@@ -769,6 +785,14 @@
      "guides": {
       "how-to-cancel-base44": "failed"
      }
+    },
+    {
+     "at": "2026-12-31T12:33:00Z",
+     "n": 1,
+     "guides": {
+      "how-to-cancel-chatgpt": "detail",
+      "how-to-cancel-canva": "failed"
+     }
     }
    ]
   }
@@ -901,6 +925,15 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-31",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what a refund does to your access: if OpenAI grants one, the access that charge paid for normally ends earlier. Took out a line on access ending the day after your next billing date, which OpenAI's cancel page no longer shows.",
+   "mean": "The steps to cancel are the same. If you cancel without a refund, paid features still run to the end of the billing period.",
+   "added": "2026-12-31",
+   "guide": "how-to-cancel-chatgpt"
+  },
   {
    "date": "2026-12-30",
    "kind": "page",

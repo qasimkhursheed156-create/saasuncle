@@ -48,7 +48,7 @@ For ChatGPT Business: sign in, open Workspace settings, select Billing, select M
 
 ## What you keep and what stops
 
-- **Paid features run to the end of the paid period.** For a web subscription, the cancellation takes effect the day after your next billing date.
+- **Paid features run to the end of the paid period.** If OpenAI grants a refund, the access that charge paid for normally ends earlier.
 - **Your account stays.** Cancelling stops renewals. It does not delete the account.
 - **Deleting your account is a different thing.** It cancels a plan billed by ChatGPT. It does not cancel one billed through the App Store, so cancel with Apple first. If you subscribed through Google Play, check that subscription and cancel it there before you delete the account.
 - **Uninstalling the app does nothing to billing.** The subscription keeps renewing.
