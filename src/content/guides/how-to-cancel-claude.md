@@ -79,7 +79,7 @@ Anthropic says payments are non-refundable except where its terms or the law say
 
 ## You can ignore these
 
-- **Deleting the app.** It does not cancel the plan.
+- **Deleting the app.** It does not cancel the plan. Deleting your account is a different thing, covered in the questions below.
 - **Waiting for the last day.** You keep access to the end of the period either way.
 - **Cancelling your card.** The subscription stays active.
 
@@ -96,6 +96,10 @@ Usually not. Cancelling stops the next charge. Residents of the European Economi
 ### What happens to my usage credits if I cancel?
 
 They stay on your account and are not refunded. You can only use them with an active paid plan. If you upgrade in place to a Team plan or move your personal account to an organization instead of cancelling, unused credits you bought directly from Anthropic are refunded.
+
+### Does deleting my Claude account cancel the subscription?
+
+Do not rely on it. Anthropic’s page on [deleting your account](https://support.claude.com/en/articles/9028421-delete-your-claude-account) does not say that deleting stops billing. For Pro, Max and Ultra it says to cancel first, wait until the paid period ends, and then delete the account. On a gifted plan, wait until the gift’s end date. Deleting is permanent. You lose your chats, your projects and any usage credits you have left, and bought credits are not refunded.
 
 ### Can I cancel a Claude Team plan as a member?
 

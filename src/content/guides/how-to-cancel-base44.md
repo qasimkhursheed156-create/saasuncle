@@ -115,7 +115,7 @@ Plans are non-refundable. Customer Care reviews special cases, such as a plan bo
 
 ### Can I pause Base44 instead?
 
-No. Base44 has no pause. You can move to a lower plan. If you bought on the web, it starts at the end of your billing period.
+No. Base44 has no pause. You can move to a lower plan. If you bought on the web, it starts at the end of your billing period. If you bought a yearly plan in the Android app, the app can only move you to a lower monthly plan, which starts at your next billing date. For a lower yearly plan, cancel in Google Play first.
 
 ### Does deleting my Base44 account cancel my subscription?
 

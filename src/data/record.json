@@ -183,6 +183,10 @@
     {
      "at": "2026-12-31T11:44:00Z",
      "n": 0
+    },
+    {
+     "at": "2026-12-31T23:45:00Z",
+     "n": 3
     }
    ]
   },
@@ -327,6 +331,13 @@
     {
      "at": "2026-12-31T11:58:00Z",
      "n": 1
+    },
+    {
+     "at": "2026-12-31T23:55:00Z",
+     "n": 1,
+     "guides": {
+      "cursor-pricing": "watching"
+     }
     }
    ]
   },
@@ -489,6 +500,10 @@
     {
      "at": "2026-12-31T12:08:00Z",
      "n": 0
+    },
+    {
+     "at": "2027-01-01T00:07:00Z",
+     "n": 0
     }
    ]
   },
@@ -633,6 +648,10 @@
     {
      "at": "2026-12-31T12:22:00Z",
      "n": 0
+    },
+    {
+     "at": "2027-01-01T00:20:00Z",
+     "n": 1
     }
    ]
   },
@@ -793,6 +812,16 @@
       "how-to-cancel-chatgpt": "detail",
       "how-to-cancel-canva": "failed"
      }
+    },
+    {
+     "at": "2027-01-01T00:33:00Z",
+     "n": 3,
+     "guides": {
+      "how-to-cancel-chatgpt": "detail",
+      "how-to-cancel-claude": "detail",
+      "how-to-cancel-base44": "detail",
+      "how-to-cancel-canva": "failed"
+     }
     }
    ]
   }
@@ -925,6 +954,33 @@
   }
  },
  "log": [
+  {
+   "date": "2027-01-01",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what to do if you can no longer get into the account: for a plan billed by ChatGPT, OpenAI Support can help you cancel if you give the linked email and 2 billing details.",
+   "mean": "The usual steps to cancel are the same. This is the route when you are locked out.",
+   "added": "2027-01-01",
+   "guide": "how-to-cancel-chatgpt"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added an answer on deleting your account. Anthropic says to cancel first, wait until the paid period ends, and only then delete.",
+   "mean": "The steps to cancel are the same. Do not count on deleting the account to stop billing.",
+   "added": "2027-01-01",
+   "guide": "how-to-cancel-claude"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added how moving to a lower plan works for a yearly plan bought in the Android app: the app only offers a lower monthly plan, and it starts at your next billing date.",
+   "mean": "The steps to cancel are the same. For a lower yearly plan, cancel in Google Play first.",
+   "added": "2027-01-01",
+   "guide": "how-to-cancel-base44"
+  },
   {
    "date": "2026-12-31",
    "kind": "page",

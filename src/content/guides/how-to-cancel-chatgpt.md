@@ -26,6 +26,7 @@ Checked against OpenAI’s help pages on [cancelling a ChatGPT subscription](htt
 This page is one of Uncle’s [cancel guides](/cancel/). If you are leaving for another assistant, see [ChatGPT Plus vs Claude Pro](/guides/chatgpt-plus-vs-claude-pro/) first.
 
 - **Say you cannot find a cancel option on the website.** You most likely subscribed in a phone app. Check your Apple or Google Play subscriptions.
+- **Say you can no longer sign in, or use the email address on the account.** If you paid on chatgpt.com, contact OpenAI Support and ask for help cancelling. Have ready the email linked to the account or subscription, plus any 2 of these: the last 4 digits of the card, its expiry date, the billing address, the date of the most recent charge. Never send the full card number. If you paid through Apple or Google, cancel in that store account.
 - **Say you were charged after you cancelled.** Look at the date. If you cancelled less than 24 hours before the billing date, that charge was already on its way.
 - **Say you are a member of a Business workspace.** Only an owner can cancel. Ask them.
 - **Say you only want to pay less.** Go is $8 a month and Plus is $20 a month. Uncle would look on the Billing page for a way to change plan before cancelling.
@@ -77,7 +78,7 @@ For a web or Google Play purchase, ask through OpenAI’s help centre chat while
 
 - **Cancelling your bank card.** It does not cancel the subscription, and the charge can still be attempted.
 - **Deleting the app.** Billing carries on.
-- **Emailing to ask for a cancellation.** The settings route is quicker and gives you a confirmation.
+- **Emailing to ask for a cancellation.** The settings route is quicker and gives you a confirmation. The exception is an account you can no longer get into.
 
 ## Questions people ask
 
