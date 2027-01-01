@@ -69,7 +69,7 @@ If you paid through Apple or Google, ask Apple or Google. Base44 cannot refund t
 
 ## Changed your mind
 
-Before the plan ends, go back to Plan & Subscriptions and select Keep my plan. It then renews as usual. This works on the web and not in the mobile app.
+Before the plan ends, go back to Plan & Subscriptions and select Keep my plan. It then renews as usual. This works on the web and not in the mobile app. You cannot buy the same plan again while the cancellation is pending, so Keep my plan is the way back.
 
 ## Cancelling is not deleting
 
@@ -115,7 +115,7 @@ Plans are non-refundable. Customer Care reviews special cases, such as a plan bo
 
 ### Can I pause Base44 instead?
 
-No. Base44 has no pause. You can move to a lower plan. If you bought on the web, it starts at the end of your billing period. If you bought a yearly plan in the Android app, the app can only move you to a lower monthly plan, which starts at your next billing date. For a lower yearly plan, cancel in Google Play first.
+No. Base44 has no pause. You can move to a lower plan. If you bought on the web, it starts at the end of your billing period, and a yearly plan cannot be switched to a monthly one. If you bought a yearly plan in the Android app, the app can only move you to a lower monthly plan, which starts at your next billing date. For a lower yearly plan, cancel in Google Play first.
 
 ### Does deleting my Base44 account cancel my subscription?
 

@@ -187,6 +187,10 @@
     {
      "at": "2026-12-31T23:45:00Z",
      "n": 3
+    },
+    {
+     "at": "2027-01-01T11:44:00Z",
+     "n": 1
     }
    ]
   },
@@ -338,6 +342,10 @@
      "guides": {
       "cursor-pricing": "watching"
      }
+    },
+    {
+     "at": "2027-01-01T11:57:00Z",
+     "n": 1
     }
    ]
   },
@@ -504,6 +512,13 @@
     {
      "at": "2027-01-01T00:07:00Z",
      "n": 0
+    },
+    {
+     "at": "2027-01-01T12:08:00Z",
+     "n": 1,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -652,6 +667,13 @@
     {
      "at": "2027-01-01T00:20:00Z",
      "n": 1
+    },
+    {
+     "at": "2027-01-01T12:20:00Z",
+     "n": 1,
+     "guides": {
+      "gohighlevel-vs-hubspot": "detail"
+     }
     }
    ]
   },
@@ -822,6 +844,15 @@
       "how-to-cancel-base44": "detail",
       "how-to-cancel-canva": "failed"
      }
+    },
+    {
+     "at": "2027-01-01T12:33:00Z",
+     "n": 3,
+     "guides": {
+      "how-to-cancel-chatgpt": "detail",
+      "how-to-cancel-base44": "detail",
+      "how-to-cancel-canva": "failed"
+     }
     }
    ]
   }
@@ -978,6 +1009,24 @@
    "effect": "unchanged",
    "what": "Added how moving to a lower plan works for a yearly plan bought in the Android app: the app only offers a lower monthly plan, and it starts at your next billing date.",
    "mean": "The steps to cancel are the same. For a lower yearly plan, cancel in Google Play first.",
+   "added": "2027-01-01",
+   "guide": "how-to-cancel-base44"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what it means if the iPhone has no Cancel Subscription option: when an expiry date is shown instead, the plan may be cancelled already.",
+   "mean": "The steps to cancel are the same. Note the expiry date, because that is when the paid plan ends.",
+   "added": "2027-01-01",
+   "guide": "how-to-cancel-chatgpt"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added 2 limits from Base44's billing page: you cannot buy the same plan again while a cancellation is pending, and a yearly plan bought on the web cannot be switched to a monthly one.",
+   "mean": "The steps to cancel are the same. To go back before the plan ends, use Keep my plan.",
    "added": "2027-01-01",
    "guide": "how-to-cancel-base44"
   },

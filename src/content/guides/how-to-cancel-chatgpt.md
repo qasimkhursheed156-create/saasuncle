@@ -41,7 +41,7 @@ On the website, for a plan bought on chatgpt.com:
 4. Under Cancel plan, select Cancel. If you see Manage plan, open it and select Cancel there.
 5. Confirm, then check the end date shown on the Billing page.
 
-On an iPhone or iPad, for a plan bought in the app: open the Settings app, tap your name, tap Subscriptions, tap ChatGPT, then tap Cancel Subscription.
+On an iPhone or iPad, for a plan bought in the app: open the Settings app, tap your name, tap Subscriptions, tap ChatGPT, then tap Cancel Subscription. If that option is missing and you see an expiry date instead, the plan may be cancelled already.
 
 On Android, for a plan bought in the app: open the Google Play Store, open Subscriptions, select ChatGPT, then select Cancel subscription. Make sure you are signed in to the Google account that bought it.
 
@@ -92,7 +92,7 @@ Usually not. Cancelling stops the next charge. OpenAI may refund an unused indiv
 
 ### Why is there no cancel button in ChatGPT?
 
-The plan was probably bought through the App Store or Google Play, or you are signed in to a different account from the one that pays.
+The plan was probably bought through the App Store or Google Play, or you are signed in to a different account from the one that pays. In your iPhone’s Subscriptions list, a missing button with an expiry date shown can mean the plan is cancelled already.
 
 ### Does deleting my ChatGPT account cancel the subscription?
 
