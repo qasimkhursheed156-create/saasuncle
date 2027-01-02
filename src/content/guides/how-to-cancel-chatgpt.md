@@ -38,7 +38,7 @@ On the website, for a plan bought on chatgpt.com:
 1. Sign in to ChatGPT with the account that holds the subscription.
 2. Open your account menu and select Settings.
 3. Select Billing.
-4. Under Cancel plan, select Cancel. If you see Manage plan, open it and select Cancel there.
+4. Under Cancel plan, select Cancel.
 5. Confirm, then check the end date shown on the Billing page.
 
 On an iPhone or iPad, for a plan bought in the app: open the Settings app, tap your name, tap Subscriptions, tap ChatGPT, then tap Cancel Subscription. If that option is missing and you see an expiry date instead, the plan may be cancelled already.
