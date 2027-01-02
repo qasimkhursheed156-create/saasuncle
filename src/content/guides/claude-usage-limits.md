@@ -15,6 +15,8 @@ Paid plans have two limits. A session limit refills every 5 hours. A weekly limi
 
 The holidays are not a normal week. Until 3 January 2027 at 4pm PT, usage on Pro, Max, Ultra and Team [counts half as much](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) against the 5-hour and weekly limits, if your account was created before 21 December 2026 at 10am PT. Count your week after 3 January.
 
+If you use Claude Duet, count it after 8 January. Until 8 January 2027 at 11:59pm PT, Duet on a paid Pro, Max, Ultra or Team seat uses a [promotional credit of $500 a week](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer) before it touches your plan limits. Some accounts are held to $75 of it in 24 hours. It does not cover Cowork, Claude Code sessions that Duet starts, or Fable on Pro and Team Standard seats.
+
 **Why count first.** How fast you reach a limit depends on the model you use, how long your chats are and how large your files are. Two people on the same plan can have very different weeks.
 
 **The catch.** Anthropic gives multiples between plans, not message counts. Nobody can tell you in advance how many messages you get.

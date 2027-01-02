@@ -147,7 +147,7 @@ A freelance developer who bills $50 an hour, hits the limit 3 times a week and w
 
 Do not upgrade on a feeling. Watch one normal week first.
 
-The holidays are not a normal week. Until 3 January 2027 at 4pm PT, usage on Pro, Max and Ultra counts half as much against the 5-hour and weekly limits, if your Claude account was created before 21 December 2026 at 10am PT. Fable on Pro still runs on usage credits, which the offer does not cover. Run this test after 3 January, because until then your limits stretch twice as far.
+The holidays are not a normal week. Until 3 January 2027 at 4pm PT, usage on Pro, Max and Ultra counts half as much against the 5-hour and weekly limits, if your Claude account was created before 21 December 2026 at 10am PT. Fable on Pro still runs on usage credits, which the offer does not cover. Run this test after 3 January, because until then your limits stretch twice as far. If you use Claude Duet, run it after 8 January. Until 8 January 2027 at 11:59pm PT, Duet uses a [promotional credit of $500 a week](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer) before it touches your plan limits.
 
 1. Open Settings > Usage on Monday and note when your weekly limit resets.
 2. Each time you hit a limit, write down the day, the time, which meter stopped you, and what you were doing.

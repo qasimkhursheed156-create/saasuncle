@@ -25,7 +25,7 @@ Checked against OpenAI’s help pages on [cancelling a ChatGPT subscription](htt
 
 This page is one of Uncle’s [cancel guides](/cancel/). If you are leaving for another assistant, see [ChatGPT Plus vs Claude Pro](/guides/chatgpt-plus-vs-claude-pro/) first.
 
-- **Say you cannot find a cancel option on the website.** You most likely subscribed in a phone app. Check your Apple or Google Play subscriptions.
+- **Say you cannot find a cancel option on the website.** You most likely subscribed in a phone app. Check your Apple or Google Play subscriptions. If you paid on chatgpt.com, sign in to the same account in a different browser and open Settings, then Billing, again.
 - **Say you can no longer sign in, or use the email address on the account.** If you paid on chatgpt.com, contact OpenAI Support and ask for help cancelling. Have ready the email linked to the account or subscription, plus any 2 of these: the last 4 digits of the card, its expiry date, the billing address, the date of the most recent charge. Never send the full card number. If you paid through Apple or Google, cancel in that store account.
 - **Say you were charged after you cancelled.** Look at the date. If you cancelled less than 24 hours before the billing date, that charge was already on its way.
 - **Say you are a member of a Business workspace.** Only an owner can cancel. Ask them.
@@ -92,7 +92,7 @@ Usually not. Cancelling stops the next charge. OpenAI may refund an unused indiv
 
 ### Why is there no cancel button in ChatGPT?
 
-The plan was probably bought through the App Store or Google Play, or you are signed in to a different account from the one that pays. In your iPhone’s Subscriptions list, a missing button with an expiry date shown can mean the plan is cancelled already.
+The plan was probably bought through the App Store or Google Play, or you are signed in to a different account from the one that pays. If you paid on chatgpt.com and the billing controls are missing, OpenAI says to sign in to the same account in a different browser and open your billing settings again. In your iPhone’s Subscriptions list, a missing button with an expiry date shown can mean the plan is cancelled already.
 
 ### Does deleting my ChatGPT account cancel the subscription?
 

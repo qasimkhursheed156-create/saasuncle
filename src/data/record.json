@@ -195,6 +195,14 @@
     {
      "at": "2027-01-01T23:45:00Z",
      "n": 1
+    },
+    {
+     "at": "2027-01-02T11:47:00Z",
+     "n": 3,
+     "guides": {
+      "claude-usage-limits": "detail",
+      "claude-pro-vs-max": "detail"
+     }
     }
    ]
   },
@@ -353,6 +361,10 @@
     },
     {
      "at": "2027-01-01T23:56:00Z",
+     "n": 0
+    },
+    {
+     "at": "2027-01-02T11:55:00Z",
      "n": 0
     }
    ]
@@ -534,6 +546,13 @@
      "guides": {
       "best-mcp-servers": "detail"
      }
+    },
+    {
+     "at": "2027-01-02T12:12:00Z",
+     "n": 4,
+     "guides": {
+      "best-mcp-servers": "detail"
+     }
     }
    ]
   },
@@ -695,6 +714,13 @@
      "n": 1,
      "guides": {
       "gohighlevel-vs-hubspot": "detail"
+     }
+    },
+    {
+     "at": "2027-01-02T12:24:00Z",
+     "n": 3,
+     "guides": {
+      "supabase-vs-firebase": "detail"
      }
     }
    ]
@@ -883,6 +909,15 @@
       "how-to-cancel-chatgpt": "detail",
       "how-to-cancel-canva": "failed"
      }
+    },
+    {
+     "at": "2027-01-02T12:33:00Z",
+     "n": 1,
+     "guides": {
+      "how-to-cancel-chatgpt": "detail",
+      "how-to-cancel-canva": "failed",
+      "how-to-cancel-base44": "failed"
+     }
     }
    ]
   }
@@ -1023,6 +1058,33 @@
    "mean": "The route to cancel is the same. There is one less thing to look for.",
    "added": "2027-01-02",
    "guide": "how-to-cancel-chatgpt"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added what to do if the billing controls are missing on chatgpt.com: OpenAI says to sign in to the same account in a different browser and open your billing settings again.",
+   "mean": "The route to cancel is the same. Try this if you paid on the website and see no cancel option.",
+   "added": "2027-01-02",
+   "guide": "how-to-cancel-chatgpt"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the Claude Duet offer: until 8 January 2027 at 11:59pm PT, Duet uses a promotional credit of $500 a week before your plan limits.",
+   "mean": "The advice is the same. If you use Duet, count your week after 8 January.",
+   "added": "2027-01-02",
+   "guide": "claude-usage-limits"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "page",
+   "effect": "unchanged",
+   "what": "Added the Claude Duet offer to the one-week test: until 8 January 2027 at 11:59pm PT, Duet uses a promotional credit of $500 a week before your plan limits.",
+   "mean": "The pick is the same. If you use Duet, run the test after 8 January.",
+   "added": "2027-01-02",
+   "guide": "claude-pro-vs-max"
   },
   {
    "date": "2027-01-01",
